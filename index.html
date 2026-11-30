@@ -3,93 +3,216 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>FutureTP Copilot v5.4 Multi-Cuenta</title>
+<title>FutureTP · v5.5 X-Clean</title>
 <style>
-:root{--bg-main:#090d14;--bg-card:#101622;--bg-elevated:#161f30;--border:#1f2b40;--text-main:#e6edf7;--text-muted:#8494ad;--green:#10b981;--green-bg:rgba(16,185,129,0.14);--red:#ef4444;--red-bg:rgba(239,68,68,0.14);--amber:#f59e0b;--amber-bg:rgba(245,158,11,0.14);--blue:#3b82f6;--blue-bg:rgba(59,130,246,0.14);--pink:#ec4899;}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-body{background:var(--bg-main);color:var(--text-main);padding-bottom:74px;}
-header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
-.brand{display:flex;align-items:center;gap:10px;}
-.logo{width:34px;height:34px;border-radius:9px;background:var(--green-bg);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:800;font-size:13px;}
-.brand h1{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.badge{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--green-bg);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
-.badge.short{background:var(--red-bg);color:var(--red);border-color:rgba(239,68,68,0.3);}
-.badge.warn{background:var(--amber-bg);color:var(--amber);border-color:rgba(245,158,11,0.3);}
-.badge.blue{background:var(--blue-bg);color:#60a5fa;border-color:rgba(59,130,246,0.35);}
-.sub-status{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap;}
+:root{
+  --bg-main:#000000;
+  --bg-surface:#0a0a0a;
+  --bg-hover:#16181c;
+  --border:#2f3336;
+  --text-main:#e7e9ea;
+  --text-muted:#71767b;
+  --accent:#1d9bf0;
+  --accent-bg:rgba(29,155,240,0.12);
+  --green:#00ba7c;
+  --green-bg:rgba(0,186,124,0.12);
+  --red:#f4212e;
+  --red-bg:rgba(244,33,46,0.12);
+  --amber:#ffd400;
+  --amber-bg:rgba(255,212,0,0.12);
+  --pink:#f91880;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+body{background:var(--bg-main);color:var(--text-main);padding-bottom:68px;-webkit-font-smoothing:antialiased;}
+
+/* Header estilo X.com con backdrop blur */
+header{
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:25;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{
+  width:34px;height:34px;border-radius:9999px;
+  background:var(--text-main);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:13px;letter-spacing:-0.5px;
+}
+.brand h1{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill-tag{
+  font-size:11px;font-weight:700;padding:2px 9px;border-radius:9999px;
+  background:var(--bg-hover);color:var(--text-main);border:1px solid var(--border);
+}
+.pill-tag.blue{background:var(--accent-bg);color:var(--accent);border-color:rgba(29,155,240,0.35);}
+.pill-tag.green{background:var(--green-bg);color:var(--green);border-color:rgba(0,186,124,0.35);}
+.pill-tag.red{background:var(--red-bg);color:var(--red);border-color:rgba(244,33,46,0.35);}
+.pill-tag.warn{background:var(--amber-bg);color:var(--amber);border-color:rgba(255,212,0,0.4);}
+
+.sub-status{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap;}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
 .dot.warn{background:var(--amber);}
-.controls-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-select,input,button{background:var(--bg-elevated);color:var(--text-main);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;}
-button{cursor:pointer;}
-button:disabled{opacity:0.45;cursor:not-allowed;}
-button.active{background:var(--green-bg);border-color:var(--green);color:var(--green);}
-button.primary{background:var(--green);color:#051b11;border:none;}
-button.danger{background:var(--red-bg);border-color:var(--red);color:var(--red);}
-button.secondary{background:var(--blue-bg);border-color:var(--blue);color:#60a5fa;}
-.account-bar{background:#0c121d;border-bottom:1px solid var(--border);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
-.account-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-.acc-pill{padding:6px 10px;border-radius:8px;font-size:12px;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-muted);display:flex;align-items:center;gap:6px;}
-.acc-pill.selected{background:var(--blue-bg);border-color:var(--blue);color:var(--text-main);}
-.container{max-width:1320px;margin:0 auto;padding:12px;display:grid;grid-template-columns:1fr 390px;gap:12px;}
-@media(max-width:900px){.container{grid-template-columns:1fr;}.tab-section{display:none;}.tab-section.active-tab{display:block;}}
-.card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;position:relative;transition:box-shadow 0.4s,border-color 0.4s;}
-.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
-.card-title{font-size:12px;font-weight:700;letter-spacing:0.4px;color:var(--text-muted);text-transform:uppercase;}
-.price-hero{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
-.price-big{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;}
-.price-change{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;}
-canvas{width:100%;display:block;background:#070b11;border-radius:8px;border:1px solid var(--border);touch-action:none;cursor:grab;}
-canvas:active{cursor:grabbing;}
-#chartCanvas{height:320px;}
-.zoom-bar{display:flex;align-items:center;gap:8px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-top:8px;font-size:11px;color:var(--text-muted);}
-.zoom-bar input[type="range"]{flex:1;accent-color:var(--blue);}
-.layers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-.layer-pill{font-size:11px;padding:5px 8px;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-muted);}
-.layer-pill.on{border-color:var(--blue);color:var(--text-main);background:var(--blue-bg);}
-.layer-pill.pink.on{border-color:var(--pink);color:#f9a8d4;background:rgba(236,72,153,0.16);}
-.check-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg-elevated);margin-bottom:6px;font-size:12px;gap:8px;}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;}
-.stat-box{background:var(--bg-elevated);padding:9px;border-radius:8px;border:1px solid var(--border);position:relative;overflow:hidden;}
-.stat-label{font-size:11px;color:var(--text-muted);}
-.stat-val{font-size:14px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;}
-.setup-card{background:linear-gradient(180deg,rgba(22,31,48,0.95) 0%,rgba(16,22,34,1) 100%);border:1px solid var(--blue);}
-.copy-mini{font-size:10px;padding:2px 6px;margin-top:4px;width:100%;background:var(--bg-card);color:var(--text-muted);}
-.lev-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:10px;}
-.lev-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;}
-.sl-editor-row{display:flex;gap:5px;align-items:center;margin-top:6px;}
-.sl-editor-row input{flex:1;min-width:0;font-variant-numeric:tabular-nums;border-color:rgba(236,72,153,0.45);}
-.sl-step-btn{padding:6px 9px;font-size:12px;background:var(--bg-card);}
-input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
-.progress-wrap{margin-bottom:10px;}
-.progress-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;}
-.bar{height:7px;background:var(--bg-elevated);border-radius:99px;overflow:hidden;}
-.bar-fill{height:100%;background:var(--green);transition:width 0.25s;}
-.bar-fill.red{background:var(--red);}
-.open-pos-card{background:var(--blue-bg);border:1px solid var(--blue);border-radius:9px;padding:9px 10px;margin-bottom:8px;transition:transform 0.25s,opacity 0.25s;}
-.journal-item{background:var(--bg-elevated);border:1px solid var(--border);border-radius:9px;padding:9px 10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;animation:slideIn 0.35s ease;}
-.del-trade-btn{background:transparent;border:none;color:var(--text-muted);font-size:13px;padding:2px 5px;}
-.manual-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px;}
-.lock-banner{display:none;background:var(--red-bg);border:1px solid var(--red);color:var(--text-main);border-radius:9px;padding:9px 10px;margin-bottom:10px;font-size:12px;}
-.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(4,7,13,0.8);z-index:50;align-items:center;justify-content:center;padding:16px;}
-.modal-backdrop.open{display:flex;}
-.modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;width:100%;max-width:420px;padding:16px;}
-.form-group{margin-bottom:10px;}
-.form-group label{display:block;font-size:11px;color:var(--text-muted);margin-bottom:4px;}
-.form-group input,.form-group select{width:100%;}
-.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg-card);border-top:1px solid var(--border);z-index:30;padding:6px;}
-@media(max-width:900px){.bottom-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}}
-.nav-btn{background:transparent;border:none;color:var(--text-muted);padding:9px;font-size:12px;border-radius:8px;}
-.nav-btn.active{background:var(--green-bg);color:var(--green);}
 
-@keyframes flashWin{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.75);border-color:#10b981;}50%{box-shadow:0 0 22px 4px rgba(16,185,129,0.45);border-color:#34d399;}100%{box-shadow:none;border-color:var(--border);}}
-@keyframes flashLoss{0%{box-shadow:0 0 0 0 rgba(239,68,68,0.75);border-color:#ef4444;}50%{box-shadow:0 0 22px 4px rgba(239,68,68,0.45);border-color:#f87171;}100%{box-shadow:none;border-color:var(--border);}}
-@keyframes slideIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
-@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-26px) scale(1.06);}}
+.controls-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+select,input{
+  background:var(--bg-main);color:var(--text-main);
+  border:1px solid var(--border);border-radius:9999px;
+  padding:6px 12px;font-size:12px;font-weight:600;outline:none;
+}
+select:focus,input:focus{border-color:var(--accent);}
+input[type="number"],input[type="text"]{border-radius:12px;padding:7px 11px;}
+
+/* Botones estilo X */
+button{
+  background:transparent;color:var(--text-main);
+  border:1px solid var(--border);border-radius:9999px;
+  padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;
+  transition:background 0.15s,border-color 0.15s,opacity 0.15s;
+}
+button:hover:not(:disabled){background:var(--bg-hover);}
+button:disabled{opacity:0.4;cursor:not-allowed;}
+button.btn-white{background:var(--text-main);color:#0f1419;border:none;}
+button.btn-white:hover:not(:disabled){background:#d7dbdc;}
+button.btn-accent{background:var(--accent);color:#fff;border:none;}
+button.btn-accent:hover:not(:disabled){background:#1a8cd8;}
+button.btn-green{background:var(--green);color:#000;border:none;}
+button.btn-green:hover:not(:disabled){background:#00a36c;}
+button.btn-red{background:var(--red);color:#fff;border:none;}
+button.btn-red:hover:not(:disabled){background:#dc1d28;}
+button.btn-outline-red{border-color:rgba(244,33,46,0.5);color:var(--red);}
+button.btn-outline-red:hover:not(:disabled){background:var(--red-bg);}
+button.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
+
+/* Barra de cuentas estilo pestañas de X */
+.account-bar{
+  background:var(--bg-main);border-bottom:1px solid var(--border);
+  padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.account-pills{display:flex;flex-wrap:wrap;gap:2px;align-items:center;}
+.acc-tab{
+  border:none;border-radius:0;padding:12px 14px;font-size:13px;font-weight:600;
+  color:var(--text-muted);position:relative;display:flex;align-items:center;gap:6px;
+}
+.acc-tab:hover{background:var(--bg-hover);color:var(--text-main);}
+.acc-tab.selected{color:var(--text-main);font-weight:800;}
+.acc-tab.selected::after{
+  content:"";position:absolute;bottom:0;left:16%;right:16%;height:3px;
+  border-radius:9999px;background:var(--accent);
+}
+
+/* Layout principal limpio */
+.container{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 390px;border-left:1px solid var(--border);border-right:1px solid var(--border);min-height:calc(100vh - 102px);}
+.col-main{border-right:1px solid var(--border);}
+@media(max-width:920px){
+  .container{grid-template-columns:1fr;border:none;}
+  .col-main{border-right:none;}
+  .tab-section{display:none;}
+  .tab-section.active-tab{display:block;}
+}
+
+/* Bloques tipo Feed de X (separados por líneas finas, sin cajas pesadas) */
+.feed-block{padding:14px 16px;border-bottom:1px solid var(--border);position:relative;transition:background 0.3s;}
+.block-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
+.block-title{font-size:13px;font-weight:800;color:var(--text-main);letter-spacing:-0.2px;}
+.block-sub{font-size:12px;color:var(--text-muted);}
+
+.price-hero{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.price-big{font-size:26px;font-weight:800;letter-spacing:-0.6px;font-variant-numeric:tabular-nums;}
+.price-change{font-size:12px;font-weight:700;padding:2px 8px;border-radius:9999px;}
+
+canvas{width:100%;display:block;background:#000000;border-radius:14px;border:1px solid var(--border);touch-action:none;cursor:grab;}
+canvas:active{cursor:grabbing;}
+#chartCanvas{height:330px;}
+
+.axis-controls{
+  display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;
+  margin-top:10px;padding:8px 12px;border-radius:14px;border:1px solid var(--border);background:var(--bg-surface);
+  font-size:11px;color:var(--text-muted);
+}
+.axis-group{display:flex;align-items:center;gap:6px;}
+.axis-group input[type="range"]{flex:1;padding:0;accent-color:var(--accent);min-width:60px;}
+
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.layer-pill{font-size:11px;padding:5px 11px;color:var(--text-muted);}
+.layer-pill.on{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);}
+.layer-pill.pink.on{border-color:var(--pink);color:var(--pink);background:rgba(249,24,128,0.12);}
+
+.check-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid rgba(47,51,54,0.55);font-size:13px;gap:8px;
+}
+.check-row:last-child{border-bottom:none;padding-bottom:2px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;}
+.metric-cell{
+  background:var(--bg-surface);border:1px solid var(--border);
+  border-radius:14px;padding:10px 12px;
+}
+.metric-label{font-size:11px;color:var(--text-muted);}
+.metric-val{font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;}
+.copy-mini{font-size:10px;padding:3px 8px;margin-top:6px;width:100%;color:var(--text-muted);}
+
+.control-box{
+  background:var(--bg-surface);border:1px solid var(--border);
+  border-radius:14px;padding:10px 12px;margin-bottom:10px;
+}
+.control-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;}
+.sl-editor-row{display:flex;gap:6px;align-items:center;}
+.sl-editor-row input{flex:1;min-width:0;font-variant-numeric:tabular-nums;border-color:rgba(249,24,128,0.5);}
+.sl-step-btn{padding:6px 10px;border-radius:10px;}
+input[type="range"]{width:100%;padding:0;accent-color:var(--accent);}
+
+.progress-wrap{margin-bottom:10px;}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+.bar{height:6px;background:var(--bg-hover);border-radius:9999px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--green);transition:width 0.25s;border-radius:9999px;}
+.bar-fill.red{background:var(--red);}
+.bar-fill.amber{background:var(--amber);}
+
+.open-pos-card{
+  background:var(--accent-bg);border:1px solid rgba(29,155,240,0.4);
+  border-radius:14px;padding:10px 12px;margin-bottom:10px;
+}
+.journal-item{
+  padding:10px 0;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;
+  animation:slideIn 0.3s ease;
+}
+.journal-item:last-child{border-bottom:none;}
+.del-trade-btn{border:none;color:var(--text-muted);padding:4px 8px;font-size:12px;}
+.manual-row{display:grid;grid-template-columns:96px 1fr auto;gap:6px;margin-top:8px;}
+
+.alert-banner{
+  display:none;background:var(--red-bg);border:1px solid rgba(244,33,46,0.5);
+  border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:12px;
+}
+
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(91,112,131,0.4);backdrop-filter:blur(4px);z-index:50;align-items:center;justify-content:center;padding:16px;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:var(--bg-main);border:1px solid var(--border);border-radius:16px;width:100%;max-width:420px;padding:18px;}
+.form-group{margin-bottom:10px;}
+.form-group label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;}
+.form-group input,.form-group select{width:100%;border-radius:12px;}
+
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(0,0,0,0.9);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);z-index:30;padding:6px;
+}
+@media(max-width:920px){.bottom-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}}
+.nav-btn{border:none;color:var(--text-muted);padding:9px;font-size:12px;}
+.nav-btn.active{color:var(--accent);background:var(--accent-bg);}
+
+@keyframes flashWin{0%{background:rgba(0,186,124,0.18);}100%{background:transparent;}}
+@keyframes flashLoss{0%{background:rgba(244,33,46,0.18);}100%{background:transparent;}}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-24px);}}
 .anim-win{animation:flashWin 0.9s ease-out;}
 .anim-loss{animation:flashLoss 0.9s ease-out;}
-.pnl-toast{position:fixed;top:64px;right:18px;z-index:60;padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px;pointer-events:none;animation:floatUp 1.3s ease-out forwards;}
+.pnl-toast{position:fixed;top:64px;right:18px;z-index:60;padding:8px 16px;border-radius:9999px;font-weight:800;font-size:13px;pointer-events:none;animation:floatUp 1.4s ease-out forwards;}
 </style>
 </head>
 <body>
@@ -97,11 +220,11 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
   <div class="brand">
     <div class="logo">FTP</div>
     <div>
-      <h1>FutureTP Copilot <span class="badge blue">v5.4 Multi</span> <span class="badge" id="killzoneBadge">Sesión</span></h1>
+      <h1>FutureTP <span class="pill-tag blue">v5.5</span> <span class="pill-tag" id="killzoneBadge">Sesión</span> <span class="pill-tag" id="utcResetBadge" title="Reinicio diario Kraken Prop a las 00:30 UTC">Corte 00:30 UTC: --</span></h1>
       <div class="sub-status">
         <span class="dot" id="connDot"></span>
-        <span id="connText">Iniciando...</span>
-        <button id="retryFeedBtn" style="padding:2px 6px;font-size:10px;">Reconectar</button>
+        <span id="connText">Conectando...</span>
+        <button id="retryFeedBtn" style="padding:2px 8px;font-size:11px;">Reconectar</button>
       </div>
     </div>
   </div>
@@ -116,131 +239,140 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
       <option value="3m">3m</option>
       <option value="15m" selected>15m</option>
       <option value="1h">1h</option>
+      <option value="4h">4h</option>
     </select>
-    <button id="downloadBtn" class="primary">Guardar HTML</button>
+    <button id="downloadBtn" class="btn-white">Guardar HTML</button>
   </div>
 </header>
 
 <div class="account-bar">
   <div class="account-pills" id="accountTabsContainer"></div>
-  <div style="display:flex;gap:6px;align-items:center;">
-    <button id="openNewAccModalBtn" class="secondary" style="padding:5px 9px;font-size:11px;">+ Nueva Cuenta</button>
-    <button id="editAccModalBtn" style="padding:5px 9px;font-size:11px;">Ajustar</button>
+  <div style="display:flex;gap:6px;align-items:center;padding:6px 0;">
+    <button id="openNewAccModalBtn" class="btn-accent" style="padding:5px 12px;font-size:11px;">+ Cuenta</button>
+    <button id="editAccModalBtn" style="padding:5px 12px;font-size:11px;">Ajustar</button>
   </div>
 </div>
 
 <div class="container">
-  <div id="tab-chart" class="tab-section active-tab">
-    <div class="card" id="chartCard">
-      <div class="price-hero">
-        <span class="price-big" id="livePrice">--</span>
-        <span class="price-change" id="priceDelta">0.00%</span>
-        <span style="font-size:11px;color:var(--text-muted);" id="pdLevelsText">PDH: -- | PDL: --</span>
-      </div>
-      <canvas id="chartCanvas"></canvas>
-      <div class="zoom-bar">
-        <span>Zoom:</span>
-        <button id="zoomOutBtn" style="padding:2px 8px;">-</button>
-        <input type="range" id="zoomSlider" min="20" max="200" step="5" value="75" />
-        <button id="zoomInBtn" style="padding:2px 8px;">+</button>
-        <button id="resetViewBtn" class="secondary" style="padding:3px 8px;font-size:11px;">Centrar</button>
-      </div>
-      <div class="layers">
-        <button class="layer-pill on" data-layer="magnet">🧲 Imán Liquidez</button>
-        <button class="layer-pill on" data-layer="pd">PDH / PDL</button>
-        <button class="layer-pill on" data-layer="liq">BSL / SSL</button>
-        <button class="layer-pill on" data-layer="setup">Setup (SL/TP)</button>
-        <button class="layer-pill pink on" data-layer="openSl">SL Abiertas</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Semáforo Institucional FutureTP</span>
-        <span class="badge" id="signalBadge">EN VIGILANCIA</span>
-      </div>
-      <div class="check-item"><span>1. Barrido de Liquidez (Sweep SSL / BSL)</span><strong id="chkSweep" style="color:var(--amber)">Analizando</strong></div>
-      <div class="check-item"><span>2. Imán de Liquidez Más Cercano</span><strong id="chkMagnet" style="color:var(--blue)">Calculando</strong></div>
-      <div class="check-item"><span>3. Mercado y Horario Institucional</span><strong id="chkSession">--</strong></div>
-      <div class="check-item"><span>4. Regla Apalancamiento Kraken Prop</span><strong id="chkLevRule" style="color:var(--green)">OK (≤ 10x)</strong></div>
-    </div>
-
-    <div class="card setup-card">
-      <div class="card-header">
-        <div>
-          <span class="card-title" style="color:var(--text-main);">Posible Operación · <span id="setupAccNameLabel" style="color:#60a5fa;">Cuenta Activa</span></span>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" id="setupReason">Basado en liquidez cercana y Order Block activo</div>
+  <div class="col-main">
+    <div id="tab-chart" class="tab-section active-tab">
+      <div class="feed-block" id="chartCard">
+        <div class="price-hero">
+          <span class="price-big" id="livePrice">--</span>
+          <span class="price-change" id="priceDelta">0.00%</span>
+          <span class="block-sub" id="pdLevelsText">PDH: -- | PDL: --</span>
         </div>
-        <div style="display:flex;gap:4px;">
-          <button id="forceLongBtn" style="padding:4px 8px;font-size:11px;" class="active">LONG</button>
-          <button id="forceShortBtn" style="padding:4px 8px;font-size:11px;">SHORT</button>
+        <canvas id="chartCanvas"></canvas>
+        <div class="axis-controls">
+          <div class="axis-group">
+            <span>Velas X:</span>
+            <input type="range" id="zoomSlider" min="20" max="200" step="5" value="75" />
+          </div>
+          <div class="axis-group">
+            <span>Altura Y:</span>
+            <input type="range" id="yScaleSlider" min="40" max="250" step="5" value="100" />
+          </div>
+          <button id="resetViewBtn" style="padding:4px 10px;font-size:11px;">Centrar</button>
+        </div>
+        <div class="layers">
+          <button class="layer-pill on" data-layer="magnet">Imán Liquidez</button>
+          <button class="layer-pill on" data-layer="pd">PDH / PDL</button>
+          <button class="layer-pill on" data-layer="liq">BSL / SSL</button>
+          <button class="layer-pill on" data-layer="setup">Setup (SL/TP)</button>
+          <button class="layer-pill pink on" data-layer="openSl">SL Abiertas</button>
         </div>
       </div>
-      <div class="grid-3">
-        <div class="stat-box"><div class="stat-label">Entrada Limit</div><div class="stat-val" id="setupEntry" style="color:var(--blue)">--</div><button class="copy-mini" onclick="copyVal('setupEntry')">Copiar</button></div>
-        <div class="stat-box"><div class="stat-label">SL Estructural</div><div class="stat-val" id="setupSl" style="color:var(--red)">--</div><button class="copy-mini" onclick="copyVal('setupSl')">Copiar</button></div>
-        <div class="stat-box"><div class="stat-label">TP Objetivo (1:2.5)</div><div class="stat-val" id="setupTp" style="color:var(--green)">--</div><button class="copy-mini" onclick="copyVal('setupTp')">Copiar</button></div>
+
+      <div class="feed-block">
+        <div class="block-header">
+          <span class="block-title">Checklist Institucional</span>
+          <span class="pill-tag" id="signalBadge">EN VIGILANCIA</span>
+        </div>
+        <div class="check-row"><span class="block-sub">Barrido de Liquidez (SSL / BSL)</span><strong id="chkSweep" style="color:var(--amber)">Analizando</strong></div>
+        <div class="check-row"><span class="block-sub">Imán de Liquidez Más Cercano</span><strong id="chkMagnet" style="color:var(--accent)">Calculando</strong></div>
+        <div class="check-row"><span class="block-sub">Sesión y Horario</span><strong id="chkSession">--</strong></div>
+        <div class="check-row"><span class="block-sub">Apalancamiento Kraken Prop</span><strong id="chkLevRule" style="color:var(--green)">OK</strong></div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-muted);padding-top:4px;">
-        <span id="setupDistInfo">Distancia SL: -- | Lotaje: --</span>
-        <strong style="color:var(--green);" id="setupRrInfo">R:R 1:2.5</strong>
+
+      <div class="feed-block">
+        <div class="block-header">
+          <div>
+            <span class="block-title">Setup Proyectado · <span id="setupAccNameLabel" style="color:var(--accent);">Cuenta</span></span>
+            <div class="block-sub" id="setupReason">Lectura de liquidez activa</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="forceLongBtn" style="padding:4px 10px;font-size:11px;" class="active">LONG</button>
+            <button id="forceShortBtn" style="padding:4px 10px;font-size:11px;">SHORT</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="metric-cell"><div class="metric-label">Entrada Limit</div><div class="metric-val" id="setupEntry" style="color:var(--accent)">--</div><button class="copy-mini" onclick="copyVal('setupEntry')">Copiar</button></div>
+          <div class="metric-cell"><div class="metric-label">SL Estructural</div><div class="metric-val" id="setupSl" style="color:var(--red)">--</div><button class="copy-mini" onclick="copyVal('setupSl')">Copiar</button></div>
+          <div class="metric-cell"><div class="metric-label">TP Objetivo (1:2.5)</div><div class="metric-val" id="setupTp" style="color:var(--green)">--</div><button class="copy-mini" onclick="copyVal('setupTp')">Copiar</button></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted);">
+          <span id="setupDistInfo">SL: -- | Lotaje: --</span>
+          <strong style="color:var(--green);">R:R 1:2.5</strong>
+        </div>
       </div>
     </div>
   </div>
 
   <div>
     <div id="tab-risk" class="tab-section">
-      <div class="card" id="riskCard">
-        <div class="card-header">
-          <span class="card-title" id="calcCardTitle">Calculadora · $25K</span>
-          <select id="riskPctSelect" style="font-size:11px;padding:4px 8px;">
+      <div class="feed-block" id="riskCard">
+        <div class="block-header">
+          <span class="block-title" id="calcCardTitle">Calculadora</span>
+          <select id="riskPctSelect" style="font-size:11px;padding:4px 10px;">
             <option value="0.0025">Riesgo 0.25%</option>
             <option value="0.005" selected>Riesgo 0.50%</option>
             <option value="0.01">Riesgo 1.00%</option>
           </select>
         </div>
 
-        <div class="lev-box">
-          <div class="lev-top">
-            <span>Stop Loss de la Operación</span>
-            <span id="slModeBadge" class="badge blue" style="font-size:10px;">AUTO ESTRUCTURAL</span>
+        <div class="control-box">
+          <div class="control-top">
+            <span>Stop Loss (Cierre Automático)</span>
+            <span id="slModeBadge" class="pill-tag blue" style="font-size:10px;">AUTO</span>
           </div>
           <div class="sl-editor-row">
-            <button id="slMinusBtn" class="sl-step-btn" title="Bajar SL">-</button>
+            <button id="slMinusBtn" class="sl-step-btn">-</button>
             <input type="number" id="customSlInput" step="any" placeholder="Precio SL" />
-            <button id="slPlusBtn" class="sl-step-btn" title="Subir SL">+</button>
-            <button id="slAutoBtn" class="secondary" style="padding:6px 8px;font-size:11px;">Auto</button>
+            <button id="slPlusBtn" class="sl-step-btn">+</button>
+            <button id="slAutoBtn" style="padding:6px 10px;font-size:11px;">Auto</button>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:5px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:6px;">
             <span id="slDistCalcInfo">Distancia: --</span>
-            <span>Ajusta el lotaje y se dibuja en gráfico</span>
+            <span>Comisión 0.08% incluida al tocar SL</span>
           </div>
         </div>
 
-        <div class="lev-box">
-          <div class="lev-top">
-            <span>Apalancamiento Kraken Prop</span>
-            <strong style="color:var(--green);font-size:14px;" id="levDisplay">10x <span style="font-size:11px;color:var(--text-muted);">(Máx 10x BTC)</span></strong>
+        <div class="control-box">
+          <div class="control-top">
+            <span>Apalancamiento</span>
+            <strong style="color:var(--text-main);" id="levDisplay">10x</strong>
           </div>
           <input type="range" id="levSlider" min="1" max="10" step="1" value="10" />
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px;">
-            <span>1x Conservador</span><span>5x Altcoins Máx</span><span>10x BTC Máx</span>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:5px;">
+            <span>1x Swing</span><span>5x Altcoins</span><span>10x BTC Máx</span>
           </div>
         </div>
+
         <div class="grid-2">
-          <div class="stat-box"><div class="stat-label" id="riskLabel">Lotaje ($125 riesgo)</div><div class="stat-val" id="posSize">--</div></div>
-          <div class="stat-box"><div class="stat-label">Margen Necesario</div><div class="stat-val" id="marginReq" style="color:var(--blue)">--</div></div>
-          <div class="stat-box"><div class="stat-label">Margen Libre Cuenta</div><div class="stat-val" id="freeMarginVal" style="color:var(--green)">--</div></div>
-          <div class="stat-box"><div class="stat-label">SL Activo Orden</div><div class="stat-val" id="slVal" style="color:#f472b6">--</div></div>
+          <div class="metric-cell"><div class="metric-label" id="riskLabel">Lotaje</div><div class="metric-val" id="posSize">--</div></div>
+          <div class="metric-cell"><div class="metric-label">Margen Usado</div><div class="metric-val" id="marginReq" style="color:var(--accent)">--</div></div>
+          <div class="metric-cell"><div class="metric-label">Margen Libre</div><div class="metric-val" id="freeMarginVal" style="color:var(--green)">--</div></div>
+          <div class="metric-cell"><div class="metric-label">SL Activo</div><div class="metric-val" id="slVal" style="color:var(--pink)">--</div></div>
         </div>
-        <div class="lev-box" style="margin-bottom:10px;">
-          <div class="lev-top">
-            <span>Escudo Anti-Overtrading (Cuenta)</span>
-            <strong id="dailyTradesCounter" style="color:var(--green);">0 / 3 trades</strong>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Límite Diario de Trades</span>
+            <strong id="dailyTradesCounter" style="color:var(--green);">0 / 3</strong>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-muted);">
-            <span>Máx. trades/día en esta cuenta:</span>
-            <select id="maxDailyTradesSelect" style="padding:3px 7px;font-size:11px;">
+            <span>Máximo por ciclo (00:30 UTC):</span>
+            <select id="maxDailyTradesSelect" style="padding:3px 8px;font-size:11px;">
               <option value="2">2 trades</option>
               <option value="3" selected>3 trades</option>
               <option value="5">5 trades</option>
@@ -248,75 +380,86 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
             </select>
           </div>
         </div>
-        <div id="overtradingLockBanner" class="lock-banner">
+
+        <div id="overtradingLockBanner" class="alert-banner">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <div>
-              <strong style="color:var(--red);">BLOQUEO ACTIVO</strong>
-              <div id="lockReasonText" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Límite diario alcanzado.</div>
+              <strong style="color:var(--red);">PROTECCIÓN ACTIVA</strong>
+              <div id="lockReasonText" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Límite diario de trades o pérdida alcanzado.</div>
             </div>
-            <button id="overrideLockBtn" style="padding:4px 8px;font-size:11px;">Desbloquear</button>
+            <button id="overrideLockBtn" style="padding:4px 10px;font-size:11px;">Desbloquear</button>
           </div>
         </div>
-        <div id="marginWarnBanner" class="lock-banner" style="background:var(--amber-bg);border-color:var(--amber);">
-          <strong style="color:var(--amber);">MARGEN INSUFICIENTE EN ESTA CUENTA</strong>
-          <div id="marginWarnText" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Cierra alguna operación abierta o reduce el riesgo.</div>
+
+        <div id="marginWarnBanner" class="alert-banner" style="background:var(--amber-bg);border-color:rgba(255,212,0,0.45);">
+          <strong style="color:var(--amber);">MARGEN INSUFICIENTE</strong>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Reduce el riesgo o cierra una posición abierta.</div>
         </div>
+
         <div id="openPositionsContainer"></div>
+
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button id="buyBtn" class="primary">Abrir LONG <span class="btnSymLabel">BTC</span></button>
-          <button id="sellBtn" class="danger">Abrir SHORT <span class="btnSymLabel">BTC</span></button>
+          <button id="buyBtn" class="btn-green">Abrir LONG <span class="btnSymLabel">BTC</span></button>
+          <button id="sellBtn" class="btn-red">Abrir SHORT <span class="btnSymLabel">BTC</span></button>
         </div>
       </div>
     </div>
 
     <div id="tab-journal" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Resumen Global Multi-Cuenta</span>
-          <span class="badge blue" id="globalAccCountBadge">3 Cuentas</span>
+      <div class="feed-block">
+        <div class="block-header">
+          <span class="block-title">Resumen Global</span>
+          <span class="pill-tag blue" id="globalAccCountBadge">3 Cuentas</span>
         </div>
         <div class="grid-3" style="margin-bottom:0;">
-          <div class="stat-box"><div class="stat-label">Capital Total</div><div class="stat-val" id="globalCapVal">$100,000</div></div>
-          <div class="stat-box"><div class="stat-label">PnL Combinado</div><div class="stat-val" id="globalPnlVal">$0.00</div></div>
-          <div class="stat-box"><div class="stat-label">Acierto Global</div><div class="stat-val" id="globalWinVal">0%</div></div>
+          <div class="metric-cell"><div class="metric-label">Capital Total</div><div class="metric-val" id="globalCapVal">$100,000</div></div>
+          <div class="metric-cell"><div class="metric-label">PnL Neto</div><div class="metric-val" id="globalPnlVal">$0.00</div></div>
+          <div class="metric-cell"><div class="metric-label">Acierto</div><div class="metric-val" id="globalWinVal">0%</div></div>
         </div>
       </div>
 
-      <div class="card" id="journalCard">
-        <div class="card-header">
-          <span class="card-title" id="journalHeaderTitle">Estado Desafío</span>
-          <div style="display:flex;gap:4px;flex-wrap:wrap;">
-            <button id="exportCsvBtn" class="secondary" style="padding:5px 7px;font-size:11px;">CSV</button>
-            <button id="backupJsonBtn" class="secondary" style="padding:5px 7px;font-size:11px;">Respaldo</button>
-            <button id="restoreJsonBtn" style="padding:5px 7px;font-size:11px;">Cargar</button>
+      <div class="feed-block" id="journalCard">
+        <div class="block-header">
+          <span class="block-title" id="journalHeaderTitle">Estado Cuenta</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button id="exportCsvBtn" style="padding:4px 9px;font-size:11px;">CSV</button>
+            <button id="backupJsonBtn" style="padding:4px 9px;font-size:11px;">Backup</button>
+            <button id="restoreJsonBtn" style="padding:4px 9px;font-size:11px;">Cargar</button>
             <input type="file" id="restoreFileInput" accept=".json" style="display:none;" />
-            <button id="resetChallengeBtn" class="danger" style="padding:5px 7px;font-size:11px;">Limpiar</button>
+            <button id="resetChallengeBtn" class="btn-outline-red" style="padding:4px 9px;font-size:11px;">Limpiar</button>
           </div>
         </div>
+
         <div class="grid-2">
-          <div class="stat-box" id="balanceBox"><div class="stat-label">Balance Cuenta</div><div class="stat-val" id="currentBalanceVal">$25,000.00</div></div>
-          <div class="stat-box"><div class="stat-label">PnL Neto / Acierto</div><div class="stat-val" id="totalPnl">$0.00 (0%)</div></div>
+          <div class="metric-cell"><div class="metric-label">Balance Actual</div><div class="metric-val" id="currentBalanceVal">$25,000.00</div></div>
+          <div class="metric-cell"><div class="metric-label">PnL / Acierto</div><div class="metric-val" id="totalPnl">$0.00 (0%)</div></div>
         </div>
+
         <div class="progress-wrap">
           <div class="progress-top"><span id="targetLabel">Objetivo (+8.0%)</span><span id="targetPct">0.00% / 8.00%</span></div>
           <div class="bar"><div class="bar-fill" id="targetBar" style="width:0%"></div></div>
         </div>
+
         <div class="progress-wrap">
-          <div class="progress-top"><span id="ddLabel">Drawdown Máximo (-6.0%)</span><span id="ddPct">0.00% / 6.00%</span></div>
+          <div class="progress-top"><span id="dailyDdLabel">Daily Loss Guard (-3.0% · 00:30 UTC)</span><span id="dailyDdPct">0.00% / 3.00%</span></div>
+          <div class="bar"><div class="bar-fill amber" id="dailyDdBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-top"><span id="ddLabel">Drawdown Máximo Total (-6.0%)</span><span id="ddPct">0.00% / 6.00%</span></div>
           <div class="bar"><div class="bar-fill red" id="ddBar" style="width:0%"></div></div>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span class="stat-label">Registrar cierre manual en esta cuenta:</span>
-            <span style="font-size:10px;color:var(--green);">Guardado por cuenta ✓</span>
-          </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px;">
+          <span class="metric-label">Registrar operación manual (Kraken):</span>
           <div class="manual-row">
             <select id="manualSide"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
-            <input type="number" id="manualPnlInput" placeholder="PnL USD (ej: 320 o -110)" step="0.01" />
-            <button id="addManualBtn" class="primary">Guardar</button>
+            <input type="number" id="manualPnlInput" placeholder="PnL USD (ej: 215 o -68)" step="0.01" />
+            <button id="addManualBtn" class="btn-white">Guardar</button>
           </div>
         </div>
-        <div id="journalList" style="margin-top:10px;max-height:240px;overflow-y:auto;"></div>
+
+        <div id="journalList" style="margin-top:10px;max-height:260px;overflow-y:auto;"></div>
       </div>
     </div>
   </div>
@@ -324,18 +467,19 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
 
 <div class="modal-backdrop" id="accountModal">
   <div class="modal-box">
-    <div class="card-header">
-      <strong id="modalTitle" style="font-size:14px;">Nueva Cuenta de Fondeo</strong>
-      <button id="closeModalBtn" style="padding:3px 8px;">✕</button>
+    <div class="block-header">
+      <strong id="modalTitle" style="font-size:15px;">Nueva Cuenta</strong>
+      <button id="closeModalBtn" style="padding:4px 9px;">✕</button>
     </div>
     <div class="form-group">
-      <label>Nombre (ej. Kraken 25K #1, Kraken 50K)</label>
-      <input type="text" id="accNameInput" placeholder="Kraken 25K #1" />
+      <label>Nombre de la cuenta</label>
+      <input type="text" id="accNameInput" placeholder="Kraken 50K Swing" />
     </div>
     <div class="grid-2">
       <div class="form-group">
         <label>Capital Inicial ($)</label>
         <select id="accSizeInput">
+          <option value="5000">$5,000</option>
           <option value="10000">$10,000</option>
           <option value="25000" selected>$25,000</option>
           <option value="50000">$50,000</option>
@@ -343,24 +487,25 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
         </select>
       </div>
       <div class="form-group">
-        <label>Plantilla de Reglas</label>
+        <label>Plantilla Kraken Prop</label>
         <select id="accPresetSelect">
-          <option value="challenge">Challenge (+8% / -6%)</option>
-          <option value="advanced">Advanced (+9% / -3%)</option>
-          <option value="funded">Fondeada (+5% / -6%)</option>
+          <option value="challenge">Challenge (+8% / -6% / 3% diario)</option>
+          <option value="advanced">Advanced (+9% / -3% / 3% diario)</option>
+          <option value="funded">Fondeada (+5% / -6% / 3% diario)</option>
           <option value="custom">Personalizado</option>
         </select>
       </div>
     </div>
-    <div class="grid-2">
+    <div class="grid-3">
       <div class="form-group"><label>Objetivo (%)</label><input type="number" id="accGoalInput" value="8" step="0.5" /></div>
-      <div class="form-group"><label>Drawdown Máx (%)</label><input type="number" id="accDdInput" value="6" step="0.5" /></div>
+      <div class="form-group"><label>DD Máx (%)</label><input type="number" id="accDdInput" value="6" step="0.5" /></div>
+      <div class="form-group"><label>DD Diario (%)</label><input type="number" id="accDailyDdInput" value="3" step="0.5" /></div>
     </div>
-    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
-      <button id="deleteAccountBtn" class="danger" style="display:none;">Eliminar</button>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+      <button id="deleteAccountBtn" class="btn-outline-red" style="display:none;">Eliminar</button>
       <div style="display:flex;gap:8px;margin-left:auto;">
         <button id="cancelModalBtn">Cancelar</button>
-        <button id="saveAccountBtn" class="primary">Guardar</button>
+        <button id="saveAccountBtn" class="btn-white">Guardar</button>
       </div>
     </div>
   </div>
@@ -368,19 +513,19 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--green);}
 
 <div class="bottom-nav">
   <button class="nav-btn active" data-tab="tab-chart">Gráfico</button>
-  <button class="nav-btn" data-tab="tab-risk">Orden / Riesgo</button>
+  <button class="nav-btn" data-tab="tab-risk">Riesgo / SL</button>
   <button class="nav-btn" data-tab="tab-journal">Cuentas / Diario</button>
 </div>
 
 <script>
-const STORAGE_KEY_V5 = "futuretp_multicuentas_v5_4";
-const LEGACY_KEYS = ["futuretp_multicuentas_v5_3", "futuretp_multicuentas_v5_2", "futuretp_multicuentas_v5_1", "futuretp_multicuentas_v5_0"];
+const STORAGE_KEY_V55 = "futuretp_multicuentas_v5_5";
+const LEGACY_KEYS = ["futuretp_multicuentas_v5_4", "futuretp_multicuentas_v5_3", "futuretp_multicuentas_v5_2", "futuretp_multicuentas_v5_1", "futuretp_multicuentas_v5_0"];
 let state = {
   symbol: "BTCUSDT", tf: "15m", candles: [],
   livePrices: { BTCUSDT: 0, ONDOUSDT: 0, SOLUSDT: 0 },
   pdh: null, pdl: null, pollTimer: null,
   layers: { magnet: true, pd: true, liq: true, setup: true, openSl: true },
-  view: { visibleCount: 75, panX: 0, panY: 0 },
+  view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0 },
   setupSide: "AUTO", currentSetup: null,
   customSlPrice: null,
   activeAccountId: null, accounts: []
@@ -388,32 +533,51 @@ let state = {
 let editingAccountId = null;
 
 function uid() { return "acc_" + Math.random().toString(36).slice(2, 9); }
+
+// Ciclo diario oficial Kraken Prop: reinicio a las 00:30 UTC
+function getPropCycleKey(dateObj = new Date()) {
+  const shifted = new Date(dateObj.getTime() - 30 * 60 * 1000);
+  return `${shifted.getUTCFullYear()}-${String(shifted.getUTCMonth() + 1).padStart(2, "0")}-${String(shifted.getUTCDate()).padStart(2, "0")}`;
+}
+
 function getTodayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+
 function createDefaultAccounts() {
   return [
-    { id: uid(), name: "Kraken 25K #1", size: 25000, goalPct: 8, maxDdPct: 6, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
-    { id: uid(), name: "Kraken 25K #2", size: 25000, goalPct: 8, maxDdPct: 6, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
-    { id: uid(), name: "Kraken 50K", size: 50000, goalPct: 8, maxDdPct: 6, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] }
+    { id: uid(), name: "Kraken 50K Swing", size: 50000, goalPct: 8, maxDdPct: 6, dailyDdPct: 3, riskPct: 0.005, leverage: 3, maxDailyTrades: 2, lockOverridden: false, trades: [], openPositions: [] },
+    { id: uid(), name: "Kraken 10K Adv", size: 10000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
+    { id: uid(), name: "Kraken 25K", size: 25000, goalPct: 8, maxDdPct: 6, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] }
   ];
 }
+
+function normalizeAccount(a) {
+  if (typeof a.dailyDdPct !== "number") a.dailyDdPct = 3;
+  if (!Array.isArray(a.trades)) a.trades = [];
+  if (!Array.isArray(a.openPositions)) a.openPositions = [];
+  return a;
+}
+
 function getActiveAccount() {
   let acc = state.accounts.find(a => a.id === state.activeAccountId);
   if (!acc && state.accounts.length) { acc = state.accounts[0]; state.activeAccountId = acc.id; }
-  return acc;
+  return acc ? normalizeAccount(acc) : null;
 }
+
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function saveState() { safeSet(STORAGE_KEY_V5, JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })); }
+function saveState() { safeSet(STORAGE_KEY_V55, JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })); }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V5);
+  const raw = safeGet(STORAGE_KEY_V55);
   if (raw) {
     try {
       const p = JSON.parse(raw);
       if (Array.isArray(p.accounts) && p.accounts.length) {
-        state.accounts = p.accounts; state.activeAccountId = p.activeAccountId || p.accounts[0].id; return;
+        state.accounts = p.accounts.map(normalizeAccount);
+        state.activeAccountId = p.activeAccountId || state.accounts[0].id;
+        return;
       }
     } catch (e) {}
   }
@@ -423,7 +587,10 @@ function loadSaved() {
       try {
         const p = JSON.parse(old);
         if (Array.isArray(p.accounts) && p.accounts.length) {
-          state.accounts = p.accounts; state.activeAccountId = p.activeAccountId || p.accounts[0].id; saveState(); return;
+          state.accounts = p.accounts.map(normalizeAccount);
+          state.activeAccountId = p.activeAccountId || state.accounts[0].id;
+          saveState();
+          return;
         }
       } catch (e) {}
     }
@@ -433,7 +600,7 @@ function loadSaved() {
   saveState();
 }
 
-function triggerCloseFeedback(pnl) {
+function triggerCloseFeedback(pnl, labelPrefix = "") {
   const isWin = pnl >= 0;
   const cls = isWin ? "anim-win" : "anim-loss";
   ["riskCard", "journalCard"].forEach(id => {
@@ -442,16 +609,55 @@ function triggerCloseFeedback(pnl) {
   });
   const toast = document.createElement("div");
   toast.className = "pnl-toast";
-  toast.style.background = isWin ? "rgba(16,185,129,0.92)" : "rgba(239,68,68,0.92)";
-  toast.style.color = isWin ? "#041b11" : "#fff";
-  toast.textContent = `${isWin ? "+" : ""}$${pnl.toFixed(2)} NETO`;
+  toast.style.background = isWin ? "var(--green)" : "var(--red)";
+  toast.style.color = isWin ? "#000" : "#fff";
+  toast.textContent = `${labelPrefix}${isWin ? "+" : ""}$${pnl.toFixed(2)} NETO`;
   document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 1350);
+  setTimeout(() => toast.remove(), 1450);
+}
+
+// Ejecución automática de Stop Loss con descuento de comisión real (0.08% ida/vuelta)
+function checkAutoStopLoss() {
+  const acc = getActiveAccount();
+  if (!acc || !acc.openPositions || !acc.openPositions.length) return;
+  let closedAny = false;
+  for (let i = acc.openPositions.length - 1; i >= 0; i--) {
+    const p = acc.openPositions[i];
+    const cur = state.livePrices[p.symbol];
+    if (!cur || !p.sl) continue;
+    const hitSl = (p.side === "LONG" && cur <= p.sl) || (p.side === "SHORT" && cur >= p.sl);
+    if (hitSl) {
+      const exit = p.sl;
+      const pnl = (p.side === "LONG" ? exit - p.entry : p.entry - exit) * p.units - (p.entry * p.units * 0.0008);
+      const now = new Date();
+      acc.trades.push({
+        date: getTodayStr(),
+        cycleKey: getPropCycleKey(now),
+        symbol: p.symbol,
+        side: p.side,
+        note: `SL Auto ${fmtPrice(p.entry, p.symbol)} → ${fmtPrice(exit, p.symbol)} (${p.lev}x)`,
+        pnl,
+        time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+      });
+      acc.openPositions.splice(i, 1);
+      closedAny = true;
+      triggerCloseFeedback(pnl, "SL AUTO · ");
+    }
+  }
+  if (closedAny) saveState();
 }
 
 function getUsedMargin(acc) {
   if (!acc || !acc.openPositions) return 0;
   return acc.openPositions.reduce((sum, p) => sum + ((p.entry * p.units) / (p.lev || 10)), 0);
+}
+
+function getFloatingPnl(acc) {
+  if (!acc || !acc.openPositions) return 0;
+  return acc.openPositions.reduce((sum, p) => {
+    const cur = state.livePrices[p.symbol] || p.entry;
+    return sum + (p.side === "LONG" ? cur - p.entry : p.entry - cur) * p.units;
+  }, 0);
 }
 
 function getMaxLeverage(sym) { return sym === "BTCUSDT" ? 10 : 5; }
@@ -463,7 +669,7 @@ function syncControlsToAccount() {
   slider.max = String(maxLev);
   if (acc.leverage > maxLev) acc.leverage = maxLev;
   slider.value = String(acc.leverage);
-  document.getElementById("levDisplay").innerHTML = `${acc.leverage}x <span style="font-size:11px;color:var(--text-muted);">(Máx ${maxLev}x ${state.symbol.replace("USDT", "")})</span>`;
+  document.getElementById("levDisplay").textContent = `${acc.leverage}x (Máx ${maxLev}x)`;
   document.getElementById("chkLevRule").textContent = `OK (${acc.leverage}x / Máx ${maxLev}x)`;
   document.getElementById("riskPctSelect").value = String(acc.riskPct || 0.005);
   document.getElementById("maxDailyTradesSelect").value = String(acc.maxDailyTrades || 3);
@@ -476,27 +682,36 @@ function renderAccountTabs() {
     const net = acc.trades.reduce((s, t) => s + t.pnl, 0);
     const openCnt = (acc.openPositions || []).length;
     const sel = acc.id === state.activeAccountId;
-    return `<button class="acc-pill ${sel ? "selected" : ""}" onclick="selectAccount('${acc.id}')"><strong>${acc.name}</strong><span style="color:${net >= 0 ? "var(--green)" : "var(--red)"};">${net >= 0 ? "+" : ""}$${net.toFixed(0)}</span>${openCnt > 0 ? `<span class="badge blue" style="padding:1px 5px;font-size:10px;">${openCnt} viva</span>` : ""}</button>`;
+    return `<button class="acc-tab ${sel ? "selected" : ""}" onclick="selectAccount('${acc.id}')"><span>${acc.name}</span><span style="font-size:11px;color:${net >= 0 ? "var(--green)" : "var(--red)"};">${net >= 0 ? "+" : ""}$${net.toFixed(0)}</span>${openCnt > 0 ? `<span class="pill-tag blue" style="padding:1px 6px;font-size:10px;">${openCnt}</span>` : ""}</button>`;
   }).join("");
 }
 function selectAccount(id) { state.activeAccountId = id; saveState(); syncControlsToAccount(); renderAll(); }
 
-function updateKillzoneStatus() {
+function updateKillzoneAndUtcReset() {
   const now = new Date(), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
   const badge = document.getElementById("killzoneBadge"), chk = document.getElementById("chkSession");
   if (day === 6 || (day === 0 && mins < 23 * 60)) {
-    badge.textContent = "Fin de Semana"; badge.className = "badge short";
+    badge.textContent = "Fin de Semana"; badge.className = "pill-tag red";
     chk.textContent = "Fin de semana (Baja liquidez)"; chk.style.color = "var(--red)";
   } else if (mins >= 9 * 60 && mins < 12 * 60) {
-    badge.textContent = "KZ Londres"; badge.className = "badge";
+    badge.textContent = "KZ Londres"; badge.className = "pill-tag green";
     chk.textContent = "Killzone Londres (Alta liquidez)"; chk.style.color = "var(--green)";
   } else if (mins >= 14 * 60 + 30 && mins < 17 * 60 + 30) {
-    badge.textContent = "KZ Nueva York"; badge.className = "badge";
+    badge.textContent = "KZ Nueva York"; badge.className = "pill-tag green";
     chk.textContent = "Killzone Nueva York (Máximo volumen)"; chk.style.color = "var(--green)";
   } else {
-    badge.textContent = "Fuera KZ"; badge.className = "badge warn";
-    chk.textContent = "Sesión tranquila (Exigir barrido limpio)"; chk.style.color = "var(--amber)";
+    badge.textContent = "Fuera KZ"; badge.className = "pill-tag warn";
+    chk.textContent = "Sesión tranquila (Exigir barrido)"; chk.style.color = "var(--amber)";
   }
+
+  // Cuenta atrás hasta las 00:30 UTC (corte diario Kraken Prop)
+  const nextReset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 30, 0, 0));
+  if (now >= nextReset) nextReset.setUTCDate(nextReset.getUTCDate() + 1);
+  const diffMins = Math.max(0, Math.floor((nextReset - now) / 60000));
+  const h = Math.floor(diffMins / 60), m = diffMins % 60;
+  const resetBadge = document.getElementById("utcResetBadge");
+  resetBadge.textContent = `Corte 00:30 UTC: ${h}h ${String(m).padStart(2, "0")}m`;
+  resetBadge.className = diffMins <= 30 ? "pill-tag warn" : "pill-tag";
 }
 
 function copyVal(id) {
@@ -537,7 +752,7 @@ async function getMarketCandles(sym, tf, limit = 220) {
       return { src: "Binance", list: d.map(k => ({ time: +k[0], open: +k[1], high: +k[2], low: +k[3], close: +k[4] })) };
     }
   }
-  const cbMap = { "1m": 60, "3m": 300, "15m": 900, "1h": 3600, "1d": 86400 };
+  const cbMap = { "1m": 60, "3m": 300, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400 };
   const cbData = await fetchJson(`https://api.exchange.coinbase.com/products/${sym.replace("USDT", "-USD")}/candles?granularity=${cbMap[tf] || 900}`);
   if (Array.isArray(cbData) && cbData.length >= 2) {
     return {
@@ -556,11 +771,11 @@ async function refreshAllMarketData() {
     state.candles = res.list;
     state.livePrices[sym] = res.list[res.list.length - 1].close;
     dot.classList.remove("warn");
-    txt.textContent = `En vivo (${res.src}) · ${sym} ${tf}`;
+    txt.textContent = `${res.src} · ${sym} ${tf}`;
     renderAll();
   } else if (!state.candles.length) {
     dot.classList.add("warn");
-    txt.textContent = `Sin respuesta de red · Pulsa Reconectar`;
+    txt.textContent = `Sin conexión · Pulsa Reconectar`;
   }
 
   const acc = getActiveAccount();
@@ -571,6 +786,7 @@ async function refreshAllMarketData() {
         if (sub && sub.list.length) state.livePrices[p.symbol] = sub.list[sub.list.length - 1].close;
       }
     }
+    checkAutoStopLoss();
     renderOpenPositions();
   }
 
@@ -655,6 +871,19 @@ function computeTradeSetup(data) {
   return state.currentSetup;
 }
 
+// Dibuja píldora opaca para que las etiquetas nunca se pisen ni tapen velas
+function drawPriceBadge(ctx, text, x, y, bgColor, textColor = "#e7e9ea") {
+  ctx.font = "bold 10px -apple-system, BlinkMacSystemFont, monospace";
+  const w = ctx.measureText(text).width + 10;
+  const h = 15;
+  ctx.fillStyle = bgColor;
+  ctx.beginPath();
+  ctx.roundRect(x, y - h + 3, w, h, 4);
+  ctx.fill();
+  ctx.fillStyle = textColor;
+  ctx.fillText(text, x + 5, y - 1);
+}
+
 function drawCharts() {
   const c = document.getElementById("chartCanvas");
   const dpr = window.devicePixelRatio || 1;
@@ -679,7 +908,7 @@ function drawCharts() {
   const startIdx = Math.max(0, endIdx - visCount);
   const data = fullData.slice(startIdx, endIdx);
 
-  const padR = 70, padT = 14, padB = 18, plotW = W - padR, plotH = H - padT - padB;
+  const padR = 72, padT = 16, padB = 18, plotW = W - padR, plotH = H - padT - padB;
   let minP = Infinity, maxP = -Infinity;
   data.forEach(k => { if (k.low < minP) minP = k.low; if (k.high > maxP) maxP = k.high; });
   if (state.layers.setup && setup && state.view.panX === 0) {
@@ -695,15 +924,19 @@ function drawCharts() {
       if (p.sl) { minP = Math.min(minP, p.sl, p.entry); maxP = Math.max(maxP, p.sl, p.entry); }
     });
   }
-  const baseRange = (maxP - minP) || maxP * 0.003;
-  const margin = baseRange * 0.12;
-  minP = minP - margin + state.view.panY * baseRange;
-  maxP = maxP + margin + state.view.panY * baseRange;
+
+  // Aplicación de escala vertical independiente (Eje Y)
+  const rawRange = (maxP - minP) || maxP * 0.003;
+  const midPrice = (maxP + minP) / 2;
+  const scaledHalfRange = ((rawRange * 1.24) / 2) / (state.view.yScale || 1.0);
+  minP = midPrice - scaledHalfRange + state.view.panY * (scaledHalfRange * 2);
+  maxP = midPrice + scaledHalfRange + state.view.panY * (scaledHalfRange * 2);
 
   const yOf = p => padT + ((maxP - p) / (maxP - minP)) * plotH;
   const stepX = plotW / Math.max(data.length, 10);
 
-  ctx.strokeStyle = "#141d2e"; ctx.lineWidth = 1; ctx.fillStyle = "#7e8ea8"; ctx.font = "10px monospace";
+  // Rejilla minimalista estilo X
+  ctx.strokeStyle = "#16181c"; ctx.lineWidth = 1; ctx.fillStyle = "#71767b"; ctx.font = "10px monospace";
   for (let i = 0; i <= 4; i++) {
     const val = minP + ((maxP - minP) * i) / 4, y = yOf(val);
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
@@ -715,104 +948,112 @@ function drawCharts() {
       if (m.price < minP || m.price > maxP) return;
       const y = yOf(m.price);
       const isBsl = m.type === "BSL";
-      const alpha = Math.min(0.32, 0.10 + m.hits * 0.05);
-      const grad = ctx.createLinearGradient(0, y - 7, 0, y + 7);
+      const alpha = Math.min(0.28, 0.09 + m.hits * 0.04);
+      const grad = ctx.createLinearGradient(0, y - 6, 0, y + 6);
       if (isBsl) {
-        grad.addColorStop(0, "rgba(249, 115, 22, 0)");
-        grad.addColorStop(0.5, `rgba(249, 115, 22, ${alpha})`);
-        grad.addColorStop(1, "rgba(249, 115, 22, 0)");
+        grad.addColorStop(0, "rgba(255,212,0,0)");
+        grad.addColorStop(0.5, `rgba(255,212,0,${alpha})`);
+        grad.addColorStop(1, "rgba(255,212,0,0)");
       } else {
-        grad.addColorStop(0, "rgba(20, 184, 166, 0)");
-        grad.addColorStop(0.5, `rgba(20, 184, 166, ${alpha})`);
-        grad.addColorStop(1, "rgba(20, 184, 166, 0)");
+        grad.addColorStop(0, "rgba(29,155,240,0)");
+        grad.addColorStop(0.5, `rgba(29,155,240,${alpha})`);
+        grad.addColorStop(1, "rgba(29,155,240,0)");
       }
       ctx.fillStyle = grad;
-      ctx.fillRect(0, y - 7, plotW, 14);
-      ctx.fillStyle = isBsl ? "#fb923c" : "#2dd4bf";
-      ctx.fillText(`🧲 Imán ${m.type} (${m.hits}x) · ${fmtPrice(m.price)}`, 6, y - 4);
+      ctx.fillRect(0, y - 6, plotW, 12);
+      drawPriceBadge(ctx, `Imán ${m.type} (${m.hits}x)`, 6, y - 3, "rgba(0,0,0,0.85)", isBsl ? "#ffd400" : "#1d9bf0");
     });
   }
 
   if (state.layers.pd && state.pdh && state.pdl) {
-    ctx.setLineDash([6, 4]);
-    if (state.pdh >= minP && state.pdh <= maxP) { ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(0, yOf(state.pdh)); ctx.lineTo(plotW, yOf(state.pdh)); ctx.stroke(); ctx.fillStyle = "#f59e0b"; ctx.fillText(`PDH ${fmtPrice(state.pdh)}`, 6, yOf(state.pdh) - 4); }
-    if (state.pdl >= minP && state.pdl <= maxP) { ctx.strokeStyle = "#38bdf8"; ctx.beginPath(); ctx.moveTo(0, yOf(state.pdl)); ctx.lineTo(plotW, yOf(state.pdl)); ctx.stroke(); ctx.fillStyle = "#38bdf8"; ctx.fillText(`PDL ${fmtPrice(state.pdl)}`, 6, yOf(state.pdl) - 4); }
+    ctx.setLineDash([5, 4]);
+    if (state.pdh >= minP && state.pdh <= maxP) {
+      ctx.strokeStyle = "#ffd400"; ctx.beginPath(); ctx.moveTo(0, yOf(state.pdh)); ctx.lineTo(plotW, yOf(state.pdh)); ctx.stroke();
+      drawPriceBadge(ctx, `PDH ${fmtPrice(state.pdh)}`, 6, yOf(state.pdh) - 3, "rgba(0,0,0,0.88)", "#ffd400");
+    }
+    if (state.pdl >= minP && state.pdl <= maxP) {
+      ctx.strokeStyle = "#1d9bf0"; ctx.beginPath(); ctx.moveTo(0, yOf(state.pdl)); ctx.lineTo(plotW, yOf(state.pdl)); ctx.stroke();
+      drawPriceBadge(ctx, `PDL ${fmtPrice(state.pdl)}`, 6, yOf(state.pdl) - 3, "rgba(0,0,0,0.88)", "#1d9bf0");
+    }
     ctx.setLineDash([]);
   }
 
   if (state.layers.liq && data.length >= 4) {
     const bsl = Math.max(...data.map(k => k.high)), ssl = Math.min(...data.map(k => k.low));
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = "#ef4444"; ctx.beginPath(); ctx.moveTo(0, yOf(bsl)); ctx.lineTo(plotW, yOf(bsl)); ctx.stroke(); ctx.fillStyle = "#ef4444"; ctx.fillText("BSL", 6, yOf(bsl) - 4);
-    ctx.strokeStyle = "#10b981"; ctx.beginPath(); ctx.moveTo(0, yOf(ssl)); ctx.lineTo(plotW, yOf(ssl)); ctx.stroke(); ctx.fillStyle = "#10b981"; ctx.fillText("SSL", 6, yOf(ssl) - 4);
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = "#f4212e"; ctx.beginPath(); ctx.moveTo(0, yOf(bsl)); ctx.lineTo(plotW, yOf(bsl)); ctx.stroke();
+    drawPriceBadge(ctx, "BSL", 6, yOf(bsl) - 3, "rgba(0,0,0,0.85)", "#f4212e");
+    ctx.strokeStyle = "#00ba7c"; ctx.beginPath(); ctx.moveTo(0, yOf(ssl)); ctx.lineTo(plotW, yOf(ssl)); ctx.stroke();
+    drawPriceBadge(ctx, "SSL", 6, yOf(ssl) - 3, "rgba(0,0,0,0.85)", "#00ba7c");
     ctx.setLineDash([]);
   }
+
+  // Velas dibujadas antes de las etiquetas de Setup/SL para que las píldoras queden limpias encima
+  data.forEach((k, i) => {
+    const x = i * stepX + stepX * 0.5, bull = k.close >= k.open;
+    ctx.strokeStyle = bull ? "#00ba7c" : "#f4212e"; ctx.fillStyle = bull ? "#00ba7c" : "#f4212e";
+    ctx.beginPath(); ctx.moveTo(x, yOf(k.high)); ctx.lineTo(x, yOf(k.low)); ctx.stroke();
+    ctx.fillRect(x - stepX * 0.3, yOf(Math.max(k.open, k.close)), stepX * 0.6, Math.max(1.5, Math.abs(yOf(k.close) - yOf(k.open))));
+  });
 
   if (state.layers.setup && setup && state.view.panX === 0) {
-    const sx = plotW * 0.55;
+    const sx = plotW * 0.52;
     ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = "#ef4444"; ctx.beginPath(); ctx.moveTo(sx, yOf(setup.sl)); ctx.lineTo(plotW, yOf(setup.sl)); ctx.stroke(); ctx.fillStyle = "#ef4444"; ctx.fillText(`SL Setup ${fmtPrice(setup.sl)}`, sx + 4, yOf(setup.sl) - 3);
-    ctx.strokeStyle = "#10b981"; ctx.beginPath(); ctx.moveTo(sx, yOf(setup.tp)); ctx.lineTo(plotW, yOf(setup.tp)); ctx.stroke(); ctx.fillStyle = "#10b981"; ctx.fillText(`TP Setup ${fmtPrice(setup.tp)}`, sx + 4, yOf(setup.tp) - 3);
+    ctx.strokeStyle = "#f4212e"; ctx.beginPath(); ctx.moveTo(sx, yOf(setup.sl)); ctx.lineTo(plotW, yOf(setup.sl)); ctx.stroke();
+    drawPriceBadge(ctx, `SL Setup ${fmtPrice(setup.sl)}`, sx + 4, yOf(setup.sl) - 3, "rgba(244,33,46,0.92)", "#fff");
+    ctx.strokeStyle = "#00ba7c"; ctx.beginPath(); ctx.moveTo(sx, yOf(setup.tp)); ctx.lineTo(plotW, yOf(setup.tp)); ctx.stroke();
+    drawPriceBadge(ctx, `TP Setup ${fmtPrice(setup.tp)}`, sx + 4, yOf(setup.tp) - 3, "rgba(0,186,124,0.92)", "#000");
     ctx.setLineDash([]);
   }
 
-  // Capa independiente: SL personalizado en calculadora + SL y Entrada de operaciones abiertas
   if (state.layers.openSl) {
     if (state.customSlPrice && state.customSlPrice > 0 && state.view.panX === 0) {
       const cySl = yOf(state.customSlPrice);
       if (cySl >= padT && cySl <= H - padB) {
         ctx.setLineDash([5, 3]);
-        ctx.strokeStyle = "#ec4899"; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(plotW * 0.35, cySl); ctx.lineTo(plotW, cySl); ctx.stroke();
-        ctx.fillStyle = "#f472b6";
-        ctx.fillText(`SL Calc ${fmtPrice(state.customSlPrice)}`, plotW * 0.35 + 4, cySl - 4);
+        ctx.strokeStyle = "#f91880"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(plotW * 0.32, cySl); ctx.lineTo(plotW, cySl); ctx.stroke();
+        drawPriceBadge(ctx, `SL Auto ${fmtPrice(state.customSlPrice)}`, plotW * 0.32 + 4, cySl - 3, "rgba(249,24,128,0.92)", "#fff");
         ctx.setLineDash([]); ctx.lineWidth = 1;
       }
     }
     symOpenPos.forEach((p, idx) => {
       const ey = yOf(p.entry);
       if (ey >= padT && ey <= H - padB) {
-        ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#1d9bf0"; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(0, ey); ctx.lineTo(plotW, ey); ctx.stroke();
-        ctx.fillStyle = "#60a5fa";
-        ctx.fillText(`ENTRADA #${idx + 1} (${p.side}) ${fmtPrice(p.entry)}`, 6, ey - 4);
+        drawPriceBadge(ctx, `IN #${idx + 1} ${fmtPrice(p.entry)}`, 6, ey - 3, "rgba(29,155,240,0.92)", "#fff");
       }
       if (p.sl) {
         const sy = yOf(p.sl);
         if (sy >= padT && sy <= H - padB) {
-          ctx.strokeStyle = "#ec4899"; ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "#f91880"; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(plotW, sy); ctx.stroke();
-          ctx.fillStyle = "#f472b6";
-          ctx.fillText(`SL ABIERTA #${idx + 1} ${fmtPrice(p.sl)}`, 6, sy + 11);
+          drawPriceBadge(ctx, `SL #${idx + 1} ${fmtPrice(p.sl)}`, 6, sy + 13, "rgba(249,24,128,0.95)", "#fff");
         }
       }
       ctx.lineWidth = 1;
     });
   }
 
-  data.forEach((k, i) => {
-    const x = i * stepX + stepX * 0.5, bull = k.close >= k.open;
-    ctx.strokeStyle = bull ? "#10b981" : "#ef4444"; ctx.fillStyle = bull ? "#10b981" : "#ef4444";
-    ctx.beginPath(); ctx.moveTo(x, yOf(k.high)); ctx.lineTo(x, yOf(k.low)); ctx.stroke();
-    ctx.fillRect(x - stepX * 0.3, yOf(Math.max(k.open, k.close)), stepX * 0.6, Math.max(1.5, Math.abs(yOf(k.close) - yOf(k.open))));
-  });
-
   const cy = yOf(lastClose);
   if (cy >= padT && cy <= H - padB) {
-    ctx.fillStyle = "#10b981"; ctx.fillRect(plotW + 2, cy - 8, padR - 4, 16);
-    ctx.fillStyle = "#04160e"; ctx.fillText(fmtPrice(lastClose), plotW + 5, cy + 3);
+    ctx.fillStyle = "#e7e9ea";
+    ctx.beginPath(); ctx.roundRect(plotW + 3, cy - 8, padR - 6, 16, 4); ctx.fill();
+    ctx.fillStyle = "#000"; ctx.font = "bold 10px monospace";
+    ctx.fillText(fmtPrice(lastClose), plotW + 6, cy + 3);
   }
 
   if (setup) {
     const sw = document.getElementById("chkSweep"); sw.textContent = setup.sweepLabel; sw.style.color = setup.sweepColor;
-    const b = document.getElementById("signalBadge"); b.textContent = setup.badgeText; b.className = setup.side === "SHORT" ? "badge short" : "badge";
+    const b = document.getElementById("signalBadge"); b.textContent = setup.badgeText; b.className = setup.side === "SHORT" ? "pill-tag red" : "pill-tag green";
   }
   const magEl = document.getElementById("chkMagnet");
   if (magnets.length) {
     const nearest = magnets.reduce((prev, curr) => Math.abs(curr.price - lastClose) < Math.abs(prev.price - lastClose) ? curr : prev);
     const dist = (((nearest.price - lastClose) / lastClose) * 100).toFixed(2);
     magEl.textContent = `${nearest.type} $${fmtPrice(nearest.price)} (${dist > 0 ? "+" : ""}${dist}%)`;
-    magEl.style.color = nearest.type === "BSL" ? "#fb923c" : "#2dd4bf";
+    magEl.style.color = nearest.type === "BSL" ? "var(--amber)" : "var(--accent)";
   } else {
     magEl.textContent = "Sin cúmulo cercano";
     magEl.style.color = "var(--text-muted)";
@@ -827,7 +1068,7 @@ function renderOpenPositions() {
     const pnl = (p.side === "LONG" ? cur - p.entry : p.entry - cur) * p.units;
     const dec = p.symbol === "BTCUSDT" ? 3 : 1;
     const slText = p.sl ? `$${fmtPrice(p.sl, p.symbol)}` : "Sin SL";
-    return `<div class="open-pos-card"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><strong>${p.side} ${p.units.toFixed(dec)} ${p.symbol.replace("USDT", "")} (${p.lev}x)</strong><strong style="color:${pnl >= 0 ? "var(--green)" : "var(--red)"};">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</strong></div><div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Entrada: $${fmtPrice(p.entry, p.symbol)} · <span style="color:#f472b6;">SL: ${slText}</span> · Actual: $${fmtPrice(cur, p.symbol)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><button onclick="moveOpenSlToBe(${idx})" style="padding:5px;font-size:11px;">SL a BE</button><button onclick="closeOpenPosition(${idx})" class="danger" style="padding:5px;font-size:11px;">Cerrar</button></div></div>`;
+    return `<div class="open-pos-card"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><strong>${p.side} ${p.units.toFixed(dec)} ${p.symbol.replace("USDT", "")} (${p.lev}x)</strong><strong style="color:${pnl >= 0 ? "var(--green)" : "var(--red)"};">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</strong></div><div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Entrada: $${fmtPrice(p.entry, p.symbol)} · <span style="color:var(--pink);">SL Auto: ${slText}</span> · Actual: $${fmtPrice(cur, p.symbol)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><button onclick="moveOpenSlToBe(${idx})" style="padding:5px;font-size:11px;">SL a BE</button><button onclick="closeOpenPosition(${idx})" class="btn-red" style="padding:5px;font-size:11px;">Cerrar</button></div></div>`;
   }).join("");
 }
 
@@ -844,10 +1085,19 @@ function closeOpenPosition(idx) {
   const p = acc.openPositions[idx], exit = state.livePrices[p.symbol] || p.entry;
   const pnl = (p.side === "LONG" ? exit - p.entry : p.entry - exit) * p.units - (p.entry * p.units * 0.0008);
   const now = new Date();
-  acc.trades.push({ date: getTodayStr(), symbol: p.symbol, side: p.side, note: `${fmtPrice(p.entry, p.symbol)} → ${fmtPrice(exit, p.symbol)} (${p.lev}x)`, pnl, time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` });
+  acc.trades.push({
+    date: getTodayStr(),
+    cycleKey: getPropCycleKey(now),
+    symbol: p.symbol,
+    side: p.side,
+    note: `${fmtPrice(p.entry, p.symbol)} → ${fmtPrice(exit, p.symbol)} (${p.lev}x)`,
+    pnl,
+    time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+  });
   acc.openPositions.splice(idx, 1);
   saveState(); renderAll(); triggerCloseFeedback(pnl);
 }
+
 function deleteTrade(idxEnd) {
   const acc = getActiveAccount();
   if (!acc) return;
@@ -869,11 +1119,11 @@ function renderGlobalSummary() {
   const pnlEl = document.getElementById("globalPnlVal");
   pnlEl.textContent = `${totalNet >= 0 ? "+" : ""}$${totalNet.toFixed(2)}`;
   pnlEl.style.color = totalNet >= 0 ? "var(--green)" : "var(--red)";
-  document.getElementById("globalWinVal").textContent = `${totalTrades ? ((totalWins / totalTrades) * 100).toFixed(0) : 0}% (${totalTrades})`;
+  document.getElementById("globalWinVal").textContent = `${totalTrades ? ((totalWins / totalTrades) * 100).toFixed(0) : 0}%`;
 }
 
 function updateRiskAndUI() {
-  updateKillzoneStatus(); renderAccountTabs(); renderGlobalSummary();
+  updateKillzoneAndUtcReset(); renderAccountTabs(); renderGlobalSummary();
   const acc = getActiveAccount();
   if (!acc) return;
   document.getElementById("setupAccNameLabel").textContent = `${acc.name} ($${(acc.size / 1000).toFixed(0)}K)`;
@@ -907,25 +1157,25 @@ function updateRiskAndUI() {
     }
     const modeBadge = document.getElementById("slModeBadge");
     if (state.customSlPrice && state.customSlPrice > 0) {
-      modeBadge.textContent = "SL MANUAL ACTIVO";
-      modeBadge.className = "badge short";
+      modeBadge.textContent = "MANUAL";
+      modeBadge.className = "pill-tag red";
     } else {
-      modeBadge.textContent = "AUTO ESTRUCTURAL";
-      modeBadge.className = "badge blue";
+      modeBadge.textContent = "AUTO";
+      modeBadge.className = "pill-tag blue";
     }
 
     const slDist = Math.max(last * 0.0002, Math.abs(last - activeSl));
-    document.getElementById("slDistCalcInfo").textContent = `Distancia: $${fmtPrice(slDist)} (${((slDist / last) * 100).toFixed(2)}%)`;
+    document.getElementById("slDistCalcInfo").textContent = `Dist: $${fmtPrice(slDist)} (${((slDist / last) * 100).toFixed(2)}%)`;
 
     const riskUsd = acc.size * acc.riskPct;
-    document.getElementById("riskLabel").textContent = `Lotaje ($${riskUsd.toFixed(0)} riesgo)`;
+    document.getElementById("riskLabel").textContent = `Lotaje ($${riskUsd.toFixed(0)})`;
     const maxCapNotional = Math.min(acc.size * acc.leverage * 0.95, freeMargin * acc.leverage * 0.98);
     const finalNotional = Math.max(0, Math.min((riskUsd / slDist) * last, maxCapNotional));
     const units = finalNotional / last, dec = state.symbol === "BTCUSDT" ? 3 : 1, asset = state.symbol.replace("USDT", "");
     marginNeeded = finalNotional / acc.leverage;
 
     document.getElementById("posSize").textContent = `${units.toFixed(dec)} ${asset}`;
-    document.getElementById("marginReq").textContent = `$${marginNeeded.toFixed(2)} (${acc.leverage}x)`;
+    document.getElementById("marginReq").textContent = `$${marginNeeded.toFixed(2)}`;
     document.getElementById("slVal").textContent = `$${fmtPrice(activeSl)}`;
     if (s) {
       const setupDist = Math.abs(s.entry - s.sl);
@@ -950,17 +1200,39 @@ function updateRiskAndUI() {
   document.getElementById("targetLabel").textContent = `Objetivo (+${acc.goalPct.toFixed(1)}%)`;
   document.getElementById("targetPct").textContent = `${Math.max(0, gainPct).toFixed(2)}% / ${acc.goalPct.toFixed(2)}%`;
   document.getElementById("targetBar").style.width = `${Math.min(100, Math.max(0, (gainPct / acc.goalPct) * 100))}%`;
-  document.getElementById("ddLabel").textContent = `Drawdown Máximo (-${acc.maxDdPct.toFixed(1)}%)`;
+
+  // Cálculo de Daily Loss Guard basado en ciclo 00:30 UTC (cerrado del ciclo + flotante abierto)
+  const currentCycle = getPropCycleKey();
+  const cycleTrades = acc.trades.filter(t => (t.cycleKey || t.date || getTodayStr()) === currentCycle);
+  const cycleClosedPnl = cycleTrades.reduce((s, t) => s + t.pnl, 0);
+  const cycleStartBalance = currentBalance - cycleClosedPnl;
+  const cycleTotalPnl = cycleClosedPnl + getFloatingPnl(acc);
+  const dailyDdLimitPct = acc.dailyDdPct || 3;
+  const dailyLossPct = cycleTotalPnl < 0 ? (Math.abs(cycleTotalPnl) / Math.max(1, cycleStartBalance)) * 100 : 0;
+
+  document.getElementById("dailyDdLabel").textContent = `Daily Loss Guard (-${dailyDdLimitPct.toFixed(1)}% · 00:30 UTC)`;
+  document.getElementById("dailyDdPct").textContent = `${dailyLossPct.toFixed(2)}% / ${dailyDdLimitPct.toFixed(2)}%`;
+  document.getElementById("dailyDdBar").style.width = `${Math.min(100, (dailyLossPct / dailyDdLimitPct) * 100)}%`;
+
+  document.getElementById("ddLabel").textContent = `Drawdown Máximo Total (-${acc.maxDdPct.toFixed(1)}%)`;
   document.getElementById("ddPct").textContent = `${ddVal.toFixed(2)}% / ${acc.maxDdPct.toFixed(2)}%`;
   document.getElementById("ddBar").style.width = `${Math.min(100, (ddVal / acc.maxDdPct) * 100)}%`;
 
-  const today = getTodayStr(), todayTrades = acc.trades.filter(t => (t.date || today) === today);
   const cntEl = document.getElementById("dailyTradesCounter");
-  cntEl.textContent = `${todayTrades.length} / ${acc.maxDailyTrades === 99 ? "∞" : acc.maxDailyTrades} trades`;
-  cntEl.style.color = todayTrades.length >= acc.maxDailyTrades ? "var(--red)" : "var(--green)";
-  const twoLoss = todayTrades.length >= 2 && todayTrades.slice(-2).every(t => t.pnl < 0);
-  const overtradingLocked = !acc.lockOverridden && (todayTrades.length >= acc.maxDailyTrades || twoLoss);
+  cntEl.textContent = `${cycleTrades.length} / ${acc.maxDailyTrades === 99 ? "∞" : acc.maxDailyTrades}`;
+  cntEl.style.color = cycleTrades.length >= acc.maxDailyTrades ? "var(--red)" : "var(--green)";
+  const twoLoss = cycleTrades.length >= 2 && cycleTrades.slice(-2).every(t => t.pnl < 0);
+  const nearDailyDd = dailyLossPct >= dailyDdLimitPct * 0.8;
+  const overtradingLocked = !acc.lockOverridden && (cycleTrades.length >= acc.maxDailyTrades || twoLoss || nearDailyDd);
   const noMargin = freeMargin < 50 || marginNeeded <= 0;
+
+  if (nearDailyDd) {
+    document.getElementById("lockReasonText").textContent = `Alerta Daily Loss (${dailyLossPct.toFixed(2)}% de ${dailyDdLimitPct}%). Espera al corte 00:30 UTC.`;
+  } else if (twoLoss) {
+    document.getElementById("lockReasonText").textContent = "Freno activo tras 2 pérdidas seguidas en el ciclo.";
+  } else {
+    document.getElementById("lockReasonText").textContent = "Límite diario de operaciones alcanzado.";
+  }
 
   document.getElementById("overtradingLockBanner").style.display = overtradingLocked ? "block" : "none";
   document.getElementById("marginWarnBanner").style.display = (!overtradingLocked && noMargin) ? "block" : "none";
@@ -968,11 +1240,11 @@ function updateRiskAndUI() {
   document.getElementById("sellBtn").disabled = overtradingLocked || noMargin;
 
   const list = document.getElementById("journalList");
-  list.innerHTML = !total ? `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:16px;">Sin operaciones cerradas en ${acc.name}.</div>`
+  list.innerHTML = !total ? `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:18px;">Sin operaciones registradas en ${acc.name}.</div>`
     : acc.trades.slice().reverse().map((t, idx) => `<div class="journal-item"><div><strong>${t.side} ${t.symbol}</strong> <span style="color:var(--text-muted)">(${t.date || ""} ${t.time})</span><div style="font-size:11px;color:var(--text-muted)">${t.note}</div></div><div style="display:flex;align-items:center;gap:6px;"><strong style="color:${t.pnl >= 0 ? "var(--green)" : "var(--red)"}">${t.pnl >= 0 ? "+" : ""}$${t.pnl.toFixed(2)}</strong><button class="del-trade-btn" onclick="deleteTrade(${idx})">✕</button></div></div>`).join("");
 }
 
-function renderAll() { drawCharts(); updateRiskAndUI(); }
+function renderAll() { checkAutoStopLoss(); drawCharts(); updateRiskAndUI(); }
 
 function openLiveTrackedOrder(side) {
   const acc = getActiveAccount();
@@ -983,7 +1255,6 @@ function openLiveTrackedOrder(side) {
 
   const entry = state.candles[state.candles.length - 1].close;
   let slPrice = getEffectiveSl(entry);
-  // Si el usuario abre en dirección contraria al SL por defecto, ajusta coherentemente si no puso SL manual
   if (!state.customSlPrice) {
     const dist = Math.abs(entry - slPrice);
     slPrice = side === "LONG" ? entry - dist : entry + dist;
@@ -998,7 +1269,6 @@ function openLiveTrackedOrder(side) {
   saveState(); renderAll();
 }
 
-// Controles de ajuste de SL en la calculadora
 document.getElementById("customSlInput").oninput = e => {
   const v = parseFloat(e.target.value);
   state.customSlPrice = (!isNaN(v) && v > 0) ? v : null;
@@ -1019,7 +1289,7 @@ function stepCustomSl(dir) {
 document.getElementById("slMinusBtn").onclick = () => stepCustomSl(-1);
 document.getElementById("slPlusBtn").onclick = () => stepCustomSl(1);
 
-// Controles interactivos de Zoom y Arrastre en el Canvas
+// Controles de Eje X (Velas), Eje Y (Altura de velas) y Arrastre en Canvas
 const canvasEl = document.getElementById("chartCanvas");
 let dragActive = false, dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
 
@@ -1028,14 +1298,25 @@ function applyZoom(newCount) {
   document.getElementById("zoomSlider").value = String(state.view.visibleCount);
   drawCharts();
 }
+function applyYScale(pct) {
+  state.view.yScale = Math.max(0.4, Math.min(2.5, pct / 100));
+  document.getElementById("yScaleSlider").value = String(pct);
+  drawCharts();
+}
 document.getElementById("zoomSlider").oninput = e => applyZoom(Number(e.target.value));
-document.getElementById("zoomInBtn").onclick = () => applyZoom(state.view.visibleCount - 15);
-document.getElementById("zoomOutBtn").onclick = () => applyZoom(state.view.visibleCount + 15);
-document.getElementById("resetViewBtn").onclick = () => { state.view.panX = 0; state.view.panY = 0; applyZoom(75); };
+document.getElementById("yScaleSlider").oninput = e => applyYScale(Number(e.target.value));
+document.getElementById("resetViewBtn").onclick = () => {
+  state.view.panX = 0; state.view.panY = 0;
+  applyZoom(75); applyYScale(100);
+};
 
 canvasEl.addEventListener("wheel", e => {
   e.preventDefault();
-  applyZoom(state.view.visibleCount + (e.deltaY > 0 ? 12 : -12));
+  if (e.shiftKey) {
+    applyYScale(Math.round(state.view.yScale * 100) + (e.deltaY > 0 ? -10 : 10));
+  } else {
+    applyZoom(state.view.visibleCount + (e.deltaY > 0 ? 12 : -12));
+  }
 }, { passive: false });
 
 canvasEl.addEventListener("pointerdown", e => {
@@ -1046,7 +1327,7 @@ canvasEl.addEventListener("pointerdown", e => {
 canvasEl.addEventListener("pointermove", e => {
   if (!dragActive || !state.candles.length) return;
   const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
-  const candlesPerPx = state.view.visibleCount / Math.max(150, canvasEl.clientWidth - 70);
+  const candlesPerPx = state.view.visibleCount / Math.max(150, canvasEl.clientWidth - 72);
   state.view.panX = startPanX + Math.round(dx * candlesPerPx);
   state.view.panY = startPanY + (dy / 300);
   drawCharts();
@@ -1056,9 +1337,10 @@ canvasEl.addEventListener("pointerup", () => { dragActive = false; });
 const modal = document.getElementById("accountModal");
 document.getElementById("openNewAccModalBtn").onclick = () => {
   editingAccountId = null; document.getElementById("modalTitle").textContent = "Nueva Cuenta";
-  document.getElementById("accNameInput").value = `Kraken 25K #${state.accounts.length + 1}`;
-  document.getElementById("accSizeInput").value = "25000"; document.getElementById("accPresetSelect").value = "challenge";
+  document.getElementById("accNameInput").value = `Kraken 50K #${state.accounts.length + 1}`;
+  document.getElementById("accSizeInput").value = "50000"; document.getElementById("accPresetSelect").value = "challenge";
   document.getElementById("accGoalInput").value = "8"; document.getElementById("accDdInput").value = "6";
+  document.getElementById("accDailyDdInput").value = "3";
   document.getElementById("deleteAccountBtn").style.display = "none"; modal.classList.add("open");
 };
 document.getElementById("editAccModalBtn").onclick = () => {
@@ -1067,24 +1349,26 @@ document.getElementById("editAccModalBtn").onclick = () => {
   document.getElementById("accNameInput").value = acc.name; document.getElementById("accSizeInput").value = String(acc.size);
   document.getElementById("accPresetSelect").value = "custom"; document.getElementById("accGoalInput").value = String(acc.goalPct);
   document.getElementById("accDdInput").value = String(acc.maxDdPct);
+  document.getElementById("accDailyDdInput").value = String(acc.dailyDdPct || 3);
   document.getElementById("deleteAccountBtn").style.display = state.accounts.length > 1 ? "inline-block" : "none"; modal.classList.add("open");
 };
 document.getElementById("accPresetSelect").onchange = e => {
   const v = e.target.value;
-  if (v === "challenge") { document.getElementById("accGoalInput").value = "8"; document.getElementById("accDdInput").value = "6"; }
-  else if (v === "advanced") { document.getElementById("accGoalInput").value = "9"; document.getElementById("accDdInput").value = "3"; }
-  else if (v === "funded") { document.getElementById("accGoalInput").value = "5"; document.getElementById("accDdInput").value = "6"; }
+  if (v === "challenge") { document.getElementById("accGoalInput").value = "8"; document.getElementById("accDdInput").value = "6"; document.getElementById("accDailyDdInput").value = "3"; }
+  else if (v === "advanced") { document.getElementById("accGoalInput").value = "9"; document.getElementById("accDdInput").value = "3"; document.getElementById("accDailyDdInput").value = "3"; }
+  else if (v === "funded") { document.getElementById("accGoalInput").value = "5"; document.getElementById("accDdInput").value = "6"; document.getElementById("accDailyDdInput").value = "3"; }
 };
 document.getElementById("saveAccountBtn").onclick = () => {
   const name = document.getElementById("accNameInput").value.trim() || "Cuenta Kraken";
   const size = Number(document.getElementById("accSizeInput").value) || 25000;
   const goalPct = parseFloat(document.getElementById("accGoalInput").value) || 8;
   const maxDdPct = parseFloat(document.getElementById("accDdInput").value) || 6;
+  const dailyDdPct = parseFloat(document.getElementById("accDailyDdInput").value) || 3;
   if (editingAccountId) {
     const acc = state.accounts.find(a => a.id === editingAccountId);
-    if (acc) { acc.name = name; acc.size = size; acc.goalPct = goalPct; acc.maxDdPct = maxDdPct; }
+    if (acc) { acc.name = name; acc.size = size; acc.goalPct = goalPct; acc.maxDdPct = maxDdPct; acc.dailyDdPct = dailyDdPct; }
   } else {
-    const n = { id: uid(), name, size, goalPct, maxDdPct, riskPct: maxDdPct <= 3 ? 0.0025 : 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] };
+    const n = { id: uid(), name, size, goalPct, maxDdPct, dailyDdPct, riskPct: maxDdPct <= 3 ? 0.0025 : 0.005, leverage: size >= 50000 ? 3 : 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] };
     state.accounts.push(n); state.activeAccountId = n.id;
   }
   modal.classList.remove("open"); saveState(); syncControlsToAccount(); renderAll();
@@ -1112,14 +1396,22 @@ document.getElementById("addManualBtn").onclick = () => {
   const acc = getActiveAccount(), val = parseFloat(document.getElementById("manualPnlInput").value);
   if (!acc || isNaN(val)) return;
   const now = new Date();
-  acc.trades.push({ date: getTodayStr(), symbol: state.symbol, side: document.getElementById("manualSide").value, note: `Manual (${acc.leverage}x)`, pnl: val, time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` });
+  acc.trades.push({
+    date: getTodayStr(),
+    cycleKey: getPropCycleKey(now),
+    symbol: state.symbol,
+    side: document.getElementById("manualSide").value,
+    note: `Manual (${acc.leverage}x)`,
+    pnl: val,
+    time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+  });
   document.getElementById("manualPnlInput").value = ""; saveState(); renderAll(); triggerCloseFeedback(val);
 };
 document.getElementById("resetChallengeBtn").onclick = () => { const a = getActiveAccount(); if (a) { a.trades = []; a.openPositions = []; a.lockOverridden = false; saveState(); renderAll(); } };
 document.getElementById("exportCsvBtn").onclick = () => {
   const acc = getActiveAccount(); if (!acc || !acc.trades.length) return;
-  const rows = [["Cuenta", "Fecha", "Hora", "Par", "Direccion", "Detalle", "PnL_USD"]];
-  acc.trades.forEach(t => rows.push([`"${acc.name}"`, t.date || getTodayStr(), t.time, t.symbol, t.side, `"${t.note}"`, t.pnl.toFixed(2)]));
+  const rows = [["Cuenta", "Fecha", "Ciclo_UTC", "Hora", "Par", "Direccion", "Detalle", "PnL_USD"]];
+  acc.trades.forEach(t => rows.push([`"${acc.name}"`, t.date || getTodayStr(), t.cycleKey || "", t.time, t.symbol, t.side, `"${t.note}"`, t.pnl.toFixed(2)]));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" }));
   a.download = `FutureTP_${acc.name.replace(/\s+/g, "_")}.csv`; a.click();
 };
@@ -1131,12 +1423,12 @@ document.getElementById("restoreJsonBtn").onclick = () => document.getElementByI
 document.getElementById("restoreFileInput").onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader(); r.onload = ev => {
-    try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.accounts) && p.accounts.length) { state.accounts = p.accounts; state.activeAccountId = p.activeAccountId || p.accounts[0].id; saveState(); syncControlsToAccount(); renderAll(); } } catch (err) {}
+    try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.accounts) && p.accounts.length) { state.accounts = p.accounts.map(normalizeAccount); state.activeAccountId = p.activeAccountId || p.accounts[0].id; saveState(); syncControlsToAccount(); renderAll(); } } catch (err) {}
   }; r.readAsText(f);
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "FutureTP_v5_4.html"; a.click();
+  a.download = "FutureTP_v5_5.html"; a.click();
 };
 document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => {
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
@@ -1146,6 +1438,7 @@ document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => {
 });
 
 window.addEventListener("resize", drawCharts);
+setInterval(updateKillzoneAndUtcReset, 30000);
 loadSaved();
 syncControlsToAccount();
 renderAll();
