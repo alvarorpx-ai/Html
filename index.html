@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Trading RPX · v6.6 Terminal</title>
+<title>Trading RPX · v6.7 Terminal</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Ccircle cx='14' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Cpath d='M20 22c0-7 5-11 12-11s12 4 12 11v12c0 8-5 14-12 14s-12-6-12-14V22z' fill='%23111418' stroke='%23e7e9ea' stroke-width='3.5'/%3E%3Cpath d='M23 26h7l2 3 2-3h7v5c0 2-2 3-4 3h-3l-2-2-2 2h-3c-2 0-4-1-4-3v-5z' fill='%231d9bf0'/%3E%3Cpath d='M26 40c3 2.5 9 2.5 12 0' fill='none' stroke='%23e7e9ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
@@ -298,7 +298,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
     </div>
     <div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span class="pill-tag blue">v6.6</span>
+        <span class="pill-tag blue">v6.7</span>
         <span class="pill-tag" id="killzoneBadge">Sesión</span>
         <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span>
       </div>
@@ -363,6 +363,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <button id="addDemandZoneBtn" style="padding:3px 8px;font-size:11px;border-color:rgba(0,186,124,0.5);color:var(--green);" title="Marcar caja de demanda/liquidez abajo">+ Demanda</button>
             <button id="clearHLinesBtn" style="padding:3px 8px;font-size:11px;display:none;">Limpiar (0)</button>
             <button class="layer-pill amber on" data-layer="hlines">Marcas</button>
+            <button class="layer-pill on" data-layer="nml">Zona Nadie</button>
             <button class="layer-pill on" data-layer="magnet">Imán Liq</button>
             <button class="layer-pill on" data-layer="pd">PDH/PDL</button>
             <button class="layer-pill pink on" data-layer="openSl">SL / TP Liq</button>
@@ -416,8 +417,8 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <div class="sem-chip" id="chipVolume">
             <span class="sem-icon" id="iconVolume">📊</span>
             <div style="min-width:0;">
-              <div class="sem-chip-lbl">3. Volumen Flujo</div>
-              <div class="sem-chip-val" id="chkVolume">Mid. flujo...</div>
+              <div class="sem-chip-lbl">3. Volumen SMA 9</div>
+              <div class="sem-chip-val" id="chkVolume">SMA 9...</div>
             </div>
           </div>
           <div class="sem-chip" id="chipSession">
@@ -430,7 +431,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
         </div>
 
         <div class="sem-action-bar">
-          <span id="semActionText" style="color:var(--text-main);font-weight:600;">Analizando estructura, volumen y cúmulos de liquidez...</span>
+          <span id="semActionText" style="color:var(--text-main);font-weight:600;">Analizando estructura, SMA 9 de volumen y cúmulos de liquidez...</span>
           <span class="card-sub" id="semSuggestedSlText">Corte manual: -1% / -2% ROE</span>
         </div>
       </div>
@@ -527,6 +528,10 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <span>SL Abierto: <strong id="openRiskTotalText" style="color:var(--text-main);">$0</strong></span>
             <span>Ciclo: <strong id="dailyTradesCounter" style="color:var(--green);">0 / 3</strong></span>
           </div>
+        </div>
+
+        <div id="noManLandLockBanner" class="duplicate-warn" style="display:none;">
+          🛑 Manos quietas: en Zona de Nadie o sin cierre + volumen SMA 9
         </div>
 
         <div id="duplicatePosWarn" class="duplicate-warn">⚠️ Ya tienes posición abierta en este par</div>
@@ -846,8 +851,9 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V66 = "tradingrpx_multicuentas_v6_6";
+const STORAGE_KEY_V67 = "tradingrpx_multicuentas_v6_7";
 const LEGACY_KEYS = [
+  "tradingrpx_multicuentas_v6_6",
   "tradingrpx_multicuentas_v6_5",
   "tradingrpx_multicuentas_v6_4",
   "tradingrpx_multicuentas_v6_3",
@@ -862,7 +868,7 @@ let state = {
   symbol: "BTCUSDT", tf: "5m", candles: [],
   livePrices: { BTCUSDT: 0, ONDOUSDT: 0, SOLUSDT: 0 },
   pdh: null, pdl: null, pollTimer: null,
-  layers: { hlines: true, magnet: true, pd: true, openSl: true },
+  layers: { hlines: true, nml: true, magnet: true, pd: true, openSl: true },
   view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0, minP: 0, maxP: 0 },
   hLines: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
   zones: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
@@ -926,7 +932,7 @@ function getActiveAccount() {
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function saveState() {
-  safeSet(STORAGE_KEY_V66, JSON.stringify({
+  safeSet(STORAGE_KEY_V67, JSON.stringify({
     activeAccountId: state.activeAccountId,
     accounts: state.accounts,
     hLines: state.hLines,
@@ -935,7 +941,7 @@ function saveState() {
   }));
 }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V66);
+  const raw = safeGet(STORAGE_KEY_V67);
   if (raw) {
     try {
       const p = JSON.parse(raw);
@@ -956,8 +962,9 @@ function loadSaved() {
         const p = JSON.parse(old);
         if (Array.isArray(p.accounts) && p.accounts.length) {
           state.accounts = p.accounts.map(normalizeAccount);
-          state.activeAccountId = p.activeAccountId || state.accounts[0].id;
+          state.activeAccountId = p.activeAccountId || p.accounts[0].id;
           if (p.hLines) state.hLines = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.hLines);
+          if (p.zones) state.zones = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.zones);
           if (p.hmLines) state.hm.hLines = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.hmLines);
           saveState();
           return;
@@ -1530,8 +1537,14 @@ window.addEventListener("keydown", e => {
 });
 
 /* ============================================================
-   GRÁFICO TERMINAL + SEMÁFORO DE 4 FACTORES + TP BORDE LIQUIDEZ
+   GRÁFICO TERMINAL + SMA 9 VOLUMEN + ZONA DE NADIE + HCH
    ============================================================ */
+function calcVolumeSMA9(data) {
+  if (!data || !data.length) return 1;
+  const slice = data.slice(-9);
+  return slice.reduce((s, k) => s + (k.vol || 1), 0) / slice.length;
+}
+
 function detectLiquidityMagnets(data) {
   if (data.length < 15) return [];
   const last = data[data.length - 1].close, recent = data.slice(-110), tol = last * 0.0007, pools = [];
@@ -1563,7 +1576,7 @@ function detectLiquidityMagnets(data) {
   }).sort((a, b) => b.hits - a.hits).slice(0, 4);
 }
 
-// Calcula el objetivo TP situado justo en el borde del imán de liquidez más cercano (con buffer 0.04% antes del extremo)
+// Objetivo TP situado en el primer borde del imán de liquidez en dirección del trade
 function getLiquidityEdgeTarget(lastPrice, side, magnets, slDist) {
   const fallbackTp = side === "LONG" ? lastPrice + slDist * 5 : lastPrice - slDist * 5;
   if (!magnets || !magnets.length) return fallbackTp;
@@ -1579,37 +1592,78 @@ function getLiquidityEdgeTarget(lastPrice, side, magnets, slDist) {
 
 function computeTradeSetup(data) {
   if (data.length < 4) return null;
-  const last = data[data.length - 1].close, recent = data.slice(-14);
-  const swingLow = Math.min(...recent.map(k => k.low)), swingHigh = Math.max(...recent.map(k => k.high));
-  const prev = data[data.length - 2], older = data.length > 5 ? data.slice(-14, -2) : data.slice(0, -1);
-  const prevLow = Math.min(...older.map(k => k.low)), prevHigh = Math.max(...older.map(k => k.high));
+  const lastCandle = data[data.length - 1];
+  const prevCandle = data[data.length - 2];
+  const last = lastCandle.close;
 
-  // Lectura de volumen relativo (regla: sin volumen = sesgo bajista / manos quietas)
-  const volSlice = data.slice(-20, -1);
-  const avgVol = volSlice.reduce((s, k) => s + (k.vol || 1), 0) / Math.max(1, volSlice.length);
-  const recentVol = (data[data.length - 1].vol + prev.vol) / 2;
-  const volRatio = avgVol > 0 ? recentVol / avgVol : 1;
+  // Zona de Nadie delimitada por el rango reciente de referencia (sin incluir la última vela en formación/ruptura)
+  const refSlice = data.slice(-15, -1);
+  const nmlLow = Math.min(...refSlice.map(k => k.low));
+  const nmlHigh = Math.max(...refSlice.map(k => k.high));
+  const inNoMansLand = last <= nmlHigh && last >= nmlLow;
 
-  const bullSweep = (data[data.length - 1].low < prevLow && last > prevLow) || (prev.low < prevLow && prev.close > prevLow);
-  const bearSweep = (data[data.length - 1].high > prevHigh && last < prevHigh) || (prev.high > prevHigh && prev.close < prevHigh);
-  const breakdownBelow = last < prevLow && prev.close < prevLow;
+  // Confirmación estricta de volumen con SMA 9
+  const sma9Vol = calcVolumeSMA9(data);
+  const lastVol = lastCandle.vol || 1;
+  const volRatio = sma9Vol > 0 ? lastVol / sma9Vol : 1;
+  const hasSma9VolConf = lastVol >= sma9Vol;
 
-  let side = Math.abs(last - swingLow) <= Math.abs(swingHigh - last) ? "LONG" : "SHORT";
-  let sweepActive = false, sweepLabel = "Zona de nadie (esperar)", sweptLevel = null;
+  // Detección de HCH bajista (barrido previo alto + hombro derecho con volumen bajo vs SMA 9 + rotura neckline)
+  const hchWindow = data.slice(-18, -1);
+  const headHigh = Math.max(...hchWindow.map(k => k.high));
+  const sweptHead = headHigh > nmlHigh * 1.0005;
+  const rightShoulderWeak = prevCandle.vol < sma9Vol && prevCandle.high <= headHigh && prevCandle.high >= (nmlLow + nmlHigh) * 0.5;
+  const brokeLowClose = last < nmlLow && lastCandle.close < lastCandle.open;
+  const brokeHighClose = last > nmlHigh && lastCandle.close > lastCandle.open;
+  const hchConfirmed = sweptHead && rightShoulderWeak && brokeLowClose && hasSma9VolConf;
 
-  if (bearSweep && (!bullSweep || prev.high >= prevHigh)) {
-    side = "SHORT"; sweepActive = true; sweepLabel = `Barrido BSL ($${fmtPrice(prevHigh)})`; sweptLevel = prevHigh;
-  } else if (breakdownBelow) {
-    side = "SHORT"; sweepActive = true; sweepLabel = `Rotura soporte ($${fmtPrice(prevLow)})`; sweptLevel = prevLow;
-  } else if (bullSweep) {
-    side = "LONG"; sweepActive = true; sweepLabel = `Barrido SSL ($${fmtPrice(prevLow)})`; sweptLevel = prevLow;
+  let side = brokeHighClose ? "LONG" : (brokeLowClose ? "SHORT" : (Math.abs(last - nmlLow) <= Math.abs(nmlHigh - last) ? "LONG" : "SHORT"));
+  let sweepActive = false;
+  let sweepLabel = inNoMansLand ? "Zona de Nadie (esperar)" : (brokeHighClose ? `Cierre > Gatillo $${fmtPrice(nmlHigh)}` : (brokeLowClose ? `Cierre < Neckline $${fmtPrice(nmlLow)}` : "Fuera de rango sin cierre"));
+  let breakoutConfirmed = false;
+
+  if (hchConfirmed) {
+    side = "SHORT";
+    sweepActive = true;
+    breakoutConfirmed = true;
+    sweepLabel = `HCH + Rotura $${fmtPrice(nmlLow)} + SMA9`;
+  } else if (brokeLowClose && hasSma9VolConf) {
+    side = "SHORT";
+    sweepActive = true;
+    breakoutConfirmed = true;
+    sweepLabel = `Rotura SHORT $${fmtPrice(nmlLow)} + SMA9`;
+  } else if (brokeHighClose && hasSma9VolConf) {
+    side = "LONG";
+    sweepActive = true;
+    breakoutConfirmed = true;
+    sweepLabel = `Rotura LONG $${fmtPrice(nmlHigh)} + SMA9`;
+  } else if (!inNoMansLand && (brokeLowClose || brokeHighClose) && !hasSma9VolConf) {
+    side = brokeLowClose ? "SHORT" : "LONG";
+    sweepActive = true;
+    breakoutConfirmed = false;
+    sweepLabel = `Sin volumen SMA 9 (${Math.round(volRatio * 100)}%)`;
   }
 
   const sl = side === "LONG"
-    ? Math.max(last * 0.9965, Math.min(last * 0.9985, swingLow * 0.9994))
-    : Math.min(last * 1.0035, Math.max(last * 1.0015, swingHigh * 1.0006));
+    ? Math.max(last * 0.9965, Math.min(last * 0.9985, nmlLow * 0.9994))
+    : Math.min(last * 1.0035, Math.max(last * 1.0015, nmlHigh * 1.0006));
 
-  state.currentSetup = { side, entry: last, sl, sweepActive, sweepLabel, sweptLevel, prevLow, prevHigh, volRatio };
+  state.currentSetup = {
+    side,
+    entry: last,
+    sl,
+    sweepActive,
+    sweepLabel,
+    nmlLow,
+    nmlHigh,
+    inNoMansLand,
+    volRatio,
+    sma9Vol,
+    lastVol,
+    hasSma9VolConf,
+    breakoutConfirmed,
+    hchConfirmed
+  };
   return state.currentSetup;
 }
 
@@ -1617,24 +1671,31 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
   const session = getSessionStatus();
   let score = 0;
 
-  // 1. Barrido / Rotura de Nivel
+  // 1. Fuera de Zona de Nadie / Confirmación en Nivel
   const chipSweep = document.getElementById("chipSweep");
   const iconSweep = document.getElementById("iconSweep");
   const chkSweep = document.getElementById("chkSweep");
-  if (setup && setup.sweepActive) {
+  const outsideNml = setup && !setup.inNoMansLand;
+
+  if (setup && setup.breakoutConfirmed) {
     score++;
     chipSweep.className = "sem-chip ok";
     iconSweep.textContent = "✓";
     chkSweep.textContent = setup.sweepLabel;
     chkSweep.style.color = "var(--green)";
+  } else if (outsideNml) {
+    chipSweep.className = "sem-chip warn";
+    iconSweep.textContent = "⚡";
+    chkSweep.textContent = setup.sweepLabel;
+    chkSweep.style.color = "var(--amber)";
   } else {
     chipSweep.className = "sem-chip warn";
-    iconSweep.textContent = "⏳";
-    chkSweep.textContent = setup ? setup.sweepLabel : "Esperando...";
+    iconSweep.textContent = "🛑";
+    chkSweep.textContent = setup ? setup.sweepLabel : "Zona de Nadie";
     chkSweep.style.color = "var(--amber)";
   }
 
-  // 2. Imán Dominante
+  // 2. Imán Dominante (BSL / SSL) alineado con el sesgo real
   const chipMagnet = document.getElementById("chipMagnet");
   const iconMagnet = document.getElementById("iconMagnet");
   const chkMagnet = document.getElementById("chkMagnet");
@@ -1660,29 +1721,28 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
     chkMagnet.style.color = "var(--text-muted)";
   }
 
-  // 3. Volumen Relativo (Regla Víctor: sin volumen = sesgo bajista / no forzar)
+  // 3. Volumen vs SMA 9
   const chipVol = document.getElementById("chipVolume");
   const iconVol = document.getElementById("iconVolume");
   const chkVol = document.getElementById("chkVolume");
   const vr = setup ? setup.volRatio : 1;
-  const volStrong = vr >= 0.85;
-  const volWeak = vr < 0.72;
+  const volOk = setup && setup.hasSma9VolConf;
 
-  if (volStrong) {
+  if (volOk) {
     score++;
     chipVol.className = "sem-chip ok";
     iconVol.textContent = "🔥";
-    chkVol.textContent = `Activo (${Math.round(vr * 100)}% media)`;
+    chkVol.textContent = `≥ SMA 9 (${Math.round(vr * 100)}%)`;
     chkVol.style.color = "var(--green)";
-  } else if (volWeak) {
+  } else if (vr < 0.75) {
     chipVol.className = "sem-chip bad";
     iconVol.textContent = "⚠️";
-    chkVol.textContent = `Bajo (${Math.round(vr * 100)}% · sesgo ↓)`;
+    chkVol.textContent = `< SMA 9 (${Math.round(vr * 100)}% · débil)`;
     chkVol.style.color = "var(--red)";
   } else {
     chipVol.className = "sem-chip warn";
     iconVol.textContent = "📊";
-    chkVol.textContent = `Moderado (${Math.round(vr * 100)}%)`;
+    chkVol.textContent = `< SMA 9 (${Math.round(vr * 100)}%)`;
     chkVol.style.color = "var(--amber)";
   }
 
@@ -1702,7 +1762,6 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
   }
 
   const aligned = !setup || !magnetDir || (setup.side === magnetDir);
-  const weakLongBlocked = setup && setup.side === "LONG" && volWeak;
 
   const bRed = document.getElementById("bulbRed");
   const bAmb = document.getElementById("bulbAmber");
@@ -1715,41 +1774,31 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
 
   badge.textContent = `${score} / 4 CONDICIONES`;
 
-  if (weakLongBlocked) {
-    bRed.classList.add("on-red");
-    head.textContent = "ROJO · SIN VOLUMEN (NO FORZAR LONG)";
-    head.style.color = "var(--red)";
-    badge.className = "pill-tag red";
-    actionTxt.innerHTML = `<strong style="color:var(--red);">Manos quietas:</strong> Ausencia de volumen (${Math.round(vr * 100)}%). El precio tiende a barrer liquidez abajo.`;
-  } else if (score === 4 && setup && aligned) {
+  if (setup && setup.inNoMansLand) {
+    bAmb.classList.add("on-amber");
+    head.textContent = "ÁMBAR · ZONA DE NADIE (MANOS QUIETAS)";
+    head.style.color = "var(--amber)";
+    badge.className = "pill-tag warn";
+    actionTxt.innerHTML = `<strong style="color:var(--amber);">Manos quietas:</strong> Precio en rango ($${fmtPrice(setup.nmlLow)} – $${fmtPrice(setup.nmlHigh)}). Esperar rotura + cierre + volumen SMA 9.`;
+  } else if (setup && setup.breakoutConfirmed && aligned && session.active) {
     bGrn.classList.add("on-green");
-    head.textContent = `LUZ VERDE · GATILLO ${setup.side}`;
+    head.textContent = setup.hchConfirmed ? "LUZ VERDE · HCH + SHORT CONFIRMADO" : `LUZ VERDE · ${setup.side} CONFIRMADO`;
     head.style.color = "var(--green)";
     badge.className = "pill-tag green";
     const targetTxt = nearestMag ? ` hacia borde ${nearestMag.type} ($${fmtPrice(nearestMag.price)})` : "";
-    actionTxt.innerHTML = `<strong style="color:var(--green);">Disparar ${setup.side}:</strong> ${setup.sweepLabel} con volumen confirmado${targetTxt}.`;
-  } else if (score >= 3 && setup && !aligned) {
+    actionTxt.innerHTML = `<strong style="color:var(--green);">Entrada válida (${setup.side}):</strong> ${setup.sweepLabel}${targetTxt}.`;
+  } else if (setup && setup.breakoutConfirmed) {
     bAmb.classList.add("on-amber");
-    head.textContent = `ÁMBAR · DIVERGENCIA CON IMÁN (${magnetDir})`;
+    head.textContent = `ÁMBAR · ${setup.side} CON RUPTURA (REVISAR IMÁN/SESIÓN)`;
     head.style.color = "var(--amber)";
     badge.className = "pill-tag warn";
-    actionTxt.innerHTML = `<strong style="color:var(--amber);">Cautela:</strong> Vela marca ${setup.side}, pero el imán principal está ${magnetDir === "SHORT" ? "abajo" : "arriba"} ($${fmtPrice(nearestMag.price)}).`;
-  } else if (score >= 2 && setup) {
-    bAmb.classList.add("on-amber");
-    head.textContent = "ÁMBAR · PREPARAR FRANCOTIRADOR";
-    head.style.color = "var(--amber)";
-    badge.className = "pill-tag warn";
-    if (!setup.sweepActive) {
-      actionTxt.innerHTML = `<strong style="color:var(--amber);">Zona de nadie:</strong> Esperar rotura/barrido de $${fmtPrice(setup.prevHigh)} (SHORT) o $${fmtPrice(setup.prevLow)} (LONG).`;
-    } else {
-      actionTxt.innerHTML = `<strong style="color:var(--amber);">Confirmar flujo:</strong> Esperar cierre de vela limpio antes de disparar ${setup.side}.`;
-    }
+    actionTxt.innerHTML = `<strong style="color:var(--amber);">Cautela:</strong> Cierre y SMA 9 activos en ${setup.side}, pero revisa contexto de imán (${magnetDir || "--"}) o sesión (${session.label}).`;
   } else {
     bRed.classList.add("on-red");
-    head.textContent = "ROJO · NO OPERAR";
+    head.textContent = "ROJO · SIN CONFIRMACIÓN (NO ENTRAR)";
     head.style.color = "var(--red)";
     badge.className = "pill-tag red";
-    actionTxt.innerHTML = `<strong style="color:var(--red);">Paciencia:</strong> Sin barrido institucional ni volumen óptimo activo.`;
+    actionTxt.innerHTML = `<strong style="color:var(--red);">Manos quietas:</strong> Falta cierre limpio fuera de rango o volumen por debajo de SMA 9 (${Math.round(vr * 100)}%).`;
   }
 }
 
@@ -1814,6 +1863,26 @@ function drawCharts() {
     const val = minP + ((maxP - minP) * i) / 4, y = yOf(val);
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
     ctx.fillText(fmtPrice(val), plotW + 6, y + 3);
+  }
+
+  // Capa visual Zona de Nadie entre nmlLow y nmlHigh
+  if (state.layers.nml && setup && setup.nmlHigh > setup.nmlLow) {
+    const yHigh = yOf(setup.nmlHigh);
+    const yLow = yOf(setup.nmlLow);
+    const topClip = Math.max(padT, Math.min(H - padB, Math.min(yHigh, yLow)));
+    const botClip = Math.max(padT, Math.min(H - padB, Math.max(yHigh, yLow)));
+    if (botClip > topClip) {
+      ctx.fillStyle = "rgba(255, 212, 0, 0.05)";
+      ctx.fillRect(0, topClip, plotW, botClip - topClip);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = "rgba(255, 212, 0, 0.32)";
+      ctx.beginPath();
+      ctx.moveTo(0, topClip); ctx.lineTo(plotW, topClip);
+      ctx.moveTo(0, botClip); ctx.lineTo(plotW, botClip);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawPriceBadge(ctx, "ZONA DE NADIE", plotW - 96, topClip + 12, "rgba(255,212,0,0.18)", "#ffd400");
+    }
   }
 
   // Zonas de Oferta / Demanda marcadas por el usuario
@@ -1928,7 +1997,7 @@ function drawCharts() {
   }
 }
 
-function computeOrderSizing(acc, lastPrice, activeSl, freeMargin, magnets = []) {
+function computeOrderSizing(acc, lastPrice, activeSl, freeMargin, magnets = [], sideHint = null) {
   const slDist = Math.max(lastPrice * 0.0002, Math.abs(lastPrice - activeSl));
   let marginNeeded = 0, finalNotional = 0;
 
@@ -1944,7 +2013,7 @@ function computeOrderSizing(acc, lastPrice, activeSl, freeMargin, magnets = []) 
   const units = lastPrice > 0 ? finalNotional / lastPrice : 0;
   const fees = finalNotional * 0.0008;
   const estLossAtSl = (slDist * units) + fees;
-  const dir = state.currentSetup ? state.currentSetup.side : "LONG";
+  const dir = sideHint || (state.currentSetup ? state.currentSetup.side : "LONG");
   const tpTarget = getLiquidityEdgeTarget(lastPrice, dir, magnets, slDist);
   const tpDist = Math.abs(tpTarget - lastPrice);
   const estGainTpEdge = Math.max(0, (tpDist * units) - fees);
@@ -2011,7 +2080,7 @@ function closeHalfPosition(idx) {
     time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
   });
   p.units = p.units - halfUnits;
-  p.sl = p.entry; // Protege el resto en Break Even automáticamente
+  p.sl = p.entry;
   saveState(); renderAll(); triggerCloseFeedback(pnl, "50% · ");
 }
 
@@ -2123,6 +2192,10 @@ function updateRiskAndUI() {
   openRiskEl.textContent = `$${openRiskUsd.toFixed(0)}`;
   openRiskEl.style.color = openRiskUsd > acc.size * ((acc.dailyDdPct || 3) / 100) * 0.7 ? "var(--red)" : "var(--text-main)";
 
+  const setup = state.currentSetup;
+  const blockedByNoManOrVol = Boolean(setup && (setup.inNoMansLand || !setup.breakoutConfirmed));
+  document.getElementById("noManLandLockBanner").style.display = blockedByNoManOrVol ? "block" : "none";
+
   const sameSymOpen = (acc.openPositions || []).filter(p => p.symbol === state.symbol);
   const dupWarn = document.getElementById("duplicatePosWarn");
   if (sameSymOpen.length > 0) {
@@ -2171,8 +2244,8 @@ function updateRiskAndUI() {
   const noMargin = freeMargin < 25 || sizing.marginNeeded <= 0;
 
   document.getElementById("overtradingLockBanner").style.display = overtradingLocked ? "block" : "none";
-  document.getElementById("buyBtn").disabled = overtradingLocked || noMargin;
-  document.getElementById("sellBtn").disabled = overtradingLocked || noMargin;
+  document.getElementById("buyBtn").disabled = overtradingLocked || noMargin || blockedByNoManOrVol;
+  document.getElementById("sellBtn").disabled = overtradingLocked || noMargin || blockedByNoManOrVol;
 
   document.getElementById("journalCountSub").textContent = `${total} operaciones registradas`;
   const list = document.getElementById("journalList");
@@ -2185,6 +2258,10 @@ function renderAll() { checkAutoStopLoss(); drawCharts(); updateRiskAndUI(); }
 function openLiveTrackedOrder(side) {
   const acc = getActiveAccount();
   if (!acc || !state.candles.length) return;
+  if (state.currentSetup && (state.currentSetup.inNoMansLand || !state.currentSetup.breakoutConfirmed)) {
+    triggerToast("Manos quietas: falta ruptura + SMA 9", "var(--amber)", "#000");
+    return;
+  }
   const totalPnl = acc.trades.reduce((sum, t) => sum + t.pnl, 0);
   const freeMargin = Math.max(0, (acc.size + totalPnl) - getUsedMargin(acc));
   if (freeMargin < 25) return;
@@ -2196,7 +2273,7 @@ function openLiveTrackedOrder(side) {
     const dist = Math.abs(entry - slPrice);
     slPrice = side === "LONG" ? entry - dist : entry + dist;
   }
-  const sizing = computeOrderSizing(acc, entry, slPrice, freeMargin, magnets);
+  const sizing = computeOrderSizing(acc, entry, slPrice, freeMargin, magnets, side);
   if (sizing.units <= 0) return;
 
   const dist = Math.abs(entry - slPrice);
@@ -2489,7 +2566,7 @@ document.getElementById("restoreFileInput").onchange = e => {
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "TradingRPX_v6_6.html"; a.click();
+  a.download = "TradingRPX_v6_7.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
