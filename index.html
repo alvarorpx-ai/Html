@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>FutureTP · v6.1 X-Terminal</title>
+<title>Trading RPX · v6.2 Terminal</title>
 <style>
 :root{
   --bg-main:#000000;
@@ -37,10 +37,10 @@ header{
 }
 .brand{display:flex;align-items:center;gap:12px;}
 .logo{
-  width:32px;height:32px;border-radius:9999px;
+  width:34px;height:34px;border-radius:9999px;
   background:var(--text-main);color:#000;
   display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:13px;letter-spacing:-0.5px;
+  font-weight:900;font-size:12px;letter-spacing:-0.6px;
 }
 .brand-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;}
 .sub-status{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px;margin-top:2px;}
@@ -155,7 +155,7 @@ canvas:active{cursor:grabbing;}
 .layer-pill.on{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);}
 .layer-pill.pink.on{border-color:var(--pink);color:var(--pink);background:rgba(249,24,128,0.12);}
 
-/* SEMÁFORO DE CONFLUENCIA (Ancho completo debajo del gráfico) */
+/* SEMÁFORO DE CONFLUENCIA */
 .semaphore-card{flex:0 0 auto;padding:12px 16px;gap:10px;}
 .sem-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
 .sem-lights{display:flex;align-items:center;gap:6px;}
@@ -178,7 +178,7 @@ canvas:active{cursor:grabbing;}
   padding:7px 12px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 
-/* COLUMNA DERECHA COMPACTA PARA VER 2+ OPERACIONES ABIERTAS SIN SCROLL */
+/* COLUMNA DERECHA COMPACTA */
 .order-col{display:flex;flex-direction:column;min-height:0;}
 .ticket-card{flex:1 1 auto;min-height:0;padding:12px 14px;gap:8px;}
 .compact-box{background:var(--bg-main);border:1px solid var(--border);border-radius:12px;padding:8px 11px;}
@@ -207,7 +207,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 }
 .alert-banner{display:none;background:var(--red-bg);border:1px solid rgba(244,33,46,0.5);border-radius:10px;padding:6px 10px;font-size:11px;}
 
-/* Lista de posiciones abiertas con espacio amplio para >= 2 tarjetas completas */
 .open-pos-scroll{flex:1 1 auto;min-height:178px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px;}
 .open-pos-card{
   background:var(--accent-bg);border:1px solid rgba(29,155,240,0.42);
@@ -269,9 +268,9 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 <body>
 <header>
   <div class="brand">
-    <div class="logo">FTP</div>
+    <div class="logo">RPX</div>
     <div>
-      <div class="brand-title">FutureTP <span class="pill-tag blue">v6.1</span> <span class="pill-tag" id="killzoneBadge">Sesión</span> <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span></div>
+      <div class="brand-title">Trading RPX <span class="pill-tag blue">v6.2</span> <span class="pill-tag" id="killzoneBadge">Sesión</span> <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span></div>
       <div class="sub-status">
         <span class="dot" id="connDot"></span>
         <span id="connText">Conectando...</span>
@@ -349,7 +348,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
         </div>
       </div>
 
-      <!-- SEMÁFORO DE CONFLUENCIA INSTITUCIONAL (LECTURA EN 1 SEGUNDO) -->
+      <!-- SEMÁFORO DE CONFLUENCIA -->
       <div class="card semaphore-card">
         <div class="sem-top">
           <div style="display:flex;align-items:center;gap:10px;">
@@ -394,7 +393,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
       </div>
     </div>
 
-    <!-- COLUMNA DERECHA COMPACTADA: 2+ OPERACIONES ABIERTAS VISIBLES SIN SCROLL -->
+    <!-- COLUMNA DERECHA COMPACTADA -->
     <div class="order-col">
       <div class="card ticket-card" id="riskCard">
         <div class="card-header" style="margin-bottom:0;">
@@ -405,7 +404,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           </select>
         </div>
 
-        <!-- % Exposición + Apalancamiento compactos -->
         <div class="compact-box" id="exposureControlBox">
           <div class="compact-row">
             <span>Exposición: <strong id="expPctDisplay" style="color:var(--accent);">25% ($2,500)</strong></span>
@@ -431,7 +429,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           </div>
         </div>
 
-        <!-- Apalancamiento + SL en 2 columnas compactas -->
         <div class="grid-2" style="gap:8px;">
           <div class="compact-box">
             <div class="compact-row">
@@ -455,7 +452,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           </div>
         </div>
 
-        <!-- 4 Métricas en una fila compacta -->
         <div class="stats-strip">
           <div class="mini-tile">
             <div class="mini-lbl">Valor Pos.</div>
@@ -475,7 +471,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           </div>
         </div>
 
-        <!-- Barra de exposición acumulada + Riesgo total abierto -->
         <div class="compact-box" style="padding:7px 10px;">
           <div style="display:flex;justify-content:space-between;font-size:10px;">
             <span style="color:var(--text-muted);">Exposición Acumulada</span>
@@ -503,7 +498,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <button id="sellBtn" class="btn-red" style="padding:8px;">Abrir SHORT <span class="btnSymLabel">BTC</span></button>
         </div>
 
-        <!-- Espacio amplio para ver al menos 2 operaciones abiertas completas sin usar scroll -->
         <div class="open-pos-scroll" id="openPositionsContainer"></div>
       </div>
     </div>
@@ -550,7 +544,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
         <div style="display:flex;gap:6px;align-items:center;">
           <button class="btn-accent" id="subHeatmapBtn" style="padding:4px 10px;font-size:11px;">Liquidaciones</button>
-          <button id="subOrderbookBtn" style="padding:4px 10px;font-size:11px;">Order Book</button>
+          <button id="subOrderbookBtn" style="padding:4px 10px;font-size:11px;">Libro Órdenes</button>
           <button id="hmProfileToggleBtn" class="active" style="padding:4px 10px;font-size:11px;">Perfil</button>
           <button id="hmRefreshBtn" class="btn-white" style="padding:4px 10px;font-size:11px;">Refrescar</button>
         </div>
@@ -594,7 +588,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
       <div class="card" style="flex:1 1 auto;">
         <div class="card-header">
-          <span class="card-title">Guía Whalesmaker (25x / 50x)</span>
+          <span class="card-title">Lectura de Liquidez (25x / 50x)</span>
         </div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.55;display:flex;flex-direction:column;gap:10px;">
           <p><strong style="color:var(--red);">Bandas Rojas / Amarillas:</strong> Concentración máxima de stops sin barrer. El precio tiende a buscarlas como imán antes de girar.</p>
@@ -739,7 +733,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <option value="99">Sin límite</option>
           </select>
         </div>
-        <span class="card-sub">Registro manual rápido (Kraken / Bitunix):</span>
+        <span class="card-sub">Registro manual rápido:</span>
         <div style="display:grid;grid-template-columns:86px 1fr auto;gap:6px;margin-top:6px;">
           <select id="manualSide"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
           <input type="number" id="manualPnlInput" placeholder="PnL USD (ej: 420)" step="0.01" />
@@ -766,7 +760,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
     </div>
     <div class="form-group">
       <label>Nombre de la cuenta</label>
-      <input type="text" id="accNameInput" placeholder="Kraken 100K Adv" />
+      <input type="text" id="accNameInput" placeholder="Evaluación 50K" />
     </div>
     <div class="grid-2" style="margin-bottom:10px;">
       <div class="form-group" style="margin:0;">
@@ -780,11 +774,11 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
         </select>
       </div>
       <div class="form-group" style="margin:0;">
-        <label>Plantilla</label>
+        <label>Plantilla de Riesgo</label>
         <select id="accPresetSelect">
-          <option value="challenge">Challenge (+8% / -6% / 3% diario)</option>
+          <option value="challenge">Estándar (+8% / -6% / 3% diario)</option>
           <option value="advanced">Advanced (+9% / -3% / 3% diario)</option>
-          <option value="funded">Hyro / CFT (+10% / -10% / 5% diario)</option>
+          <option value="funded">Fondeada (+10% / -10% / 5% diario)</option>
           <option value="custom">Personalizado</option>
         </select>
       </div>
@@ -805,8 +799,18 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V61 = "futuretp_multicuentas_v6_1";
-const LEGACY_KEYS = ["futuretp_multicuentas_v6_0", "futuretp_multicuentas_v5_6", "futuretp_multicuentas_v5_5", "futuretp_multicuentas_v5_4", "futuretp_multicuentas_v5_3", "futuretp_multicuentas_v5_2", "futuretp_multicuentas_v5_1", "futuretp_multicuentas_v5_0"];
+const STORAGE_KEY_V62 = "tradingrpx_multicuentas_v6_2";
+const LEGACY_KEYS = [
+  "futuretp_multicuentas_v6_1",
+  "futuretp_multicuentas_v6_0",
+  "futuretp_multicuentas_v5_6",
+  "futuretp_multicuentas_v5_5",
+  "futuretp_multicuentas_v5_4",
+  "futuretp_multicuentas_v5_3",
+  "futuretp_multicuentas_v5_2",
+  "futuretp_multicuentas_v5_1",
+  "futuretp_multicuentas_v5_0"
+];
 
 let state = {
   activePane: "pane-terminal",
@@ -850,9 +854,9 @@ function getTodayStr() {
 
 function createDefaultAccounts() {
   return [
-    { id: uid(), name: "Kraken 100K Adv", size: 100000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
-    { id: uid(), name: "Kraken 50K Swing", size: 50000, goalPct: 8, maxDdPct: 6, dailyDdPct: 3, riskPct: 0.005, leverage: 5, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
-    { id: uid(), name: "Kraken 10K Adv", size: 10000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] }
+    { id: uid(), name: "Evaluación 50K", size: 50000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
+    { id: uid(), name: "Evaluación 25K", size: 25000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
+    { id: uid(), name: "Cuenta 100K", size: 100000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] }
   ];
 }
 function normalizeAccount(a) {
@@ -868,9 +872,9 @@ function getActiveAccount() {
 }
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function saveState() { safeSet(STORAGE_KEY_V61, JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })); }
+function saveState() { safeSet(STORAGE_KEY_V62, JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })); }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V61);
+  const raw = safeGet(STORAGE_KEY_V62);
   if (raw) {
     try {
       const p = JSON.parse(raw);
@@ -1058,14 +1062,14 @@ async function getMarketCandles(sym, tf, limit = 220, preferFutures = false) {
   for (const u of bUrls) {
     const d = await fetchJson(u);
     if (Array.isArray(d) && d.length >= 2) {
-      return { src: "Binance", list: d.map(k => ({ time: +k[0], open: +k[1], high: +k[2], low: +k[3], close: +k[4], vol: +k[5] || 1 })) };
+      return { src: "Feed Perpetuos", list: d.map(k => ({ time: +k[0], open: +k[1], high: +k[2], low: +k[3], close: +k[4], vol: +k[5] || 1 })) };
     }
   }
   const cbMap = { "1m": 60, "3m": 300, "5m": 300, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400 };
   const cbData = await fetchJson(`https://api.exchange.coinbase.com/products/${sym.replace("USDT", "-USD")}/candles?granularity=${cbMap[tf] || 900}`);
   if (Array.isArray(cbData) && cbData.length >= 2) {
     return {
-      src: "Coinbase",
+      src: "Feed Respaldo",
       list: cbData.slice(0, limit).reverse().map(k => ({ time: k[0] * 1000, low: +k[1], high: +k[2], open: +k[3], close: +k[4], vol: +k[5] || 1 }))
     };
   }
@@ -1365,7 +1369,6 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
   const session = getSessionStatus();
   let score = 0;
 
-  // 1. Barrido
   const chipSweep = document.getElementById("chipSweep");
   const iconSweep = document.getElementById("iconSweep");
   const chkSweep = document.getElementById("chkSweep");
@@ -1382,7 +1385,6 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
     chkSweep.style.color = "var(--amber)";
   }
 
-  // 2. Imán cercano
   const chipMagnet = document.getElementById("chipMagnet");
   const iconMagnet = document.getElementById("iconMagnet");
   const chkMagnet = document.getElementById("chkMagnet");
@@ -1403,7 +1405,6 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
     chkMagnet.style.color = "var(--text-muted)";
   }
 
-  // 3. Sesión
   const chipSession = document.getElementById("chipSession");
   const iconSession = document.getElementById("iconSession");
   const chkSession = document.getElementById("chkSession");
@@ -1418,7 +1419,6 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
     chkSession.style.color = session.state === "warn" ? "var(--amber)" : "var(--red)";
   }
 
-  // Encendido de bombillas del semáforo y frase de acción directa
   const bRed = document.getElementById("bulbRed");
   const bAmb = document.getElementById("bulbAmber");
   const bGrn = document.getElementById("bulbGreen");
@@ -1987,7 +1987,7 @@ const modal = document.getElementById("accountModal");
 document.getElementById("openNewAccModalBtn").onclick = () => {
   editingAccountId = null; document.getElementById("modalTitle").textContent = "Nueva Cuenta";
   document.getElementById("accNameInput").value = `Cuenta #${state.accounts.length + 1}`;
-  document.getElementById("accSizeInput").value = "100000"; document.getElementById("accPresetSelect").value = "advanced";
+  document.getElementById("accSizeInput").value = "50000"; document.getElementById("accPresetSelect").value = "advanced";
   document.getElementById("accGoalInput").value = "9"; document.getElementById("accDdInput").value = "3";
   document.getElementById("accDailyDdInput").value = "3";
   document.getElementById("deleteAccountBtn").style.display = "none"; modal.classList.add("open");
@@ -2060,11 +2060,11 @@ document.getElementById("exportCsvBtn").onclick = () => {
   const rows = [["Cuenta", "Fecha", "Ciclo_UTC", "Hora", "Par", "Direccion", "Detalle", "PnL_USD"]];
   acc.trades.forEach(t => rows.push([`"${acc.name}"`, t.date || getTodayStr(), t.cycleKey || "", t.time, t.symbol, t.side, `"${t.note}"`, t.pnl.toFixed(2)]));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" }));
-  a.download = `FutureTP_${acc.name.replace(/\s+/g, "_")}.csv`; a.click();
+  a.download = `TradingRPX_${acc.name.replace(/\s+/g, "_")}.csv`; a.click();
 };
 document.getElementById("backupJsonBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })], { type: "application/json" }));
-  a.download = `FutureTP_Respaldo_${getTodayStr()}.json`; a.click();
+  a.download = `TradingRPX_Respaldo_${getTodayStr()}.json`; a.click();
 };
 document.getElementById("restoreJsonBtn").onclick = () => document.getElementById("restoreFileInput").click();
 document.getElementById("restoreFileInput").onchange = e => {
@@ -2075,7 +2075,7 @@ document.getElementById("restoreFileInput").onchange = e => {
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "FutureTP_v6_1.html"; a.click();
+  a.download = "TradingRPX_v6_2.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
