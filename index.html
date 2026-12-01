@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Trading RPX · v6.2 Terminal</title>
+<title>Trading RPX · v6.3 Terminal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Ccircle cx='14' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Cpath d='M20 22c0-7 5-11 12-11s12 4 12 11v12c0 8-5 14-12 14s-12-6-12-14V22z' fill='%23111418' stroke='%23e7e9ea' stroke-width='3.5'/%3E%3Cpath d='M23 26h7l2 3 2-3h7v5c0 2-2 3-4 3h-3l-2-2-2 2h-3c-2 0-4-1-4-3v-5z' fill='%231d9bf0'/%3E%3Cpath d='M26 40c3 2.5 9 2.5 12 0' fill='none' stroke='%23e7e9ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
   --bg-main:#000000;
-  --bg-surface:#0a0a0a;
-  --bg-hover:#16181c;
-  --border:#2f3336;
-  --text-main:#e7e9ea;
-  --text-muted:#71767b;
+  --bg-surface:#0b0d10;
+  --bg-elevated:#12151a;
+  --bg-hover:#181c22;
+  --border:#262b33;
+  --text-main:#f1f3f5;
+  --text-muted:#7d8590;
   --accent:#1d9bf0;
-  --accent-bg:rgba(29,155,240,0.12);
+  --accent-bg:rgba(29,155,240,0.13);
   --green:#00ba7c;
-  --green-bg:rgba(0,186,124,0.12);
+  --green-bg:rgba(0,186,124,0.13);
   --red:#f4212e;
-  --red-bg:rgba(244,33,46,0.12);
+  --red-bg:rgba(244,33,46,0.13);
   --amber:#ffd400;
-  --amber-bg:rgba(255,212,0,0.12);
+  --amber-bg:rgba(255,212,0,0.13);
   --pink:#f91880;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
@@ -28,21 +30,26 @@ body{display:flex;flex-direction:column;}
 
 header{
   flex:0 0 auto;
-  background:rgba(0,0,0,0.9);
+  background:rgba(0,0,0,0.92);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
-  padding:9px 20px;
+  padding:9px 22px;
   display:flex;gap:14px;align-items:center;justify-content:space-between;
   z-index:25;
 }
 .brand{display:flex;align-items:center;gap:12px;}
-.logo{
-  width:34px;height:34px;border-radius:9999px;
-  background:var(--text-main);color:#000;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:12px;letter-spacing:-0.6px;
+.monkey-badge{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg-elevated);border:1px solid var(--border);
+  border-radius:9999px;padding:4px 12px 4px 6px;
 }
-.brand-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.monkey-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:#000;border:1px solid rgba(29,155,240,0.45);
+  display:flex;align-items:center;justify-content:center;
+}
+.monkey-wordmark{font-size:14px;font-weight:900;letter-spacing:-0.4px;color:var(--text-main);}
+.monkey-wordmark span{color:var(--accent);}
 .sub-status{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px;margin-top:2px;}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
 .dot.warn{background:var(--amber);}
@@ -99,7 +106,7 @@ button.active{background:var(--accent-bg);border-color:var(--accent);color:var(-
 .account-bar{
   flex:0 0 auto;
   background:var(--bg-main);border-bottom:1px solid var(--border);
-  padding:0 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:0 22px;display:flex;gap:10px;align-items:center;justify-content:space-between;
 }
 .account-pills{display:flex;gap:4px;align-items:center;}
 .acc-tab{
@@ -116,10 +123,10 @@ button.active{background:var(--accent-bg);border-color:var(--accent);color:var(-
 .workspace{
   flex:1 1 auto;
   min-height:0;
-  max-width:1460px;
+  max-width:1480px;
   width:100%;
   margin:0 auto;
-  padding:14px 20px;
+  padding:14px 22px;
   overflow:hidden;
 }
 .view-pane{display:none;height:100%;width:100%;}
@@ -128,8 +135,8 @@ button.active{background:var(--accent-bg);border-color:var(--accent);color:var(-
 .card{
   background:var(--bg-surface);
   border:1px solid var(--border);
-  border-radius:16px;
-  padding:14px 16px;
+  border-radius:18px;
+  padding:15px 18px;
   display:flex;flex-direction:column;min-height:0;
 }
 .card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
@@ -137,23 +144,23 @@ button.active{background:var(--accent-bg);border-color:var(--accent);color:var(-
 .card-sub{font-size:11px;color:var(--text-muted);}
 
 /* VISTA 1: TERMINAL PRINCIPAL */
-.terminal-grid{grid-template-columns:1fr 420px;gap:16px;}
-.chart-col{display:flex;flex-direction:column;gap:12px;min-height:0;}
-.chart-card{flex:1 1 auto;min-height:0;padding:12px 16px;}
-.chart-canvas-wrap{flex:1 1 auto;min-height:0;position:relative;margin:6px 0;}
-canvas{width:100%;height:100%;display:block;background:#000;border-radius:12px;border:1px solid var(--border);touch-action:none;cursor:grab;}
-canvas:active{cursor:grabbing;}
+.terminal-grid{grid-template-columns:1fr 420px;gap:18px;}
+.chart-col{display:flex;flex-direction:column;gap:14px;min-height:0;}
+.chart-card{flex:1 1 auto;min-height:0;padding:14px 16px;}
+.chart-canvas-wrap{flex:1 1 auto;min-height:0;position:relative;margin:8px 0;}
+canvas{width:100%;height:100%;display:block;background:#000;border-radius:14px;border:1px solid var(--border);touch-action:none;cursor:crosshair;}
 
 .axis-bar{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
   padding-top:6px;font-size:11px;color:var(--text-muted);flex-wrap:wrap;
 }
 .axis-group{display:flex;align-items:center;gap:6px;}
-.axis-group input[type="range"]{width:85px;padding:0;accent-color:var(--accent);}
-.layers-row{display:flex;gap:5px;flex-wrap:wrap;}
+.axis-group input[type="range"]{width:80px;padding:0;accent-color:var(--accent);}
+.layers-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
 .layer-pill{font-size:11px;padding:4px 10px;color:var(--text-muted);}
 .layer-pill.on{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);}
 .layer-pill.pink.on{border-color:var(--pink);color:var(--pink);background:rgba(249,24,128,0.12);}
+.layer-pill.amber.on{border-color:var(--amber);color:var(--amber);background:var(--amber-bg);}
 
 /* SEMÁFORO DE CONFLUENCIA */
 .semaphore-card{flex:0 0 auto;padding:12px 16px;gap:10px;}
@@ -180,7 +187,7 @@ canvas:active{cursor:grabbing;}
 
 /* COLUMNA DERECHA COMPACTA */
 .order-col{display:flex;flex-direction:column;min-height:0;}
-.ticket-card{flex:1 1 auto;min-height:0;padding:12px 14px;gap:8px;}
+.ticket-card{flex:1 1 auto;min-height:0;padding:13px 15px;gap:9px;}
 .compact-box{background:var(--bg-main);border:1px solid var(--border);border-radius:12px;padding:8px 11px;}
 .compact-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;}
 .pct-chips{display:flex;gap:4px;}
@@ -220,7 +227,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 .stat-num{font-size:14px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;}
 
 /* VISTA 2: MAPA LIQUIDACIONES + RESUMEN GLOBAL LATERAL */
-.liq-grid{grid-template-columns:1fr 340px;gap:16px;}
+.liq-grid{grid-template-columns:1fr 340px;gap:18px;}
 .liq-main-card{padding:14px 16px;}
 .liq-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
 .liq-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
@@ -238,7 +245,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 .calc-grid{grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;}
 
 /* VISTA 4: CUENTAS & DIARIO */
-.journal-grid{grid-template-columns:420px 1fr;gap:16px;}
+.journal-grid{grid-template-columns:420px 1fr;gap:18px;}
 .journal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;}
 .journal-item{
   padding:10px 4px;border-bottom:1px solid var(--border);
@@ -268,9 +275,24 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 <body>
 <header>
   <div class="brand">
-    <div class="logo">RPX</div>
+    <div class="monkey-badge">
+      <div class="monkey-avatar">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13" cy="30" r="7" stroke="#1d9bf0" stroke-width="4"/>
+          <circle cx="51" cy="30" r="7" stroke="#1d9bf0" stroke-width="4"/>
+          <path d="M19 22C19 14.8 24.5 10 32 10C39.5 10 45 14.8 45 22V34C45 42.3 39.5 48 32 48C24.5 48 19 42.3 19 34V22Z" fill="#0b0d10" stroke="#f1f3f5" stroke-width="4"/>
+          <path d="M22 25H30L32 28L34 25H42V30C42 32.2 40.2 34 38 34H34.5L32 31.8L29.5 34H26C23.8 34 22 32.2 22 30V25Z" fill="#1d9bf0"/>
+          <path d="M26 40.5C29.2 43 34.8 43 38 40.5" stroke="#f1f3f5" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="monkey-wordmark">Trading <span>RPX</span></div>
+    </div>
     <div>
-      <div class="brand-title">Trading RPX <span class="pill-tag blue">v6.2</span> <span class="pill-tag" id="killzoneBadge">Sesión</span> <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="pill-tag blue">v6.3</span>
+        <span class="pill-tag" id="killzoneBadge">Sesión</span>
+        <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span>
+      </div>
       <div class="sub-status">
         <span class="dot" id="connDot"></span>
         <span id="connText">Conectando...</span>
@@ -315,7 +337,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
 <main class="workspace">
   <!-- =========================================================
-       PESTAÑA 1: TERMINAL (GRÁFICO + SEMÁFORO + BOLETA ESPACIOSA)
+       PESTAÑA 1: TERMINAL (GRÁFICO + LÍNEAS H + SEMÁFORO)
        ========================================================= -->
   <section class="view-pane terminal-grid active-pane" id="pane-terminal">
     <div class="chart-col">
@@ -327,6 +349,9 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <span class="card-sub" id="pdLevelsText">PDH: -- | PDL: --</span>
           </div>
           <div class="layers-row">
+            <button id="addHLineBtn" class="btn-accent" style="padding:4px 10px;font-size:11px;" title="O haz doble clic en el gráfico">+ Línea H</button>
+            <button id="clearHLinesBtn" style="padding:4px 9px;font-size:11px;display:none;">Borrar Líneas (0)</button>
+            <button class="layer-pill amber on" data-layer="hlines">Líneas H</button>
             <button class="layer-pill on" data-layer="magnet">Imán Liq</button>
             <button class="layer-pill on" data-layer="pd">PDH/PDL</button>
             <button class="layer-pill on" data-layer="liq">BSL/SSL</button>
@@ -339,10 +364,11 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
         </div>
 
         <div class="axis-bar">
-          <div style="display:flex;gap:14px;align-items:center;">
+          <div style="display:flex;gap:12px;align-items:center;">
             <div class="axis-group"><span>Velas X:</span><input type="range" id="zoomSlider" min="20" max="200" step="5" value="75" /></div>
             <div class="axis-group"><span>Altura Y:</span><input type="range" id="yScaleSlider" min="40" max="250" step="5" value="100" /></div>
             <button id="resetViewBtn" style="padding:3px 10px;font-size:11px;">Centrar</button>
+            <span class="card-sub">Doble clic: marcar/quitar línea</span>
           </div>
           <span id="setupDistInfo">SL Activo: -- | Lotaje: --</span>
         </div>
@@ -504,7 +530,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
   </section>
 
   <!-- =========================================================
-       PESTAÑA 2: MAPA LIQUIDACIONES + RESUMEN GLOBAL AL LADO
+       PESTAÑA 2: MAPA LIQUIDACIONES NAVEGABLE + RESUMEN GLOBAL
        ========================================================= -->
   <section class="view-pane liq-grid" id="pane-heatmap">
     <div class="card liq-main-card">
@@ -546,15 +572,17 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <button class="btn-accent" id="subHeatmapBtn" style="padding:4px 10px;font-size:11px;">Liquidaciones</button>
           <button id="subOrderbookBtn" style="padding:4px 10px;font-size:11px;">Libro Órdenes</button>
           <button id="hmProfileToggleBtn" class="active" style="padding:4px 10px;font-size:11px;">Perfil</button>
+          <button id="hmResetViewBtn" style="padding:4px 10px;font-size:11px;">Centrar</button>
           <button id="hmRefreshBtn" class="btn-white" style="padding:4px 10px;font-size:11px;">Refrescar</button>
         </div>
       </div>
 
       <div class="scale-bar">
-        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-          <span>Intensidad mín: <input type="range" id="hmMinIntensity" min="0" max="85" step="5" value="15" style="width:95px;vertical-align:middle;" /> <strong id="hmMinIntLabel" style="color:var(--accent);">15%</strong></span>
-          <span>Opacidad: <input type="range" id="hmOpacity" min="20" max="100" step="5" value="85" style="width:85px;vertical-align:middle;" /> <strong id="hmOpacityLabel">85%</strong></span>
-          <span>Altura Y: <input type="range" id="hmYScale" min="50" max="220" step="5" value="100" style="width:80px;vertical-align:middle;" /></span>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <span>Intensidad mín: <input type="range" id="hmMinIntensity" min="0" max="85" step="5" value="15" style="width:85px;vertical-align:middle;" /> <strong id="hmMinIntLabel" style="color:var(--accent);">15%</strong></span>
+          <span>Opacidad: <input type="range" id="hmOpacity" min="20" max="100" step="5" value="85" style="width:75px;vertical-align:middle;" /> <strong id="hmOpacityLabel">85%</strong></span>
+          <span>Velas X: <input type="range" id="hmZoomX" min="25" max="150" step="5" value="80" style="width:75px;vertical-align:middle;" /></span>
+          <span>Altura Y: <input type="range" id="hmYScale" min="50" max="240" step="5" value="100" style="width:75px;vertical-align:middle;" /></span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <span>0%</span><div class="scale-grad"></div><span>100%</span>
@@ -566,7 +594,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;font-size:11px;color:var(--text-muted);">
-        <span id="liqHoverReadout">Pasa el cursor sobre el mapa para medir niveles · Haz clic para fijar SL/Nivel en Terminal</span>
+        <span id="liqHoverReadout">Arrastra para mover X/Y · Rueda: Zoom · Doble clic: marcar línea · Tecla C: copiar precio</span>
         <span class="pill-tag red" id="hmTopPoolBadge">Imán Máximo: --</span>
       </div>
     </div>
@@ -588,12 +616,12 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
       <div class="card" style="flex:1 1 auto;">
         <div class="card-header">
-          <span class="card-title">Lectura de Liquidez (25x / 50x)</span>
+          <span class="card-title">Controles del Mapa (25x / 50x)</span>
         </div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.55;display:flex;flex-direction:column;gap:10px;">
           <p><strong style="color:var(--red);">Bandas Rojas / Amarillas:</strong> Concentración máxima de stops sin barrer. El precio tiende a buscarlas como imán antes de girar.</p>
-          <p><strong style="color:var(--accent);">Filtro de Precisión:</strong> Sube la <em>Intensidad mínima</em> al <strong>70%–80%</strong> para ocultar ruido y dejar solo el punto exacto de entrada límite.</p>
-          <p><strong style="color:var(--green);">Sincronización Directa:</strong> Haz clic sobre cualquier nivel del mapa para enviarlo directamente a tu boleta del Terminal.</p>
+          <p><strong style="color:var(--accent);">Navegación Libre:</strong> Arrastra el mapa con el ratón para desplazarte en precio o tiempo; usa <em>Doble clic</em> para dejar fijada una línea horizontal de referencia.</p>
+          <p><strong style="color:var(--green);">Filtro 70%–80%:</strong> Sube la <em>Intensidad mínima</em> para aislar solo los bloques rojos de barrido.</p>
         </div>
       </div>
     </div>
@@ -799,8 +827,9 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V62 = "tradingrpx_multicuentas_v6_2";
+const STORAGE_KEY_V63 = "tradingrpx_multicuentas_v6_3";
 const LEGACY_KEYS = [
+  "tradingrpx_multicuentas_v6_2",
   "futuretp_multicuentas_v6_1",
   "futuretp_multicuentas_v6_0",
   "futuretp_multicuentas_v5_6",
@@ -817,8 +846,9 @@ let state = {
   symbol: "BTCUSDT", tf: "15m", candles: [],
   livePrices: { BTCUSDT: 0, ONDOUSDT: 0, SOLUSDT: 0 },
   pdh: null, pdl: null, pollTimer: null,
-  layers: { magnet: true, pd: true, liq: true, openSl: true },
-  view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0 },
+  layers: { hlines: true, magnet: true, pd: true, liq: true, openSl: true },
+  view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0, minP: 0, maxP: 0 },
+  hLines: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
   currentSetup: null,
   customSlPrice: null,
   sizingMode: "exposure",
@@ -832,10 +862,16 @@ let state = {
     leverages: [25, 50],
     minIntensity: 15,
     opacity: 0.85,
+    visibleCount: 80,
     yScale: 1.0,
+    panX: 0,
+    panY: 0,
+    minP: 0,
+    maxP: 0,
     showProfile: true,
     candles: [],
     orderBook: { bids: [], asks: [] },
+    hLines: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
     hoverY: null,
     hoverPrice: null
   }
@@ -872,15 +908,24 @@ function getActiveAccount() {
 }
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function saveState() { safeSet(STORAGE_KEY_V62, JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })); }
+function saveState() {
+  safeSet(STORAGE_KEY_V63, JSON.stringify({
+    activeAccountId: state.activeAccountId,
+    accounts: state.accounts,
+    hLines: state.hLines,
+    hmLines: state.hm.hLines
+  }));
+}
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V62);
+  const raw = safeGet(STORAGE_KEY_V63);
   if (raw) {
     try {
       const p = JSON.parse(raw);
       if (Array.isArray(p.accounts) && p.accounts.length) {
         state.accounts = p.accounts.map(normalizeAccount);
         state.activeAccountId = p.activeAccountId || state.accounts[0].id;
+        if (p.hLines) state.hLines = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.hLines);
+        if (p.hmLines) state.hm.hLines = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.hmLines);
         return;
       }
     } catch (e) {}
@@ -914,15 +959,18 @@ function switchPane(paneId) {
 }
 document.querySelectorAll(".nav-pill").forEach(btn => btn.onclick = () => switchPane(btn.dataset.pane));
 
-function triggerCloseFeedback(pnl, labelPrefix = "") {
-  const isWin = pnl >= 0;
+function triggerToast(text, bg = "var(--accent)", fg = "#fff") {
   const toast = document.createElement("div");
   toast.className = "pnl-toast";
-  toast.style.background = isWin ? "var(--green)" : "var(--red)";
-  toast.style.color = isWin ? "#000" : "#fff";
-  toast.textContent = `${labelPrefix}${isWin ? "+" : ""}$${pnl.toFixed(2)} NETO`;
+  toast.style.background = bg;
+  toast.style.color = fg;
+  toast.textContent = text;
   document.body.appendChild(toast);
   setTimeout(() => toast.remove(), 1450);
+}
+function triggerCloseFeedback(pnl, labelPrefix = "") {
+  const isWin = pnl >= 0;
+  triggerToast(`${labelPrefix}${isWin ? "+" : ""}$${pnl.toFixed(2)} NETO`, isWin ? "var(--green)" : "var(--red)", isWin ? "#000" : "#fff");
 }
 
 function checkAutoStopLoss() {
@@ -986,6 +1034,7 @@ function syncControlsToAccount() {
   document.getElementById("riskPctSelect").value = String(acc.riskPct || 0.005);
   document.getElementById("maxDailyTradesSelect").value = String(acc.maxDailyTrades || 3);
   document.querySelectorAll(".btnSymLabel").forEach(el => el.textContent = state.symbol.replace("USDT", ""));
+  updateHLineControlsUI();
 }
 
 function renderAccountTabs() {
@@ -1142,11 +1191,46 @@ function startLiveFeed() {
 }
 
 /* ============================================================
-   MAPA DE LIQUIDACIONES
+   INDICADOR DE LÍNEAS HORIZONTALES EN GRÁFICO PRINCIPAL
+   ============================================================ */
+function updateHLineControlsUI() {
+  const list = state.hLines[state.symbol] || [];
+  const btn = document.getElementById("clearHLinesBtn");
+  if (list.length > 0) {
+    btn.style.display = "inline-block";
+    btn.textContent = `Borrar Líneas (${list.length})`;
+  } else {
+    btn.style.display = "none";
+  }
+}
+function addHorizontalLine(price) {
+  if (!price || isNaN(price)) return;
+  if (!state.hLines[state.symbol]) state.hLines[state.symbol] = [];
+  const rounded = Number(fmtPrice(price, state.symbol));
+  state.hLines[state.symbol].push({ id: uid(), price: rounded });
+  saveState();
+  updateHLineControlsUI();
+  drawCharts();
+}
+document.getElementById("addHLineBtn").onclick = () => {
+  const cur = state.livePrices[state.symbol] || (state.candles.length ? state.candles[state.candles.length - 1].close : 0);
+  if (!cur) return;
+  addHorizontalLine(cur);
+  triggerToast(`Nivel marcado en $${fmtPrice(cur)}`, "var(--amber)", "#000");
+};
+document.getElementById("clearHLinesBtn").onclick = () => {
+  state.hLines[state.symbol] = [];
+  saveState();
+  updateHLineControlsUI();
+  drawCharts();
+};
+
+/* ============================================================
+   MAPA DE LIQUIDACIONES 100 % NAVEGABLE (SIN SALTO AL TERMINAL)
    ============================================================ */
 async function refreshHeatmapData() {
   const sym = state.hm.symbol, tf = state.hm.tf;
-  const res = await getMarketCandles(sym, tf, 95, true);
+  const res = await getMarketCandles(sym, tf, 180, true);
   if (res && res.list.length) {
     state.hm.candles = res.list;
     document.getElementById("hmLivePrice").textContent = `$${fmtPrice(res.list[res.list.length - 1].close, sym)}`;
@@ -1168,22 +1252,33 @@ function drawLiquidationHeatmap() {
   const W = c.clientWidth, H = c.clientHeight;
   ctx.clearRect(0, 0, W, H);
 
-  const data = state.hm.candles;
-  if (!data.length) return;
-  const sym = state.hm.symbol, lastClose = data[data.length - 1].close;
+  const fullData = state.hm.candles;
+  if (!fullData.length) return;
+  const sym = state.hm.symbol, lastClose = fullData[fullData.length - 1].close;
+
+  // Navegación X (Zoom y desplazamiento horizontal igual que en la gráfica)
+  const visCount = Math.min(fullData.length, Math.max(25, state.hm.visibleCount));
+  const maxPanX = Math.max(0, fullData.length - visCount);
+  state.hm.panX = Math.max(0, Math.min(maxPanX, Math.round(state.hm.panX)));
+  const endIdx = fullData.length - state.hm.panX;
+  const startIdx = Math.max(0, endIdx - visCount);
+  const data = fullData.slice(startIdx, endIdx);
 
   let minP = Infinity, maxP = -Infinity;
   data.forEach(k => { if (k.low < minP) minP = k.low; if (k.high > maxP) maxP = k.high; });
   const padPct = state.hm.horizon === "swing" ? 0.018 : 0.0065;
   minP *= (1 - padPct); maxP *= (1 + padPct);
-  const midP = (maxP + minP) / 2, halfR = ((maxP - minP) / 2) / (state.hm.yScale || 1.0);
-  minP = midP - halfR; maxP = midP + halfR;
+  const midP = (maxP + minP) / 2;
+  const halfR = ((maxP - minP) / 2) / (state.hm.yScale || 1.0);
+  minP = midP - halfR + state.hm.panY * (halfR * 2);
+  maxP = midP + halfR + state.hm.panY * (halfR * 2);
+  state.hm.minP = minP; state.hm.maxP = maxP;
 
   const profileW = state.hm.showProfile ? Math.min(160, W * 0.18) : 0;
-  const axisR = 66, plotW = W - axisR - profileW, plotH = H - 18;
+  const axisR = 68, plotW = W - axisR - profileW, plotH = H - 18;
   const yOf = p => ((maxP - p) / (maxP - minP)) * plotH;
 
-  ctx.strokeStyle = "#121417"; ctx.lineWidth = 1; ctx.fillStyle = "#71767b"; ctx.font = "10px monospace";
+  ctx.strokeStyle = "#121417"; ctx.lineWidth = 1; ctx.fillStyle = "#7d8590"; ctx.font = "10px monospace";
   for (let i = 0; i <= 6; i++) {
     const val = minP + ((maxP - minP) * i) / 6, y = yOf(val);
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W - axisR, y); ctx.stroke();
@@ -1254,7 +1349,7 @@ function drawLiquidationHeatmap() {
 
   if (state.hm.showProfile && profileW > 0 && maxProfileVal > 0) {
     const profX = plotW;
-    ctx.strokeStyle = "#2f3336"; ctx.beginPath(); ctx.moveTo(profX, 0); ctx.lineTo(profX, plotH); ctx.stroke();
+    ctx.strokeStyle = "#262b33"; ctx.beginPath(); ctx.moveTo(profX, 0); ctx.lineTo(profX, plotH); ctx.stroke();
     for (let r = 0; r < rows; r++) {
       const ratio = rowTotals[r] / maxProfileVal;
       if (ratio <= 0.04) continue;
@@ -1262,6 +1357,18 @@ function drawLiquidationHeatmap() {
       ctx.fillRect(profX + 2, r * rowH + 0.5, ratio * (profileW - 8), rowH - 1.2);
     }
   }
+
+  // Líneas horizontales marcadas con doble clic dentro del propio Mapa
+  (state.hm.hLines[sym] || []).forEach((hl, idx) => {
+    if (hl.price < minP || hl.price > maxP) return;
+    const hy = yOf(hl.price);
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = "#ffd400";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W - axisR, hy); ctx.stroke();
+    ctx.setLineDash([]); ctx.lineWidth = 1;
+    drawPriceBadge(ctx, `Nivel #${idx + 1} · $${fmtPrice(hl.price, sym)}`, 8, hy - 3, "rgba(255,212,0,0.92)", "#000");
+  });
 
   data.forEach((k, i) => {
     const x = i * colW + colW * 0.5, bull = k.close >= k.open;
@@ -1272,7 +1379,7 @@ function drawLiquidationHeatmap() {
 
   const cy = yOf(lastClose);
   if (cy >= 0 && cy <= plotH) {
-    ctx.setLineDash([4, 4]); ctx.strokeStyle = "#e7e9ea"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W - axisR, cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = "#f1f3f5"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W - axisR, cy); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = "#00ba7c"; ctx.beginPath(); ctx.roundRect(W - axisR + 3, cy - 8, axisR - 6, 16, 4); ctx.fill();
     ctx.fillStyle = "#000"; ctx.font = "bold 10px monospace"; ctx.fillText(fmtPrice(lastClose, sym), W - axisR + 6, cy + 3);
   }
@@ -1283,14 +1390,20 @@ function drawLiquidationHeatmap() {
     const rIdx = Math.min(rows - 1, Math.max(0, Math.floor(hy / rowH)));
     const pctInt = Math.round((rowTotals[rIdx] / (maxProfileVal || 1)) * 100);
     ctx.setLineDash([2, 2]); ctx.strokeStyle = "#1d9bf0"; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W - axisR, hy); ctx.stroke(); ctx.setLineDash([]);
-    document.getElementById("liqHoverReadout").innerHTML = `Nivel: <strong style="color:#fff;">$${fmtPrice(hoverPrice, sym)}</strong> · Liquidez: <strong style="color:${pctInt >= 75 ? "var(--red)" : "var(--accent)"};">${pctInt}%</strong> · <em>Clic para enviar SL/Nivel a Terminal</em>`;
+    document.getElementById("liqHoverReadout").innerHTML = `Nivel: <strong style="color:#fff;">$${fmtPrice(hoverPrice, sym)}</strong> · Liquidez: <strong style="color:${pctInt >= 75 ? "var(--red)" : "var(--accent)"};">${pctInt}%</strong> · <em>Doble clic: marcar línea · Tecla C: copiar</em>`;
   }
 }
 
-document.getElementById("hmSymbolSelect").onchange = e => { state.hm.symbol = e.target.value; refreshHeatmapData(); };
+document.getElementById("hmSymbolSelect").onchange = e => { state.hm.symbol = e.target.value; state.hm.panX = 0; state.hm.panY = 0; refreshHeatmapData(); };
 document.getElementById("hmHorizonSelect").onchange = e => { state.hm.horizon = e.target.value; state.hm.tf = e.target.value === "swing" ? "4h" : "5m"; document.getElementById("hmTfSelect").value = state.hm.tf; refreshHeatmapData(); };
 document.getElementById("hmTfSelect").onchange = e => { state.hm.tf = e.target.value; refreshHeatmapData(); };
 document.getElementById("hmRefreshBtn").onclick = () => refreshHeatmapData();
+document.getElementById("hmResetViewBtn").onclick = () => {
+  state.hm.panX = 0; state.hm.panY = 0; state.hm.visibleCount = 80; state.hm.yScale = 1.0;
+  document.getElementById("hmZoomX").value = "80";
+  document.getElementById("hmYScale").value = "100";
+  drawLiquidationHeatmap();
+};
 document.getElementById("hmProfileToggleBtn").onclick = e => { state.hm.showProfile = !state.hm.showProfile; e.target.classList.toggle("active", state.hm.showProfile); drawLiquidationHeatmap(); };
 document.getElementById("subHeatmapBtn").onclick = () => { state.hm.subMode = "heatmap"; document.getElementById("subHeatmapBtn").className = "btn-accent"; document.getElementById("subOrderbookBtn").className = ""; refreshHeatmapData(); };
 document.getElementById("subOrderbookBtn").onclick = () => { state.hm.subMode = "orderbook"; document.getElementById("subOrderbookBtn").className = "btn-accent"; document.getElementById("subHeatmapBtn").className = ""; refreshHeatmapData(); };
@@ -1303,16 +1416,71 @@ document.querySelectorAll(".lev-chip").forEach(btn => btn.onclick = () => {
 });
 document.getElementById("hmMinIntensity").oninput = e => { state.hm.minIntensity = Number(e.target.value); document.getElementById("hmMinIntLabel").textContent = `${state.hm.minIntensity}%`; drawLiquidationHeatmap(); };
 document.getElementById("hmOpacity").oninput = e => { state.hm.opacity = Number(e.target.value) / 100; document.getElementById("hmOpacityLabel").textContent = `${e.target.value}%`; drawLiquidationHeatmap(); };
+document.getElementById("hmZoomX").oninput = e => { state.hm.visibleCount = Number(e.target.value); drawLiquidationHeatmap(); };
 document.getElementById("hmYScale").oninput = e => { state.hm.yScale = Number(e.target.value) / 100; drawLiquidationHeatmap(); };
 
+// Arrastre libre X/Y, Zoom con rueda y Doble Clic para líneas en el Mapa de Liquidaciones
 const liqCanvasEl = document.getElementById("liqCanvas");
-liqCanvasEl.addEventListener("pointermove", e => { const rect = liqCanvasEl.getBoundingClientRect(); state.hm.hoverY = e.clientY - rect.top; drawLiquidationHeatmap(); });
-liqCanvasEl.addEventListener("pointerleave", () => { state.hm.hoverY = null; drawLiquidationHeatmap(); });
-liqCanvasEl.addEventListener("click", () => {
-  if (!state.hm.hoverPrice) return;
-  state.symbol = state.hm.symbol; document.getElementById("symbolSelect").value = state.symbol;
-  state.customSlPrice = Number(fmtPrice(state.hm.hoverPrice, state.symbol));
-  switchPane("pane-terminal"); startLiveFeed();
+let hmDragActive = false, hmStartX = 0, hmStartY = 0, hmStartPanX = 0, hmStartPanY = 0;
+
+liqCanvasEl.addEventListener("wheel", e => {
+  e.preventDefault();
+  if (e.shiftKey) {
+    const nextY = Math.max(50, Math.min(240, Math.round(state.hm.yScale * 100) + (e.deltaY > 0 ? -10 : 10)));
+    state.hm.yScale = nextY / 100;
+    document.getElementById("hmYScale").value = String(nextY);
+  } else {
+    const nextX = Math.max(25, Math.min(150, state.hm.visibleCount + (e.deltaY > 0 ? 10 : -10)));
+    state.hm.visibleCount = nextX;
+    document.getElementById("hmZoomX").value = String(nextX);
+  }
+  drawLiquidationHeatmap();
+}, { passive: false });
+
+liqCanvasEl.addEventListener("pointerdown", e => {
+  hmDragActive = true; hmStartX = e.clientX; hmStartY = e.clientY;
+  hmStartPanX = state.hm.panX; hmStartPanY = state.hm.panY;
+  liqCanvasEl.setPointerCapture(e.pointerId);
+});
+liqCanvasEl.addEventListener("pointermove", e => {
+  const rect = liqCanvasEl.getBoundingClientRect();
+  state.hm.hoverY = e.clientY - rect.top;
+  if (hmDragActive && state.hm.candles.length) {
+    const dx = e.clientX - hmStartX, dy = e.clientY - hmStartY;
+    const colsPerPx = state.hm.visibleCount / Math.max(150, liqCanvasEl.clientWidth - 180);
+    state.hm.panX = hmStartPanX + Math.round(dx * colsPerPx);
+    state.hm.panY = hmStartPanY + (dy / 300);
+  }
+  drawLiquidationHeatmap();
+});
+liqCanvasEl.addEventListener("pointerup", () => { hmDragActive = false; });
+liqCanvasEl.addEventListener("pointerleave", () => { hmDragActive = false; state.hm.hoverY = null; drawLiquidationHeatmap(); });
+
+liqCanvasEl.addEventListener("dblclick", e => {
+  const rect = liqCanvasEl.getBoundingClientRect();
+  const y = e.clientY - rect.top;
+  const plotH = liqCanvasEl.clientHeight - 18;
+  if (y < 0 || y > plotH || !state.hm.maxP) return;
+  const clickedPrice = state.hm.maxP - (y / plotH) * (state.hm.maxP - state.hm.minP);
+  const sym = state.hm.symbol;
+  if (!state.hm.hLines[sym]) state.hm.hLines[sym] = [];
+  const tol = (state.hm.maxP - state.hm.minP) * 0.018;
+  const existingIdx = state.hm.hLines[sym].findIndex(l => Math.abs(l.price - clickedPrice) <= tol);
+  if (existingIdx >= 0) {
+    state.hm.hLines[sym].splice(existingIdx, 1);
+  } else {
+    state.hm.hLines[sym].push({ id: uid(), price: Number(fmtPrice(clickedPrice, sym)) });
+  }
+  saveState();
+  drawLiquidationHeatmap();
+});
+
+window.addEventListener("keydown", e => {
+  if (e.key.toLowerCase() === "c" && state.activePane === "pane-heatmap" && state.hm.hoverPrice) {
+    const val = fmtPrice(state.hm.hoverPrice, state.hm.symbol);
+    if (navigator.clipboard) navigator.clipboard.writeText(val);
+    triggerToast(`Precio copiado: $${val}`, "var(--accent)", "#fff");
+  }
 });
 
 /* ============================================================
@@ -1458,7 +1626,7 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
   }
 }
 
-function drawPriceBadge(ctx, text, x, y, bgColor, textColor = "#e7e9ea") {
+function drawPriceBadge(ctx, text, x, y, bgColor, textColor = "#f1f3f5") {
   ctx.font = "bold 10px -apple-system, BlinkMacSystemFont, monospace";
   const w = ctx.measureText(text).width + 10, h = 15;
   ctx.fillStyle = bgColor;
@@ -1509,11 +1677,12 @@ function drawCharts() {
   const scaledHalfRange = ((rawRange * 1.24) / 2) / (state.view.yScale || 1.0);
   minP = midPrice - scaledHalfRange + state.view.panY * (scaledHalfRange * 2);
   maxP = midPrice + scaledHalfRange + state.view.panY * (scaledHalfRange * 2);
+  state.view.minP = minP; state.view.maxP = maxP;
 
   const yOf = p => padT + ((maxP - p) / (maxP - minP)) * plotH;
   const stepX = plotW / Math.max(data.length, 10);
 
-  ctx.strokeStyle = "#16181c"; ctx.lineWidth = 1; ctx.fillStyle = "#71767b"; ctx.font = "10px monospace";
+  ctx.strokeStyle = "#14171c"; ctx.lineWidth = 1; ctx.fillStyle = "#7d8590"; ctx.font = "10px monospace";
   for (let i = 0; i <= 4; i++) {
     const val = minP + ((maxP - minP) * i) / 4, y = yOf(val);
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
@@ -1557,6 +1726,24 @@ function drawCharts() {
     ctx.setLineDash([]);
   }
 
+  // Indicador de Líneas Horizontales Personalizadas del usuario
+  if (state.layers.hlines) {
+    (state.hLines[state.symbol] || []).forEach((hl, idx) => {
+      if (hl.price < minP || hl.price > maxP) return;
+      const hy = yOf(hl.price);
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#ffd400";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(plotW, hy); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineWidth = 1;
+      drawPriceBadge(ctx, `H #${idx + 1} · ${fmtPrice(hl.price)}`, 6, hy - 3, "rgba(255,212,0,0.95)", "#000");
+      ctx.fillStyle = "#ffd400";
+      ctx.beginPath(); ctx.roundRect(plotW + 3, hy - 8, padR - 6, 16, 4); ctx.fill();
+      ctx.fillStyle = "#000"; ctx.font = "bold 10px monospace";
+      ctx.fillText(fmtPrice(hl.price), plotW + 6, hy + 3);
+    });
+  }
+
   data.forEach((k, i) => {
     const x = i * stepX + stepX * 0.5, bull = k.close >= k.open;
     ctx.strokeStyle = bull ? "#00ba7c" : "#f4212e"; ctx.fillStyle = bull ? "#00ba7c" : "#f4212e";
@@ -1595,7 +1782,7 @@ function drawCharts() {
 
   const cy = yOf(lastClose);
   if (cy >= padT && cy <= H - padB) {
-    ctx.fillStyle = "#e7e9ea";
+    ctx.fillStyle = "#f1f3f5";
     ctx.beginPath(); ctx.roundRect(plotW + 3, cy - 8, padR - 6, 16, 4); ctx.fill();
     ctx.fillStyle = "#000"; ctx.font = "bold 10px monospace";
     ctx.fillText(fmtPrice(lastClose), plotW + 6, cy + 3);
@@ -1983,6 +2170,28 @@ canvasEl.addEventListener("pointermove", e => {
 });
 canvasEl.addEventListener("pointerup", () => { dragActive = false; });
 
+// Doble clic en el gráfico principal: marca o elimina línea horizontal en ese precio (o centra eje si clicas en escala derecha)
+canvasEl.addEventListener("dblclick", e => {
+  const rect = canvasEl.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+  const plotW = canvasEl.clientWidth - 70, padT = 14, plotH = canvasEl.clientHeight - 30;
+  if (x > plotW) {
+    state.view.panY = 0; applyYScale(100);
+    return;
+  }
+  if (!state.view.maxP || y < padT || y > padT + plotH) return;
+  const clickedPrice = state.view.maxP - ((y - padT) / plotH) * (state.view.maxP - state.view.minP);
+  const list = state.hLines[state.symbol] || [];
+  const tol = (state.view.maxP - state.view.minP) * 0.018;
+  const existingIdx = list.findIndex(l => Math.abs(l.price - clickedPrice) <= tol);
+  if (existingIdx >= 0) {
+    list.splice(existingIdx, 1);
+    saveState(); updateHLineControlsUI(); drawCharts();
+  } else {
+    addHorizontalLine(clickedPrice);
+  }
+});
+
 const modal = document.getElementById("accountModal");
 document.getElementById("openNewAccModalBtn").onclick = () => {
   editingAccountId = null; document.getElementById("modalTitle").textContent = "Nueva Cuenta";
@@ -2063,19 +2272,28 @@ document.getElementById("exportCsvBtn").onclick = () => {
   a.download = `TradingRPX_${acc.name.replace(/\s+/g, "_")}.csv`; a.click();
 };
 document.getElementById("backupJsonBtn").onclick = () => {
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts })], { type: "application/json" }));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts, hLines: state.hLines, hmLines: state.hm.hLines })], { type: "application/json" }));
   a.download = `TradingRPX_Respaldo_${getTodayStr()}.json`; a.click();
 };
 document.getElementById("restoreJsonBtn").onclick = () => document.getElementById("restoreFileInput").click();
 document.getElementById("restoreFileInput").onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader(); r.onload = ev => {
-    try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.accounts) && p.accounts.length) { state.accounts = p.accounts.map(normalizeAccount); state.activeAccountId = p.activeAccountId || p.accounts[0].id; saveState(); syncControlsToAccount(); renderAll(); } } catch (err) {}
+    try {
+      const p = JSON.parse(ev.target.result);
+      if (Array.isArray(p.accounts) && p.accounts.length) {
+        state.accounts = p.accounts.map(normalizeAccount);
+        state.activeAccountId = p.activeAccountId || p.accounts[0].id;
+        if (p.hLines) state.hLines = p.hLines;
+        if (p.hmLines) state.hm.hLines = p.hmLines;
+        saveState(); syncControlsToAccount(); renderAll();
+      }
+    } catch (err) {}
   }; r.readAsText(f);
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "TradingRPX_v6_2.html"; a.click();
+  a.download = "TradingRPX_v6_3.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
