@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Trading RPX · v6.7 Terminal</title>
+<title>Trading RPX · v6.8 Terminal</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Ccircle cx='14' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Cpath d='M20 22c0-7 5-11 12-11s12 4 12 11v12c0 8-5 14-12 14s-12-6-12-14V22z' fill='%23111418' stroke='%23e7e9ea' stroke-width='3.5'/%3E%3Cpath d='M23 26h7l2 3 2-3h7v5c0 2-2 3-4 3h-3l-2-2-2 2h-3c-2 0-4-1-4-3v-5z' fill='%231d9bf0'/%3E%3Cpath d='M26 40c3 2.5 9 2.5 12 0' fill='none' stroke='%23e7e9ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
@@ -298,7 +298,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
     </div>
     <div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span class="pill-tag blue">v6.7</span>
+        <span class="pill-tag blue">v6.8</span>
         <span class="pill-tag" id="killzoneBadge">Sesión</span>
         <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span>
       </div>
@@ -851,8 +851,9 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V67 = "tradingrpx_multicuentas_v6_7";
+const STORAGE_KEY_V68 = "tradingrpx_multicuentas_v6_8";
 const LEGACY_KEYS = [
+  "tradingrpx_multicuentas_v6_7",
   "tradingrpx_multicuentas_v6_6",
   "tradingrpx_multicuentas_v6_5",
   "tradingrpx_multicuentas_v6_4",
@@ -869,7 +870,7 @@ let state = {
   livePrices: { BTCUSDT: 0, ONDOUSDT: 0, SOLUSDT: 0 },
   pdh: null, pdl: null, pollTimer: null,
   layers: { hlines: true, nml: true, magnet: true, pd: true, openSl: true },
-  view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0, minP: 0, maxP: 0 },
+  view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0, minP: 0, maxP: 0, hoverY: null, hoverPrice: null },
   hLines: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
   zones: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
   currentSetup: null,
@@ -932,7 +933,7 @@ function getActiveAccount() {
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function saveState() {
-  safeSet(STORAGE_KEY_V67, JSON.stringify({
+  safeSet(STORAGE_KEY_V68, JSON.stringify({
     activeAccountId: state.activeAccountId,
     accounts: state.accounts,
     hLines: state.hLines,
@@ -941,7 +942,7 @@ function saveState() {
   }));
 }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V67);
+  const raw = safeGet(STORAGE_KEY_V68);
   if (raw) {
     try {
       const p = JSON.parse(raw);
@@ -1995,6 +1996,57 @@ function drawCharts() {
     ctx.fillStyle = "#000"; ctx.font = "bold 10px monospace";
     ctx.fillText(fmtPrice(lastClose), plotW + 6, cy + 3);
   }
+
+  // Línea horizontal y lectura grande resaltada del precio marcado en el hueco inferior bajo las velas
+  if (state.view.hoverY !== null && state.view.hoverY >= padT && state.view.hoverY <= H - padB && state.view.maxP > state.view.minP) {
+    const hy = state.view.hoverY;
+    const markedPrice = state.view.maxP - ((hy - padT) / plotH) * (state.view.maxP - state.view.minP);
+    state.view.hoverPrice = markedPrice;
+
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "rgba(29, 155, 240, 0.72)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, hy);
+    ctx.lineTo(plotW, hy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Badge en el eje derecho al nivel exacto del ratón
+    ctx.fillStyle = "#1d9bf0";
+    ctx.beginPath();
+    ctx.roundRect(plotW + 2, hy - 9, padR - 4, 18, 4);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 10px monospace";
+    ctx.fillText(fmtPrice(markedPrice), plotW + 5, hy + 3.5);
+
+    // Lectura grande resaltada en el hueco negro bajo las velas (franja inferior)
+    const boxW = Math.min(250, plotW - 16);
+    const boxH = 26;
+    const boxX = 10;
+    const boxY = H - boxH - 4;
+    ctx.fillStyle = "rgba(18, 21, 26, 0.92)";
+    ctx.strokeStyle = "rgba(29, 155, 240, 0.65)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(boxX, boxY, boxW, boxH, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    const assetTicker = state.symbol.replace("USDT", "");
+    ctx.fillStyle = "#7d8590";
+    ctx.font = "bold 10px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(assetTicker, boxX + 9, boxY + 17);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 14px monospace";
+    ctx.fillText(`$${fmtPrice(markedPrice)}`, boxX + 46, boxY + 18);
+    ctx.restore();
+  } else {
+    state.view.hoverPrice = null;
+  }
 }
 
 function computeOrderSizing(acc, lastPrice, activeSl, freeMargin, magnets = [], sideHint = null) {
@@ -2434,14 +2486,18 @@ canvasEl.addEventListener("wheel", e => {
 }, { passive: false });
 canvasEl.addEventListener("pointerdown", e => { dragActive = true; dragStartX = e.clientX; dragStartY = e.clientY; startPanX = state.view.panX; startPanY = state.view.panY; canvasEl.setPointerCapture(e.pointerId); });
 canvasEl.addEventListener("pointermove", e => {
-  if (!dragActive || !state.candles.length) return;
-  const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
-  const candlesPerPx = state.view.visibleCount / Math.max(150, canvasEl.clientWidth - 70);
-  state.view.panX = startPanX + Math.round(dx * candlesPerPx);
-  state.view.panY = startPanY + (dy / 300);
+  const rect = canvasEl.getBoundingClientRect();
+  state.view.hoverY = e.clientY - rect.top;
+  if (dragActive && state.candles.length) {
+    const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+    const candlesPerPx = state.view.visibleCount / Math.max(150, canvasEl.clientWidth - 70);
+    state.view.panX = startPanX + Math.round(dx * candlesPerPx);
+    state.view.panY = startPanY + (dy / 300);
+  }
   drawCharts();
 });
 canvasEl.addEventListener("pointerup", () => { dragActive = false; });
+canvasEl.addEventListener("pointerleave", () => { dragActive = false; state.view.hoverY = null; state.view.hoverPrice = null; drawCharts(); });
 
 canvasEl.addEventListener("dblclick", e => {
   const rect = canvasEl.getBoundingClientRect();
@@ -2566,7 +2622,7 @@ document.getElementById("restoreFileInput").onchange = e => {
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "TradingRPX_v6_7.html"; a.click();
+  a.download = "TradingRPX_v6_8.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
