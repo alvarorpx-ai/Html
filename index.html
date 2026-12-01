@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Trading RPX · v6.3 Terminal</title>
+<title>Trading RPX · v6.5 Terminal</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Ccircle cx='14' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Cpath d='M20 22c0-7 5-11 12-11s12 4 12 11v12c0 8-5 14-12 14s-12-6-12-14V22z' fill='%23111418' stroke='%23e7e9ea' stroke-width='3.5'/%3E%3Cpath d='M23 26h7l2 3 2-3h7v5c0 2-2 3-4 3h-3l-2-2-2 2h-3c-2 0-4-1-4-3v-5z' fill='%231d9bf0'/%3E%3Cpath d='M26 40c3 2.5 9 2.5 12 0' fill='none' stroke='%23e7e9ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
@@ -144,7 +144,7 @@ button.active{background:var(--accent-bg);border-color:var(--accent);color:var(-
 .card-sub{font-size:11px;color:var(--text-muted);}
 
 /* VISTA 1: TERMINAL PRINCIPAL */
-.terminal-grid{grid-template-columns:1fr 420px;gap:18px;}
+.terminal-grid{grid-template-columns:1fr 430px;gap:18px;}
 .chart-col{display:flex;flex-direction:column;gap:14px;min-height:0;}
 .chart-card{flex:1 1 auto;min-height:0;padding:14px 16px;}
 .chart-canvas-wrap{flex:1 1 auto;min-height:0;position:relative;margin:8px 0;}
@@ -187,16 +187,17 @@ canvas{width:100%;height:100%;display:block;background:#000;border-radius:14px;b
 
 /* COLUMNA DERECHA COMPACTA */
 .order-col{display:flex;flex-direction:column;min-height:0;}
-.ticket-card{flex:1 1 auto;min-height:0;padding:13px 15px;gap:9px;}
-.compact-box{background:var(--bg-main);border:1px solid var(--border);border-radius:12px;padding:8px 11px;}
-.compact-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;}
-.pct-chips{display:flex;gap:4px;}
-.pct-chip{padding:2px 8px;font-size:10px;border-radius:9999px;}
+.ticket-card{flex:1 1 auto;min-height:0;padding:12px 14px;gap:8px;}
+.compact-box{background:var(--bg-main);border:1px solid var(--border);border-radius:12px;padding:8px 10px;}
+.compact-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;white-space:nowrap;gap:6px;}
+.pct-chips{display:flex;gap:3px;}
+.pct-chip{padding:2px 7px;font-size:10px;border-radius:9999px;}
 .pct-chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
+.pct-chip.pink-on{background:rgba(249,24,128,0.16);border-color:var(--pink);color:var(--pink);}
 input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
-.sl-inline-row{display:flex;gap:5px;align-items:center;}
-.sl-inline-row input{flex:1;min-width:0;font-variant-numeric:tabular-nums;border-color:rgba(249,24,128,0.5);font-size:12px;padding:4px 8px;}
+.sl-inline-row{display:flex;gap:4px;align-items:center;}
+.sl-inline-row input{flex:1;min-width:0;font-variant-numeric:tabular-nums;border-color:rgba(249,24,128,0.5);font-size:12px;padding:4px 7px;}
 
 .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
 .mini-tile{background:var(--bg-main);border:1px solid var(--border);border-radius:10px;padding:6px 8px;}
@@ -214,7 +215,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 }
 .alert-banner{display:none;background:var(--red-bg);border:1px solid rgba(244,33,46,0.5);border-radius:10px;padding:6px 10px;font-size:11px;}
 
-.open-pos-scroll{flex:1 1 auto;min-height:178px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px;}
+.open-pos-scroll{flex:1 1 auto;min-height:175px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px;}
 .open-pos-card{
   background:var(--accent-bg);border:1px solid rgba(29,155,240,0.42);
   border-radius:12px;padding:8px 11px;flex:0 0 auto;
@@ -289,7 +290,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
     </div>
     <div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span class="pill-tag blue">v6.3</span>
+        <span class="pill-tag blue">v6.5</span>
         <span class="pill-tag" id="killzoneBadge">Sesión</span>
         <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span>
       </div>
@@ -355,7 +356,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <button class="layer-pill on" data-layer="magnet">Imán Liq</button>
             <button class="layer-pill on" data-layer="pd">PDH/PDL</button>
             <button class="layer-pill on" data-layer="liq">BSL/SSL</button>
-            <button class="layer-pill pink on" data-layer="openSl">SL Abiertas</button>
+            <button class="layer-pill pink on" data-layer="openSl">SL / TP 5:1</button>
           </div>
         </div>
 
@@ -370,7 +371,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <button id="resetViewBtn" style="padding:3px 10px;font-size:11px;">Centrar</button>
             <span class="card-sub">Doble clic: marcar/quitar línea</span>
           </div>
-          <span id="setupDistInfo">SL Activo: -- | Lotaje: --</span>
+          <span id="setupDistInfo">SL Activo: -- | TP 5:1: --</span>
         </div>
       </div>
 
@@ -399,7 +400,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <div class="sem-chip" id="chipMagnet">
             <span class="sem-icon" id="iconMagnet">🧲</span>
             <div>
-              <div class="sem-chip-lbl">2. Imán Cercano</div>
+              <div class="sem-chip-lbl">2. Imán Dominante</div>
               <div class="sem-chip-val" id="chkMagnet">Calculando...</div>
             </div>
           </div>
@@ -414,16 +415,16 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
         <div class="sem-action-bar">
           <span id="semActionText" style="color:var(--text-main);font-weight:600;">Analizando estructura y cúmulos de liquidez...</span>
-          <span class="card-sub" id="semSuggestedSlText">SL sugerido: --</span>
+          <span class="card-sub" id="semSuggestedSlText">Ratio objetivo: 5:1</span>
         </div>
       </div>
     </div>
 
-    <!-- COLUMNA DERECHA COMPACTADA -->
+    <!-- COLUMNA DERECHA: CORTE -1% / -2% ROE + OBJETIVO 5:1 -->
     <div class="order-col">
       <div class="card ticket-card" id="riskCard">
         <div class="card-header" style="margin-bottom:0;">
-          <span class="card-title">Ejecución & Exposición</span>
+          <span class="card-title">Ejecución · Ratio 5:1</span>
           <select id="sizingModeSelect" style="font-size:11px;padding:3px 9px;">
             <option value="exposure" selected>Por % Cuenta</option>
             <option value="risk">Por Riesgo SL</option>
@@ -432,7 +433,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
         <div class="compact-box" id="exposureControlBox">
           <div class="compact-row">
-            <span>Exposición: <strong id="expPctDisplay" style="color:var(--accent);">25% ($2,500)</strong></span>
+            <span>Exposición: <strong id="expPctDisplay" style="color:var(--accent);">25% ($6,250)</strong></span>
             <div class="pct-chips">
               <button class="pct-chip on" data-exppct="25">25%</button>
               <button class="pct-chip" data-exppct="50">50%</button>
@@ -450,7 +451,6 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
               <option value="0.0025">0.25% cuenta</option>
               <option value="0.005" selected>0.50% cuenta</option>
               <option value="0.01">1.00% cuenta</option>
-              <option value="0.015">1.50% cuenta</option>
             </select>
           </div>
         </div>
@@ -459,30 +459,29 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <div class="compact-box">
             <div class="compact-row">
               <span>Apalancamiento</span>
-              <strong id="levDisplay">10x</strong>
+              <strong id="levDisplay" style="color:var(--accent);">10x / 10x</strong>
             </div>
             <input type="range" id="levSlider" min="1" max="20" step="1" value="10" />
           </div>
 
           <div class="compact-box">
             <div class="compact-row">
-              <span>SL Auto</span>
-              <span id="slModeBadge" class="pill-tag blue" style="font-size:9px;padding:1px 6px;">AUTO</span>
+              <span>Corte SL</span>
+              <div class="pct-chips">
+                <button class="pct-chip" data-slmode="roe1">-1% Op</button>
+                <button class="pct-chip pink-on" data-slmode="roe2">-2% Op</button>
+                <button class="pct-chip" data-slmode="struct">Estruc</button>
+              </div>
             </div>
             <div class="sl-inline-row">
               <button id="slMinusBtn" style="padding:3px 7px;border-radius:8px;">-</button>
               <input type="number" id="customSlInput" step="any" placeholder="SL" />
               <button id="slPlusBtn" style="padding:3px 7px;border-radius:8px;">+</button>
-              <button id="slAutoBtn" style="padding:3px 7px;font-size:10px;">A</button>
             </div>
           </div>
         </div>
 
         <div class="stats-strip">
-          <div class="mini-tile">
-            <div class="mini-lbl">Valor Pos.</div>
-            <div class="mini-val" id="notionalVal">$0</div>
-          </div>
           <div class="mini-tile">
             <div class="mini-lbl">Lotaje</div>
             <div class="mini-val" id="posSize">0.000</div>
@@ -495,6 +494,10 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
             <div class="mini-lbl">Si toca SL</div>
             <div class="mini-val" id="slImpactUsd" style="color:var(--red)">-$0</div>
           </div>
+          <div class="mini-tile">
+            <div class="mini-lbl">Meta 5:1</div>
+            <div class="mini-val" id="tp5ImpactUsd" style="color:var(--green)">+$0</div>
+          </div>
         </div>
 
         <div class="compact-box" style="padding:7px 10px;">
@@ -505,7 +508,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <div class="bar"><div class="bar-fill" id="totalExpBar" style="width:25%"></div></div>
           <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);">
             <span>Daily Loss: <strong id="miniDailyDdText" style="color:var(--text-main);">0.0% / 3.0%</strong></span>
-            <span>Riesgo SL Abierto: <strong id="openRiskTotalText" style="color:var(--text-main);">$0</strong></span>
+            <span>SL Abierto: <strong id="openRiskTotalText" style="color:var(--text-main);">$0</strong></span>
             <span>Ciclo: <strong id="dailyTradesCounter" style="color:var(--green);">0 / 3</strong></span>
           </div>
         </div>
@@ -616,12 +619,12 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
       <div class="card" style="flex:1 1 auto;">
         <div class="card-header">
-          <span class="card-title">Controles del Mapa (25x / 50x)</span>
+          <span class="card-title">Estrategia 5:1 · Corte -1% / -2%</span>
         </div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.55;display:flex;flex-direction:column;gap:10px;">
-          <p><strong style="color:var(--red);">Bandas Rojas / Amarillas:</strong> Concentración máxima de stops sin barrer. El precio tiende a buscarlas como imán antes de girar.</p>
-          <p><strong style="color:var(--accent);">Navegación Libre:</strong> Arrastra el mapa con el ratón para desplazarte en precio o tiempo; usa <em>Doble clic</em> para dejar fijada una línea horizontal de referencia.</p>
-          <p><strong style="color:var(--green);">Filtro 70%–80%:</strong> Sube la <em>Intensidad mínima</em> para aislar solo los bloques rojos de barrido.</p>
+          <p><strong style="color:var(--red);">Bandas Rojas (25x / 50x):</strong> Espera a que la vela barra el pool rojo y gire al instante antes de abrir posición.</p>
+          <p><strong style="color:var(--pink);">Corte Quirúrgico (-1% / -2% Op):</strong> Si la operación no reacciona y cae al -1% o -2% del margen, se cierra en seco sin promediar.</p>
+          <p><strong style="color:var(--green);">Objetivo 5:1:</strong> Con 1 solo acierto de 5:1 cubres 5 cortes seguidos de -1%.</p>
         </div>
       </div>
     </div>
@@ -633,7 +636,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
   <section class="view-pane calc-grid" id="pane-calc">
     <div class="card" style="gap:14px;">
       <div class="card-header">
-        <span class="card-title">Planificador de Posición & Apalancamiento</span>
+        <span class="card-title">Planificador de Posición · Estrategia 5:1</span>
         <span class="pill-tag blue" id="calcAccBadge">Cuenta Activa</span>
       </div>
 
@@ -676,7 +679,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 
     <div class="card" style="gap:14px;">
       <div class="card-header">
-        <span class="card-title">Simulación de Escenarios & Protección Drawdown</span>
+        <span class="card-title">Simulación 5:1 & Protección Drawdown</span>
         <span class="pill-tag" id="planSafetyBadge">RIESGO CONTROLADO</span>
       </div>
 
@@ -694,12 +697,12 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
           <div class="card-sub" id="planLossPctRes">0.00% cuenta</div>
         </div>
         <div class="stat-tile" style="border-color:rgba(0,186,124,0.4);">
-          <div class="stat-lbl">Objetivo 1:2 (Neto)</div>
+          <div class="stat-lbl">Objetivo 1:3 (Neto)</div>
           <div class="stat-num" id="planTp2Res" style="color:var(--green);">+$0.00</div>
           <div class="card-sub" id="planTp2Price">--</div>
         </div>
-        <div class="stat-tile" style="border-color:rgba(0,186,124,0.4);">
-          <div class="stat-lbl">Objetivo 1:3 (Neto)</div>
+        <div class="stat-tile" style="border-color:rgba(0,186,124,0.55);background:rgba(0,186,124,0.05);">
+          <div class="stat-lbl">Objetivo 1:5 (Meta)</div>
           <div class="stat-num" id="planTp3Res" style="color:var(--green);">+$0.00</div>
           <div class="card-sub" id="planTp3Price">--</div>
         </div>
@@ -737,7 +740,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
       </div>
 
       <div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span id="targetLabel">Objetivo (+8.0%)</span><span id="targetPct">0.00% / 8.00%</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span id="targetLabel">Objetivo (+9.0%)</span><span id="targetPct">0.00% / 9.00%</span></div>
         <div class="bar"><div class="bar-fill" id="targetBar" style="width:0%"></div></div>
       </div>
 
@@ -747,7 +750,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
       </div>
 
       <div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span id="ddLabel">Drawdown Máximo Total (-6.0%)</span><span id="ddPct">0.00% / 6.00%</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span id="ddLabel">Drawdown Máximo Total (-3.0%)</span><span id="ddPct">0.00% / 3.00%</span></div>
         <div class="bar"><div class="bar-fill red" id="ddBar" style="width:0%"></div></div>
       </div>
 
@@ -804,16 +807,16 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
       <div class="form-group" style="margin:0;">
         <label>Plantilla de Riesgo</label>
         <select id="accPresetSelect">
+          <option value="advanced" selected>Advanced (+9% / -3% / 3% diario)</option>
           <option value="challenge">Estándar (+8% / -6% / 3% diario)</option>
-          <option value="advanced">Advanced (+9% / -3% / 3% diario)</option>
           <option value="funded">Fondeada (+10% / -10% / 5% diario)</option>
           <option value="custom">Personalizado</option>
         </select>
       </div>
     </div>
     <div class="grid-3">
-      <div class="form-group"><label>Objetivo (%)</label><input type="number" id="accGoalInput" value="8" step="0.5" /></div>
-      <div class="form-group"><label>DD Máx (%)</label><input type="number" id="accDdInput" value="6" step="0.5" /></div>
+      <div class="form-group"><label>Objetivo (%)</label><input type="number" id="accGoalInput" value="9" step="0.5" /></div>
+      <div class="form-group"><label>DD Máx (%)</label><input type="number" id="accDdInput" value="3" step="0.5" /></div>
       <div class="form-group"><label>DD Diario (%)</label><input type="number" id="accDailyDdInput" value="3" step="0.5" /></div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
@@ -827,18 +830,14 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V63 = "tradingrpx_multicuentas_v6_3";
+const STORAGE_KEY_V65 = "tradingrpx_multicuentas_v6_5";
 const LEGACY_KEYS = [
+  "tradingrpx_multicuentas_v6_4",
+  "tradingrpx_multicuentas_v6_3",
   "tradingrpx_multicuentas_v6_2",
   "futuretp_multicuentas_v6_1",
   "futuretp_multicuentas_v6_0",
-  "futuretp_multicuentas_v5_6",
-  "futuretp_multicuentas_v5_5",
-  "futuretp_multicuentas_v5_4",
-  "futuretp_multicuentas_v5_3",
-  "futuretp_multicuentas_v5_2",
-  "futuretp_multicuentas_v5_1",
-  "futuretp_multicuentas_v5_0"
+  "futuretp_multicuentas_v5_6"
 ];
 
 let state = {
@@ -850,6 +849,7 @@ let state = {
   view: { visibleCount: 75, yScale: 1.0, panX: 0, panY: 0, minP: 0, maxP: 0 },
   hLines: { BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] },
   currentSetup: null,
+  slMode: "roe2", // roe1 (-1% margen) | roe2 (-2% margen) | struct | manual
   customSlPrice: null,
   sizingMode: "exposure",
   exposurePct: 25,
@@ -891,8 +891,7 @@ function getTodayStr() {
 function createDefaultAccounts() {
   return [
     { id: uid(), name: "Evaluación 50K", size: 50000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
-    { id: uid(), name: "Evaluación 25K", size: 25000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] },
-    { id: uid(), name: "Cuenta 100K", size: 100000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] }
+    { id: uid(), name: "Evaluación 25K", size: 25000, goalPct: 9, maxDdPct: 3, dailyDdPct: 3, riskPct: 0.005, leverage: 10, maxDailyTrades: 3, lockOverridden: false, trades: [], openPositions: [] }
   ];
 }
 function normalizeAccount(a) {
@@ -909,7 +908,7 @@ function getActiveAccount() {
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function saveState() {
-  safeSet(STORAGE_KEY_V63, JSON.stringify({
+  safeSet(STORAGE_KEY_V65, JSON.stringify({
     activeAccountId: state.activeAccountId,
     accounts: state.accounts,
     hLines: state.hLines,
@@ -917,7 +916,7 @@ function saveState() {
   }));
 }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V63);
+  const raw = safeGet(STORAGE_KEY_V65);
   if (raw) {
     try {
       const p = JSON.parse(raw);
@@ -938,6 +937,8 @@ function loadSaved() {
         if (Array.isArray(p.accounts) && p.accounts.length) {
           state.accounts = p.accounts.map(normalizeAccount);
           state.activeAccountId = p.activeAccountId || state.accounts[0].id;
+          if (p.hLines) state.hLines = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.hLines);
+          if (p.hmLines) state.hm.hLines = Object.assign({ BTCUSDT: [], ONDOUSDT: [], SOLUSDT: [] }, p.hmLines);
           saveState();
           return;
         }
@@ -1078,11 +1079,25 @@ function fmtPrice(val, sym = state.symbol) {
   if (!val || isNaN(val)) return "--";
   return Number(val).toFixed(sym === "ONDOUSDT" ? 4 : 2);
 }
-function getEffectiveSl(lastPrice) {
-  if (state.customSlPrice && state.customSlPrice > 0 && Math.abs(state.customSlPrice - lastPrice) > lastPrice * 0.0001) {
+
+// Cálculo dinámico del SL según modo elegido (-1% Op, -2% Op, Estructural o Manual)
+function getEffectiveSl(lastPrice, sideHint = null) {
+  const acc = getActiveAccount();
+  const lev = acc ? (acc.leverage || 10) : 10;
+  const dir = sideHint || (state.currentSetup ? state.currentSetup.side : "LONG");
+
+  if (state.slMode === "manual" && state.customSlPrice && state.customSlPrice > 0) {
     return state.customSlPrice;
   }
-  return state.currentSetup ? state.currentSetup.sl : lastPrice * 0.9975;
+  if (state.slMode === "roe1") {
+    const movePct = 0.01 / lev; // -1% sobre margen invertido
+    return dir === "LONG" ? lastPrice * (1 - movePct) : lastPrice * (1 + movePct);
+  }
+  if (state.slMode === "roe2") {
+    const movePct = 0.02 / lev; // -2% sobre margen invertido
+    return dir === "LONG" ? lastPrice * (1 - movePct) : lastPrice * (1 + movePct);
+  }
+  return state.currentSetup ? state.currentSetup.sl : lastPrice * (dir === "LONG" ? 0.998 : 1.002);
 }
 
 async function fetchJson(url) {
@@ -1190,9 +1205,6 @@ function startLiveFeed() {
   state.pollTimer = setInterval(refreshAllMarketData, 4000);
 }
 
-/* ============================================================
-   INDICADOR DE LÍNEAS HORIZONTALES EN GRÁFICO PRINCIPAL
-   ============================================================ */
 function updateHLineControlsUI() {
   const list = state.hLines[state.symbol] || [];
   const btn = document.getElementById("clearHLinesBtn");
@@ -1226,7 +1238,7 @@ document.getElementById("clearHLinesBtn").onclick = () => {
 };
 
 /* ============================================================
-   MAPA DE LIQUIDACIONES 100 % NAVEGABLE (SIN SALTO AL TERMINAL)
+   MAPA DE LIQUIDACIONES 100 % NAVEGABLE
    ============================================================ */
 async function refreshHeatmapData() {
   const sym = state.hm.symbol, tf = state.hm.tf;
@@ -1256,7 +1268,6 @@ function drawLiquidationHeatmap() {
   if (!fullData.length) return;
   const sym = state.hm.symbol, lastClose = fullData[fullData.length - 1].close;
 
-  // Navegación X (Zoom y desplazamiento horizontal igual que en la gráfica)
   const visCount = Math.min(fullData.length, Math.max(25, state.hm.visibleCount));
   const maxPanX = Math.max(0, fullData.length - visCount);
   state.hm.panX = Math.max(0, Math.min(maxPanX, Math.round(state.hm.panX)));
@@ -1358,7 +1369,6 @@ function drawLiquidationHeatmap() {
     }
   }
 
-  // Líneas horizontales marcadas con doble clic dentro del propio Mapa
   (state.hm.hLines[sym] || []).forEach((hl, idx) => {
     if (hl.price < minP || hl.price > maxP) return;
     const hy = yOf(hl.price);
@@ -1419,7 +1429,6 @@ document.getElementById("hmOpacity").oninput = e => { state.hm.opacity = Number(
 document.getElementById("hmZoomX").oninput = e => { state.hm.visibleCount = Number(e.target.value); drawLiquidationHeatmap(); };
 document.getElementById("hmYScale").oninput = e => { state.hm.yScale = Number(e.target.value) / 100; drawLiquidationHeatmap(); };
 
-// Arrastre libre X/Y, Zoom con rueda y Doble Clic para líneas en el Mapa de Liquidaciones
 const liqCanvasEl = document.getElementById("liqCanvas");
 let hmDragActive = false, hmStartX = 0, hmStartY = 0, hmStartPanX = 0, hmStartPanY = 0;
 
@@ -1466,11 +1475,8 @@ liqCanvasEl.addEventListener("dblclick", e => {
   if (!state.hm.hLines[sym]) state.hm.hLines[sym] = [];
   const tol = (state.hm.maxP - state.hm.minP) * 0.018;
   const existingIdx = state.hm.hLines[sym].findIndex(l => Math.abs(l.price - clickedPrice) <= tol);
-  if (existingIdx >= 0) {
-    state.hm.hLines[sym].splice(existingIdx, 1);
-  } else {
-    state.hm.hLines[sym].push({ id: uid(), price: Number(fmtPrice(clickedPrice, sym)) });
-  }
+  if (existingIdx >= 0) state.hm.hLines[sym].splice(existingIdx, 1);
+  else state.hm.hLines[sym].push({ id: uid(), price: Number(fmtPrice(clickedPrice, sym)) });
   saveState();
   drawLiquidationHeatmap();
 });
@@ -1484,7 +1490,7 @@ window.addEventListener("keydown", e => {
 });
 
 /* ============================================================
-   GRÁFICO TERMINAL + SEMÁFORO DE CONFLUENCIA
+   GRÁFICO TERMINAL + SEMÁFORO ALINEADO CON IMÁN DE LIQUIDEZ
    ============================================================ */
 function detectLiquidityMagnets(data) {
   if (data.length < 15) return [];
@@ -1502,7 +1508,15 @@ function detectLiquidityMagnets(data) {
       else pools.push({ type: "SSL", price: l, hits: 1, lastIdx: i });
     }
   }
+  const sessionHigh = Math.max(...recent.slice(-45).map(k => k.high));
+  const sessionLow = Math.min(...recent.slice(-45).map(k => k.low));
+  const liq25High = sessionHigh * 1.0035;
+  const liq25Low = sessionLow * 0.9965;
+  if (liq25High > last) pools.push({ type: "LIQ 25x/50x", price: liq25High, hits: 2, lastIdx: recent.length - 1 });
+  if (liq25Low < last) pools.push({ type: "LIQ 25x/50x", price: liq25Low, hits: 2, lastIdx: recent.length - 1 });
+
   return pools.filter(p => {
+    if (p.type === "LIQ 25x/50x") return true;
     const after = recent.slice(p.lastIdx + 1);
     const swept = p.type === "BSL" ? after.some(k => k.high > p.price * 1.0002) : after.some(k => k.low < p.price * 0.9998);
     return !swept && p.hits >= 2;
@@ -1522,8 +1536,11 @@ function computeTradeSetup(data) {
   let side = Math.abs(last - swingLow) <= Math.abs(swingHigh - last) ? "LONG" : "SHORT";
   let sweepActive = false, sweepLabel = "Sin barrido aún", sweptLevel = null;
 
-  if (bullSweep) { side = "LONG"; sweepActive = true; sweepLabel = `Barrido SSL ($${fmtPrice(prevLow)})`; sweptLevel = prevLow; }
-  else if (bearSweep) { side = "SHORT"; sweepActive = true; sweepLabel = `Barrido BSL ($${fmtPrice(prevHigh)})`; sweptLevel = prevHigh; }
+  if (bearSweep && (!bullSweep || prev.high >= prevHigh)) {
+    side = "SHORT"; sweepActive = true; sweepLabel = `Barrido BSL ($${fmtPrice(prevHigh)})`; sweptLevel = prevHigh;
+  } else if (bullSweep) {
+    side = "LONG"; sweepActive = true; sweepLabel = `Barrido SSL ($${fmtPrice(prevLow)})`; sweptLevel = prevLow;
+  }
 
   const sl = side === "LONG"
     ? Math.max(last * 0.9965, Math.min(last * 0.9985, swingLow * 0.9994))
@@ -1557,9 +1574,14 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
   const iconMagnet = document.getElementById("iconMagnet");
   const chkMagnet = document.getElementById("chkMagnet");
   let nearestMag = null;
+  let magnetDir = null;
+
   if (magnets.length) {
-    nearestMag = magnets.reduce((prev, curr) => Math.abs(curr.price - lastClose) < Math.abs(prev.price - lastClose) ? curr : prev);
+    const structural = magnets.filter(m => m.type === "BSL" || m.type === "SSL");
+    const poolList = structural.length ? structural : magnets;
+    nearestMag = poolList.reduce((prev, curr) => Math.abs(curr.price - lastClose) < Math.abs(prev.price - lastClose) ? curr : prev);
     const diffPct = ((nearestMag.price - lastClose) / lastClose) * 100;
+    magnetDir = diffPct >= 0 ? "LONG" : "SHORT";
     const arrow = diffPct >= 0 ? "↑" : "↓";
     score++;
     chipMagnet.className = "sem-chip ok";
@@ -1587,6 +1609,8 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
     chkSession.style.color = session.state === "warn" ? "var(--amber)" : "var(--red)";
   }
 
+  const aligned = !setup || !magnetDir || (setup.side === magnetDir);
+
   const bRed = document.getElementById("bulbRed");
   const bAmb = document.getElementById("bulbAmber");
   const bGrn = document.getElementById("bulbGreen");
@@ -1595,27 +1619,31 @@ function updateSemaphoreUI(setup, magnets, lastClose) {
   const head = document.getElementById("semHeadline");
   const badge = document.getElementById("signalBadge");
   const actionTxt = document.getElementById("semActionText");
-  const slSugTxt = document.getElementById("semSuggestedSlText");
 
   badge.textContent = `${score} / 3 CONDICIONES`;
-  if (setup) slSugTxt.textContent = `SL sugerido: $${fmtPrice(setup.sl)}`;
 
-  if (score === 3 && setup) {
+  if (score === 3 && setup && aligned) {
     bGrn.classList.add("on-green");
-    head.textContent = `LUZ VERDE · GATILLO ${setup.side}`;
+    head.textContent = `LUZ VERDE · GATILLO ${setup.side} (5:1)`;
     head.style.color = "var(--green)";
     badge.className = "pill-tag green";
     const targetTxt = nearestMag ? ` hacia imán ${nearestMag.type} ($${fmtPrice(nearestMag.price)})` : "";
-    actionTxt.innerHTML = `<strong style="color:var(--green);">Ejecutar ${setup.side}:</strong> ${setup.sweepLabel} confirmado en Killzone${targetTxt}.`;
+    actionTxt.innerHTML = `<strong style="color:var(--green);">Ejecutar ${setup.side}:</strong> ${setup.sweepLabel} alineado con imán${targetTxt}.`;
+  } else if (score === 3 && setup && !aligned) {
+    bAmb.classList.add("on-amber");
+    head.textContent = `ÁMBAR · DIVERGENCIA CON IMÁN (${magnetDir})`;
+    head.style.color = "var(--amber)";
+    badge.className = "pill-tag warn";
+    actionTxt.innerHTML = `<strong style="color:var(--amber);">Cautela:</strong> Vela marca ${setup.side}, pero el imán principal está ${magnetDir === "SHORT" ? "abajo" : "arriba"} ($${fmtPrice(nearestMag.price)}).`;
   } else if (score === 2 && setup) {
     bAmb.classList.add("on-amber");
     head.textContent = "ÁMBAR · PREPARAR ENTRADA";
     head.style.color = "var(--amber)";
     badge.className = "pill-tag warn";
     if (!setup.sweepActive) {
-      actionTxt.innerHTML = `<strong style="color:var(--amber);">Esperar barrido:</strong> Vigilar ruptura falsa de $${fmtPrice(setup.prevLow)} (LONG) o $${fmtPrice(setup.prevHigh)} (SHORT).`;
+      actionTxt.innerHTML = `<strong style="color:var(--amber);">Esperar barrido:</strong> Vigilar ruptura falsa de $${fmtPrice(setup.prevHigh)} (SHORT) o $${fmtPrice(setup.prevLow)} (LONG).`;
     } else {
-      actionTxt.innerHTML = `<strong style="color:var(--amber);">Barrido detectado fuera de KZ:</strong> Confirmar rechazo antes de entrar en ${setup.side}.`;
+      actionTxt.innerHTML = `<strong style="color:var(--amber);">Barrido fuera de KZ:</strong> Confirmar rechazo antes de entrar en ${setup.side}.`;
     }
   } else {
     bRed.classList.add("on-red");
@@ -1666,10 +1694,10 @@ function drawCharts() {
   let minP = Infinity, maxP = -Infinity;
   data.forEach(k => { if (k.low < minP) minP = k.low; if (k.high > maxP) maxP = k.high; });
   if (state.layers.openSl) {
-    if (state.customSlPrice && state.customSlPrice > 0 && state.view.panX === 0) {
-      minP = Math.min(minP, state.customSlPrice); maxP = Math.max(maxP, state.customSlPrice);
-    }
-    symOpenPos.forEach(p => { if (p.sl) { minP = Math.min(minP, p.sl, p.entry); maxP = Math.max(maxP, p.sl, p.entry); } });
+    symOpenPos.forEach(p => {
+      if (p.sl) { minP = Math.min(minP, p.sl, p.entry); maxP = Math.max(maxP, p.sl, p.entry); }
+      if (p.tp) { minP = Math.min(minP, p.tp); maxP = Math.max(maxP, p.tp); }
+    });
   }
 
   const rawRange = (maxP - minP) || maxP * 0.003;
@@ -1726,7 +1754,6 @@ function drawCharts() {
     ctx.setLineDash([]);
   }
 
-  // Indicador de Líneas Horizontales Personalizadas del usuario
   if (state.layers.hlines) {
     (state.hLines[state.symbol] || []).forEach((hl, idx) => {
       if (hl.price < minP || hl.price > maxP) return;
@@ -1752,14 +1779,13 @@ function drawCharts() {
   });
 
   if (state.layers.openSl) {
-    if (state.customSlPrice && state.customSlPrice > 0 && state.view.panX === 0) {
-      const cySl = yOf(state.customSlPrice);
-      if (cySl >= padT && cySl <= H - padB) {
-        ctx.setLineDash([5, 3]); ctx.strokeStyle = "#f91880"; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(plotW * 0.35, cySl); ctx.lineTo(plotW, cySl); ctx.stroke();
-        drawPriceBadge(ctx, `SL Auto ${fmtPrice(state.customSlPrice)}`, plotW * 0.35 + 4, cySl - 3, "rgba(249,24,128,0.92)", "#fff");
-        ctx.setLineDash([]); ctx.lineWidth = 1;
-      }
+    const prevSl = getEffectiveSl(lastClose);
+    if (prevSl && prevSl >= minP && prevSl <= maxP && state.view.panX === 0) {
+      const cySl = yOf(prevSl);
+      ctx.setLineDash([5, 3]); ctx.strokeStyle = "#f91880"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(plotW * 0.42, cySl); ctx.lineTo(plotW, cySl); ctx.stroke();
+      drawPriceBadge(ctx, `SL ${fmtPrice(prevSl)}`, plotW * 0.42 + 4, cySl - 3, "rgba(249,24,128,0.92)", "#fff");
+      ctx.setLineDash([]); ctx.lineWidth = 1;
     }
     symOpenPos.forEach((p, idx) => {
       const ey = yOf(p.entry);
@@ -1774,6 +1800,16 @@ function drawCharts() {
           ctx.strokeStyle = "#f91880"; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(plotW, sy); ctx.stroke();
           drawPriceBadge(ctx, `SL #${idx + 1} ${fmtPrice(p.sl)}`, 6, sy + 13, "rgba(249,24,128,0.95)", "#fff");
+        }
+      }
+      if (p.tp) {
+        const ty = yOf(p.tp);
+        if (ty >= padT && ty <= H - padB) {
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = "#00ba7c"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(plotW, ty); ctx.stroke();
+          ctx.setLineDash([]);
+          drawPriceBadge(ctx, `TP 5:1 #${idx + 1} ${fmtPrice(p.tp)}`, 6, ty - 3, "rgba(0,186,124,0.95)", "#000");
         }
       }
       ctx.lineWidth = 1;
@@ -1803,8 +1839,10 @@ function computeOrderSizing(acc, lastPrice, activeSl, freeMargin) {
   }
 
   const units = lastPrice > 0 ? finalNotional / lastPrice : 0;
-  const estLossAtSl = (slDist * units) + (finalNotional * 0.0008);
-  return { marginNeeded, finalNotional, units, slDist, estLossAtSl };
+  const fees = finalNotional * 0.0008;
+  const estLossAtSl = (slDist * units) + fees;
+  const estGainTp5 = (slDist * 5 * units) - fees;
+  return { marginNeeded, finalNotional, units, slDist, estLossAtSl, estGainTp5 };
 }
 
 function renderOpenPositions() {
@@ -1818,13 +1856,17 @@ function renderOpenPositions() {
     const pnl = (p.side === "LONG" ? cur - p.entry : p.entry - cur) * p.units;
     const dec = p.symbol === "BTCUSDT" ? 3 : 1;
     const marginUsed = (p.entry * p.units) / (p.lev || 10);
-    const expShare = ((marginUsed / acc.size) * 100).toFixed(0);
+    const roePct = marginUsed > 0 ? (pnl / marginUsed) * 100 : 0;
+    const roeColor = roePct <= -1.0 ? "var(--red)" : (roePct >= 0 ? "var(--green)" : "var(--amber)");
     return `<div class="open-pos-card">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;">
-        <strong>${p.side} ${p.units.toFixed(dec)} ${p.symbol.replace("USDT", "")} (${p.lev}x · ${expShare}% cta)</strong>
-        <strong style="color:${pnl >= 0 ? "var(--green)" : "var(--red)"};">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</strong>
+        <strong>${p.side} ${p.units.toFixed(dec)} ${p.symbol.replace("USDT", "")} (${p.lev}x)</strong>
+        <div>
+          <span style="font-size:11px;font-weight:800;color:${roeColor};margin-right:6px;">${roePct >= 0 ? "+" : ""}${roePct.toFixed(2)}% ROE</span>
+          <strong style="color:${pnl >= 0 ? "var(--green)" : "var(--red)"};">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</strong>
+        </div>
       </div>
-      <div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">IN: $${fmtPrice(p.entry, p.symbol)} · SL: <span style="color:var(--pink);">$${fmtPrice(p.sl, p.symbol)}</span> · Vivo: $${fmtPrice(cur, p.symbol)}</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">IN: $${fmtPrice(p.entry, p.symbol)} · SL: <span style="color:var(--pink);">$${fmtPrice(p.sl, p.symbol)}</span> · TP 5:1: <span style="color:var(--green);">$${fmtPrice(p.tp || p.entry, p.symbol)}</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
         <button onclick="moveOpenSlToBe(${idx})" style="padding:3px;font-size:10px;">SL a BE</button>
         <button onclick="closeOpenPosition(${idx})" class="btn-red" style="padding:3px;font-size:10px;">Cerrar</button>
@@ -1904,7 +1946,7 @@ function updateRiskAndUI() {
   document.getElementById("journalHeaderTitle").textContent = `Cuenta · ${acc.name}`;
   document.getElementById("calcAccBadge").textContent = `${acc.name} ($${currentBalance.toLocaleString("en-US", { maximumFractionDigits: 0 })})`;
 
-  let sizing = { marginNeeded: 0, finalNotional: 0, units: 0, slDist: 0, estLossAtSl: 0 };
+  let sizing = { marginNeeded: 0, finalNotional: 0, units: 0, slDist: 0, estLossAtSl: 0, estGainTp5: 0 };
   if (state.candles.length) {
     const last = state.candles[state.candles.length - 1].close, first = state.candles[0].open;
     const pct = ((last - first) / first) * 100;
@@ -1918,20 +1960,19 @@ function updateRiskAndUI() {
     const slInput = document.getElementById("customSlInput");
     if (document.activeElement !== slInput) slInput.value = fmtPrice(activeSl);
 
-    const modeBadge = document.getElementById("slModeBadge");
-    if (state.customSlPrice && state.customSlPrice > 0) { modeBadge.textContent = "MAN"; modeBadge.className = "pill-tag red"; }
-    else { modeBadge.textContent = "AUTO"; modeBadge.className = "pill-tag blue"; }
-
     sizing = computeOrderSizing(acc, last, activeSl, freeMargin);
     const dec = state.symbol === "BTCUSDT" ? 3 : 1, asset = state.symbol.replace("USDT", "");
     document.getElementById("expPctDisplay").textContent = `${state.exposurePct}% ($${sizing.marginNeeded.toFixed(0)})`;
-    document.getElementById("notionalVal").textContent = `$${sizing.finalNotional.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
     document.getElementById("posSize").textContent = `${sizing.units.toFixed(dec)} ${asset}`;
     document.getElementById("marginReq").textContent = `$${sizing.marginNeeded.toFixed(0)}`;
+
     const slImpactPct = (sizing.estLossAtSl / acc.size) * 100;
     const slImpEl = document.getElementById("slImpactUsd");
-    slImpEl.textContent = `-$${sizing.estLossAtSl.toFixed(0)} (-${slImpactPct.toFixed(1)}%)`;
-    slImpEl.style.color = slImpactPct >= (acc.dailyDdPct || 3) * 0.6 ? "var(--red)" : "var(--amber)";
+    slImpEl.textContent = `-$${sizing.estLossAtSl.toFixed(0)} (-${slImpactPct.toFixed(2)}%)`;
+    slImpEl.style.color = slImpactPct >= (acc.dailyDdPct || 3) * 0.5 ? "var(--red)" : "var(--amber)";
+
+    const tp5El = document.getElementById("tp5ImpactUsd");
+    tp5El.textContent = `+$${sizing.estGainTp5.toFixed(0)}`;
 
     const usedPct = (usedMargin / Math.max(1, currentBalance)) * 100;
     const projectedPct = Math.min(100, ((usedMargin + sizing.marginNeeded) / Math.max(1, currentBalance)) * 100);
@@ -1940,7 +1981,8 @@ function updateRiskAndUI() {
     expBar.style.width = `${projectedPct}%`;
     expBar.className = projectedPct >= 80 ? "bar-fill red" : (projectedPct >= 50 ? "bar-fill amber" : "bar-fill");
 
-    document.getElementById("setupDistInfo").textContent = `SL Activo: $${fmtPrice(activeSl)} | Lotaje: ${sizing.units.toFixed(dec)} ${asset}`;
+    const tpPreview = last > activeSl ? last + sizing.slDist * 5 : last - sizing.slDist * 5;
+    document.getElementById("setupDistInfo").textContent = `SL: $${fmtPrice(activeSl)} | TP 5:1: $${fmtPrice(tpPreview)}`;
   }
 
   const openRiskEl = document.getElementById("openRiskTotalText");
@@ -2014,16 +2056,19 @@ function openLiveTrackedOrder(side) {
   if (freeMargin < 25) return;
 
   const entry = state.candles[state.candles.length - 1].close;
-  let slPrice = getEffectiveSl(entry);
-  if (!state.customSlPrice) {
+  let slPrice = getEffectiveSl(entry, side);
+  if (state.slMode === "struct") {
     const dist = Math.abs(entry - slPrice);
     slPrice = side === "LONG" ? entry - dist : entry + dist;
   }
   const sizing = computeOrderSizing(acc, entry, slPrice, freeMargin);
   if (sizing.units <= 0) return;
 
+  const dist = Math.abs(entry - slPrice);
+  const tpPrice = side === "LONG" ? entry + dist * 5 : entry - dist * 5;
+
   if (!acc.openPositions) acc.openPositions = [];
-  acc.openPositions.push({ id: uid(), side, entry, sl: slPrice, units: sizing.units, lev: acc.leverage, symbol: state.symbol });
+  acc.openPositions.push({ id: uid(), side, entry, sl: slPrice, tp: tpPrice, units: sizing.units, lev: acc.leverage, symbol: state.symbol });
   saveState(); renderAll();
 }
 
@@ -2035,27 +2080,40 @@ document.getElementById("sizingModeSelect").onchange = e => {
 };
 document.getElementById("expPctSlider").oninput = e => {
   state.exposurePct = Number(e.target.value);
-  document.querySelectorAll(".pct-chip").forEach(b => b.classList.toggle("on", Number(b.dataset.exppct) === state.exposurePct));
+  document.querySelectorAll(".pct-chip[data-exppct]").forEach(b => b.classList.toggle("on", Number(b.dataset.exppct) === state.exposurePct));
   updateRiskAndUI();
 };
-document.querySelectorAll(".pct-chip").forEach(btn => btn.onclick = () => {
+document.querySelectorAll(".pct-chip[data-exppct]").forEach(btn => btn.onclick = () => {
   state.exposurePct = Number(btn.dataset.exppct);
   document.getElementById("expPctSlider").value = String(state.exposurePct);
-  document.querySelectorAll(".pct-chip").forEach(b => b.classList.toggle("on", b === btn));
+  document.querySelectorAll(".pct-chip[data-exppct]").forEach(b => b.classList.toggle("on", b === btn));
   updateRiskAndUI();
+});
+
+// Selector de Corte SL (-1% Op, -2% Op, Estructural)
+document.querySelectorAll(".pct-chip[data-slmode]").forEach(btn => btn.onclick = () => {
+  state.slMode = btn.dataset.slmode;
+  state.customSlPrice = null;
+  document.querySelectorAll(".pct-chip[data-slmode]").forEach(b => b.classList.toggle("pink-on", b === btn));
+  renderAll();
 });
 
 document.getElementById("customSlInput").oninput = e => {
   const v = parseFloat(e.target.value);
-  state.customSlPrice = (!isNaN(v) && v > 0) ? v : null;
+  if (!isNaN(v) && v > 0) {
+    state.slMode = "manual";
+    state.customSlPrice = v;
+    document.querySelectorAll(".pct-chip[data-slmode]").forEach(b => b.classList.remove("pink-on"));
+  }
   renderAll();
 };
-document.getElementById("slAutoBtn").onclick = () => { state.customSlPrice = null; renderAll(); };
 function stepCustomSl(dir) {
   if (!state.candles.length) return;
   const last = state.candles[state.candles.length - 1].close, current = getEffectiveSl(last);
   const tick = state.symbol === "BTCUSDT" ? 10 : (state.symbol === "SOLUSDT" ? 0.10 : 0.0005);
+  state.slMode = "manual";
   state.customSlPrice = Number((current + dir * tick).toFixed(state.symbol === "ONDOUSDT" ? 4 : 2));
+  document.querySelectorAll(".pct-chip[data-slmode]").forEach(b => b.classList.remove("pink-on"));
   renderAll();
 }
 document.getElementById("slMinusBtn").onclick = () => stepCustomSl(-1);
@@ -2096,10 +2154,10 @@ function recalcPlanner() {
   const units = notional / entry;
   const fees = notional * feePct;
   const netLoss = (dist * units) + fees;
-  const netTp2 = (dist * 2 * units) - fees;
   const netTp3 = (dist * 3 * units) - fees;
-  const tp2Price = isLong ? entry + dist * 2 : entry - dist * 2;
+  const netTp5 = (dist * 5 * units) - fees;
   const tp3Price = isLong ? entry + dist * 3 : entry - dist * 3;
+  const tp5Price = isLong ? entry + dist * 5 : entry - dist * 5;
   const lossAccountPct = (netLoss / acc.size) * 100;
   const dailyLimit = acc.dailyDdPct || 3;
   const dailyShare = Math.min(100, (lossAccountPct / dailyLimit) * 100);
@@ -2110,10 +2168,10 @@ function recalcPlanner() {
   document.getElementById("planFeeRes").textContent = `-$${fees.toFixed(2)}`;
   document.getElementById("planLossSlRes").textContent = `-$${netLoss.toFixed(2)}`;
   document.getElementById("planLossPctRes").textContent = `-${lossAccountPct.toFixed(2)}% de cuenta`;
-  document.getElementById("planTp2Res").textContent = `+$${netTp2.toFixed(2)}`;
-  document.getElementById("planTp2Price").textContent = `En $${fmtPrice(tp2Price)}`;
-  document.getElementById("planTp3Res").textContent = `+$${netTp3.toFixed(2)}`;
-  document.getElementById("planTp3Price").textContent = `En $${fmtPrice(tp3Price)}`;
+  document.getElementById("planTp2Res").textContent = `+$${netTp3.toFixed(2)}`;
+  document.getElementById("planTp2Price").textContent = `En $${fmtPrice(tp3Price)}`;
+  document.getElementById("planTp3Res").textContent = `+$${netTp5.toFixed(2)}`;
+  document.getElementById("planTp3Price").textContent = `En $${fmtPrice(tp5Price)}`;
 
   document.getElementById("planDailyConsumeText").textContent = `${dailyShare.toFixed(0)}% del límite diario (-${dailyLimit}%)`;
   const dBar = document.getElementById("planDailyBar");
@@ -2135,7 +2193,11 @@ document.getElementById("planApplyToTerminalBtn").onclick = () => {
   const sl = parseFloat(document.getElementById("planSlInput").value);
   const expPct = parseFloat(document.getElementById("planExpPctInput").value);
   const lev = parseFloat(document.getElementById("planLevInput").value);
-  if (sl > 0) state.customSlPrice = sl;
+  if (sl > 0) {
+    state.slMode = "manual";
+    state.customSlPrice = sl;
+    document.querySelectorAll(".pct-chip[data-slmode]").forEach(b => b.classList.remove("pink-on"));
+  }
   if (expPct > 0) {
     state.sizingMode = "exposure"; state.exposurePct = Math.min(100, Math.max(5, expPct));
     document.getElementById("sizingModeSelect").value = "exposure";
@@ -2170,7 +2232,6 @@ canvasEl.addEventListener("pointermove", e => {
 });
 canvasEl.addEventListener("pointerup", () => { dragActive = false; });
 
-// Doble clic en el gráfico principal: marca o elimina línea horizontal en ese precio (o centra eje si clicas en escala derecha)
 canvasEl.addEventListener("dblclick", e => {
   const rect = canvasEl.getBoundingClientRect();
   const x = e.clientX - rect.left, y = e.clientY - rect.top;
@@ -2195,8 +2256,8 @@ canvasEl.addEventListener("dblclick", e => {
 const modal = document.getElementById("accountModal");
 document.getElementById("openNewAccModalBtn").onclick = () => {
   editingAccountId = null; document.getElementById("modalTitle").textContent = "Nueva Cuenta";
-  document.getElementById("accNameInput").value = `Cuenta #${state.accounts.length + 1}`;
-  document.getElementById("accSizeInput").value = "50000"; document.getElementById("accPresetSelect").value = "advanced";
+  document.getElementById("accNameInput").value = `Evaluación #${state.accounts.length + 1}`;
+  document.getElementById("accSizeInput").value = "25000"; document.getElementById("accPresetSelect").value = "advanced";
   document.getElementById("accGoalInput").value = "9"; document.getElementById("accDdInput").value = "3";
   document.getElementById("accDailyDdInput").value = "3";
   document.getElementById("deleteAccountBtn").style.display = "none"; modal.classList.add("open");
@@ -2219,8 +2280,8 @@ document.getElementById("accPresetSelect").onchange = e => {
 document.getElementById("saveAccountBtn").onclick = () => {
   const name = document.getElementById("accNameInput").value.trim() || "Cuenta Prop";
   const size = Number(document.getElementById("accSizeInput").value) || 25000;
-  const goalPct = parseFloat(document.getElementById("accGoalInput").value) || 8;
-  const maxDdPct = parseFloat(document.getElementById("accDdInput").value) || 6;
+  const goalPct = parseFloat(document.getElementById("accGoalInput").value) || 9;
+  const maxDdPct = parseFloat(document.getElementById("accDdInput").value) || 3;
   const dailyDdPct = parseFloat(document.getElementById("accDailyDdInput").value) || 3;
   if (editingAccountId) {
     const acc = state.accounts.find(a => a.id === editingAccountId);
@@ -2293,7 +2354,7 @@ document.getElementById("restoreFileInput").onchange = e => {
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "TradingRPX_v6_3.html"; a.click();
+  a.download = "TradingRPX_v6_5.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
