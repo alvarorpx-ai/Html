@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Trading RPX · v6.8 Terminal</title>
+<title>Trading RPX · v7.0 Terminal</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Ccircle cx='14' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Cpath d='M20 22c0-7 5-11 12-11s12 4 12 11v12c0 8-5 14-12 14s-12-6-12-14V22z' fill='%23111418' stroke='%23e7e9ea' stroke-width='3.5'/%3E%3Cpath d='M23 26h7l2 3 2-3h7v5c0 2-2 3-4 3h-3l-2-2-2 2h-3c-2 0-4-1-4-3v-5z' fill='%231d9bf0'/%3E%3Cpath d='M26 40c3 2.5 9 2.5 12 0' fill='none' stroke='%23e7e9ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
@@ -298,7 +298,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
     </div>
     <div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span class="pill-tag blue">v6.8</span>
+        <span class="pill-tag blue">v7.0</span>
         <span class="pill-tag" id="killzoneBadge">Sesión</span>
         <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span>
       </div>
@@ -531,15 +531,14 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
         </div>
 
         <div id="noManLandLockBanner" class="duplicate-warn" style="display:none;">
-          🛑 Manos quietas: en Zona de Nadie o sin cierre + volumen SMA 9
+          ⚠️ Advertencia: en Zona de Nadie o sin cierre + volumen SMA 9 (ejecución libre)
         </div>
 
         <div id="duplicatePosWarn" class="duplicate-warn">⚠️ Ya tienes posición abierta en este par</div>
 
         <div id="overtradingLockBanner" class="alert-banner">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span id="lockReasonText" style="color:var(--red);font-weight:700;">Protección diaria activa.</span>
-            <button id="overrideLockBtn" style="padding:2px 8px;font-size:10px;">Desbloquear</button>
+            <span id="lockReasonText" style="color:var(--amber);font-weight:700;">⚠️ Advertencia: límite de ciclo o drawdown diario alcanzado.</span>
           </div>
         </div>
 
@@ -851,8 +850,10 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V68 = "tradingrpx_multicuentas_v6_8";
+const STORAGE_KEY_V70 = "tradingrpx_multicuentas_v7_0";
 const LEGACY_KEYS = [
+  "tradingrpx_multicuentas_v6_9",
+  "tradingrpx_multicuentas_v6_8",
   "tradingrpx_multicuentas_v6_7",
   "tradingrpx_multicuentas_v6_6",
   "tradingrpx_multicuentas_v6_5",
@@ -933,7 +934,7 @@ function getActiveAccount() {
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function saveState() {
-  safeSet(STORAGE_KEY_V68, JSON.stringify({
+  safeSet(STORAGE_KEY_V70, JSON.stringify({
     activeAccountId: state.activeAccountId,
     accounts: state.accounts,
     hLines: state.hLines,
@@ -942,7 +943,7 @@ function saveState() {
   }));
 }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V68);
+  const raw = safeGet(STORAGE_KEY_V70);
   if (raw) {
     try {
       const p = JSON.parse(raw);
@@ -2022,27 +2023,27 @@ function drawCharts() {
     ctx.font = "bold 10px monospace";
     ctx.fillText(fmtPrice(markedPrice), plotW + 5, hy + 3.5);
 
-    // Lectura grande resaltada en el hueco negro bajo las velas (franja inferior)
-    const boxW = Math.min(250, plotW - 16);
-    const boxH = 26;
-    const boxX = 10;
+    // Lectura grande resaltada ocupando más espacio en el hueco bajo las velas
+    const boxW = Math.min(340, Math.max(220, plotW * 0.42));
+    const boxH = 38;
+    const boxX = 12;
     const boxY = H - boxH - 4;
-    ctx.fillStyle = "rgba(18, 21, 26, 0.92)";
-    ctx.strokeStyle = "rgba(29, 155, 240, 0.65)";
-    ctx.lineWidth = 1.2;
+    ctx.fillStyle = "rgba(18, 21, 26, 0.95)";
+    ctx.strokeStyle = "rgba(29, 155, 240, 0.85)";
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(boxX, boxY, boxW, boxH, 7);
+    ctx.roundRect(boxX, boxY, boxW, boxH, 9);
     ctx.fill();
     ctx.stroke();
 
     const assetTicker = state.symbol.replace("USDT", "");
-    ctx.fillStyle = "#7d8590";
-    ctx.font = "bold 10px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(assetTicker, boxX + 9, boxY + 17);
+    ctx.fillStyle = "#1d9bf0";
+    ctx.font = "bold 12px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(assetTicker, boxX + 12, boxY + 24);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 14px monospace";
-    ctx.fillText(`$${fmtPrice(markedPrice)}`, boxX + 46, boxY + 18);
+    ctx.font = "bold 21px monospace";
+    ctx.fillText(`$${fmtPrice(markedPrice)}`, boxX + 56, boxY + 26);
     ctx.restore();
   } else {
     state.view.hoverPrice = null;
@@ -2292,12 +2293,12 @@ function updateRiskAndUI() {
   cntEl.style.color = cycleTrades.length >= acc.maxDailyTrades ? "var(--red)" : "var(--green)";
   const twoLoss = cycleTrades.length >= 2 && cycleTrades.slice(-2).every(t => t.pnl < 0);
   const nearDailyDd = dailyLossPct >= dailyDdLimitPct * 0.85;
-  const overtradingLocked = !acc.lockOverridden && (cycleTrades.length >= acc.maxDailyTrades || twoLoss || nearDailyDd);
+  const overtradingWarn = (cycleTrades.length >= acc.maxDailyTrades || twoLoss || nearDailyDd);
   const noMargin = freeMargin < 25 || sizing.marginNeeded <= 0;
 
-  document.getElementById("overtradingLockBanner").style.display = overtradingLocked ? "block" : "none";
-  document.getElementById("buyBtn").disabled = overtradingLocked || noMargin || blockedByNoManOrVol;
-  document.getElementById("sellBtn").disabled = overtradingLocked || noMargin || blockedByNoManOrVol;
+  document.getElementById("overtradingLockBanner").style.display = overtradingWarn ? "block" : "none";
+  document.getElementById("buyBtn").disabled = noMargin;
+  document.getElementById("sellBtn").disabled = noMargin;
 
   document.getElementById("journalCountSub").textContent = `${total} operaciones registradas`;
   const list = document.getElementById("journalList");
@@ -2311,8 +2312,7 @@ function openLiveTrackedOrder(side) {
   const acc = getActiveAccount();
   if (!acc || !state.candles.length) return;
   if (state.currentSetup && (state.currentSetup.inNoMansLand || !state.currentSetup.breakoutConfirmed)) {
-    triggerToast("Manos quietas: falta ruptura + SMA 9", "var(--amber)", "#000");
-    return;
+    triggerToast("⚠️ Advertencia: operando sin ruptura + SMA 9", "var(--amber)", "#000");
   }
   const totalPnl = acc.trades.reduce((sum, t) => sum + t.pnl, 0);
   const freeMargin = Math.max(0, (acc.size + totalPnl) - getUsedMargin(acc));
@@ -2569,7 +2569,6 @@ document.getElementById("cancelModalBtn").onclick = () => modal.classList.remove
 document.getElementById("retryFeedBtn").onclick = () => startLiveFeed();
 document.getElementById("riskPctSelect").onchange = e => { const a = getActiveAccount(); if (a) { a.riskPct = parseFloat(e.target.value); saveState(); updateRiskAndUI(); } };
 document.getElementById("maxDailyTradesSelect").onchange = e => { const a = getActiveAccount(); if (a) { a.maxDailyTrades = Number(e.target.value); a.lockOverridden = false; saveState(); updateRiskAndUI(); } };
-document.getElementById("overrideLockBtn").onclick = () => { const a = getActiveAccount(); if (a) { a.lockOverridden = true; updateRiskAndUI(); } };
 document.getElementById("levSlider").oninput = e => { const a = getActiveAccount(); if (a) { a.leverage = Number(e.target.value); syncControlsToAccount(); saveState(); updateRiskAndUI(); } };
 document.getElementById("symbolSelect").onchange = e => { state.symbol = e.target.value; state.customSlPrice = null; syncControlsToAccount(); startLiveFeed(); };
 document.getElementById("tfSelect").onchange = e => { state.tf = e.target.value; startLiveFeed(); };
@@ -2622,7 +2621,7 @@ document.getElementById("restoreFileInput").onchange = e => {
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "TradingRPX_v6_8.html"; a.click();
+  a.download = "TradingRPX_v7_0.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
