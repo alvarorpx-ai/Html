@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Trading RPX · v7.2 Líneas Arrastrables & Timer</title>
+<title>Trading RPX · v7.3 Control Total en Gráfico</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Ccircle cx='14' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='30' r='7' fill='none' stroke='%231d9bf0' stroke-width='3.5'/%3E%3Cpath d='M20 22c0-7 5-11 12-11s12 4 12 11v12c0 8-5 14-12 14s-12-6-12-14V22z' fill='%23111418' stroke='%23e7e9ea' stroke-width='3.5'/%3E%3Cpath d='M23 26h7l2 3 2-3h7v5c0 2-2 3-4 3h-3l-2-2-2 2h-3c-2 0-4-1-4-3v-5z' fill='%231d9bf0'/%3E%3Cpath d='M26 40c3 2.5 9 2.5 12 0' fill='none' stroke='%23e7e9ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
@@ -311,7 +311,7 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
     </div>
     <div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span class="pill-tag blue">v7.2</span>
+        <span class="pill-tag blue">v7.3</span>
         <span class="pill-tag" id="killzoneBadge">Sesión</span>
         <span class="pill-tag" id="utcResetBadge">00:30 UTC: --</span>
         <span class="pill-tag blue" id="candleTimerBadge" style="font-variant-numeric:tabular-nums;">🕒 --:--:-- · Vela: --:--</span>
@@ -876,8 +876,9 @@ input[type="range"]{width:100%;padding:0;accent-color:var(--accent);height:4px;}
 </div>
 
 <script>
-const STORAGE_KEY_V72 = "tradingrpx_multicuentas_v7_2";
+const STORAGE_KEY_V73 = "tradingrpx_multicuentas_v7_3";
 const LEGACY_KEYS = [
+  "tradingrpx_multicuentas_v7_2",
   "tradingrpx_multicuentas_v7_1",
   "tradingrpx_multicuentas_v7_0",
   "tradingrpx_multicuentas_v6_9",
@@ -905,6 +906,7 @@ let state = {
   currentSetup: null,
   slMode: "roe2",
   customSlPrice: null,
+  customTpPrice: null,
   sizingMode: "exposure",
   exposurePct: 25,
   activeAccountId: null, accounts: [],
@@ -962,7 +964,7 @@ function getActiveAccount() {
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function saveState() {
-  safeSet(STORAGE_KEY_V72, JSON.stringify({
+  safeSet(STORAGE_KEY_V73, JSON.stringify({
     activeAccountId: state.activeAccountId,
     accounts: state.accounts,
     hLines: state.hLines,
@@ -971,7 +973,7 @@ function saveState() {
   }));
 }
 function loadSaved() {
-  const raw = safeGet(STORAGE_KEY_V72);
+  const raw = safeGet(STORAGE_KEY_V73);
   if (raw) {
     try {
       const p = JSON.parse(raw);
@@ -1037,6 +1039,7 @@ function checkAutoStopLoss() {
   let closedAny = false;
   for (let i = acc.openPositions.length - 1; i >= 0; i--) {
     const p = acc.openPositions[i];
+    if (dragOrderLine && dragOrderLine.posId === p.id) continue;
     const cur = state.livePrices[p.symbol];
     if (!cur) continue;
     const hitSl = p.sl && ((p.side === "LONG" && cur <= p.sl) || (p.side === "SHORT" && cur >= p.sl));
@@ -1608,7 +1611,32 @@ function detectLiquidityMagnets(data) {
 }
 
 // Objetivo TP situado en el primer borde del imán de liquidez en dirección del trade
+
+function snapPriceToLevels(rawPrice) {
+  if (!state.view.maxP || state.view.maxP <= state.view.minP) return rawPrice;
+  const snapTol = (state.view.maxP - state.view.minP) * 0.012; // ~1.2% of visible Y range
+  const candidates = [];
+  if (state.pdh) candidates.push(state.pdh);
+  if (state.pdl) candidates.push(state.pdl);
+  (state.hLines[state.symbol] || []).forEach(hl => candidates.push(hl.price));
+  detectLiquidityMagnets(state.candles).forEach(m => candidates.push(m.price));
+
+  let best = rawPrice;
+  let minDiff = snapTol;
+  for (const c of candidates) {
+    const d = Math.abs(c - rawPrice);
+    if (d < minDiff) {
+      minDiff = d;
+      best = c;
+    }
+  }
+  return best;
+}
+
 function getLiquidityEdgeTarget(lastPrice, side, magnets, slDist) {
+  if (state.customTpPrice && state.customTpPrice > 0) {
+    return state.customTpPrice;
+  }
   const fallbackTp = side === "LONG" ? lastPrice + slDist * 5 : lastPrice - slDist * 5;
   if (!magnets || !magnets.length) return fallbackTp;
   if (side === "LONG") {
@@ -1981,18 +2009,47 @@ function drawCharts() {
     ctx.fillRect(x - stepX * 0.3, yOf(Math.max(k.open, k.close)), stepX * 0.6, Math.max(1.5, Math.abs(yOf(k.close) - yOf(k.open))));
   });
 
-  if (state.layers.openSl && symOpenPos.length === 0) {
-    const prevSl = getEffectiveSl(lastClose);
-    if (prevSl && prevSl >= minP && prevSl <= maxP && state.view.panX === 0) {
+  // Franja derecha interactiva (eje Y arrastrable arriba/abajo para comprimir o estirar velas)
+  ctx.fillStyle = yAxisDragActive ? "rgba(29, 155, 240, 0.14)" : "rgba(18, 21, 26, 0.55)";
+  ctx.fillRect(plotW, 0, padR, H);
+  ctx.strokeStyle = yAxisDragActive ? "#1d9bf0" : "#1e232a";
+  ctx.beginPath(); ctx.moveTo(plotW, 0); ctx.lineTo(plotW, H); ctx.stroke();
+
+  // Previsualización arrastrable ANTES de abrir orden (SL y TP previstos)
+  if (state.layers.openSl && symOpenPos.length === 0 && state.view.panX === 0) {
+    const dir = state.currentSetup ? state.currentSetup.side : "LONG";
+    const isDragPrevSl = dragOrderLine && dragOrderLine.isPreview && dragOrderLine.field === "sl";
+    const isDragPrevTp = dragOrderLine && dragOrderLine.isPreview && dragOrderLine.field === "tp";
+    const prevSl = isDragPrevSl ? dragOrderLine.previewPrice : getEffectiveSl(lastClose, dir);
+    const slDist = Math.max(lastClose * 0.0002, Math.abs(lastClose - prevSl));
+    const prevTp = isDragPrevTp ? dragOrderLine.previewPrice : getLiquidityEdgeTarget(lastClose, dir, magnets, slDist);
+
+    if (prevSl && prevSl >= minP && prevSl <= maxP) {
       const cySl = yOf(prevSl);
-      ctx.setLineDash([5, 3]); ctx.strokeStyle = "#f91880"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(plotW * 0.42, cySl); ctx.lineTo(plotW, cySl); ctx.stroke();
-      drawPriceBadge(ctx, `SL Seg. ${fmtPrice(prevSl)}`, plotW * 0.42 + 4, cySl - 3, "rgba(249,24,128,0.92)", "#fff");
-      ctx.setLineDash([]); ctx.lineWidth = 1;
+      ctx.setLineDash([5, 3]); ctx.strokeStyle = "#f91880"; ctx.lineWidth = isDragPrevSl ? 2.4 : 1.5;
+      ctx.beginPath(); ctx.moveTo(plotW * 0.35, cySl); ctx.lineTo(plotW, cySl); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#f91880";
+      ctx.beginPath(); ctx.roundRect(plotW - 24, cySl - 7, 22, 14, 4); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 9px monospace"; ctx.fillText("↕SL", plotW - 22, cySl + 3);
+      drawPriceBadge(ctx, `Prev SL · $${fmtPrice(prevSl)}`, plotW * 0.35 + 4, cySl - 3, "rgba(249,24,128,0.92)", "#fff");
+      ctx.lineWidth = 1;
+    }
+    if (prevTp && prevTp >= minP && prevTp <= maxP) {
+      const cyTp = yOf(prevTp);
+      ctx.setLineDash([5, 3]); ctx.strokeStyle = "#00ba7c"; ctx.lineWidth = isDragPrevTp ? 2.4 : 1.5;
+      ctx.beginPath(); ctx.moveTo(plotW * 0.35, cyTp); ctx.lineTo(plotW, cyTp); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#00ba7c";
+      ctx.beginPath(); ctx.roundRect(plotW - 24, cyTp - 7, 22, 14, 4); ctx.fill();
+      ctx.fillStyle = "#000"; ctx.font = "bold 9px monospace"; ctx.fillText("↕TP", plotW - 22, cyTp + 3);
+      drawPriceBadge(ctx, `Prev TP · $${fmtPrice(prevTp)}`, plotW * 0.35 + 4, cyTp - 3, "rgba(0,186,124,0.92)", "#000");
+      ctx.lineWidth = 1;
     }
   }
 
-  // Operaciones abiertas: línea de entrada + TP y SL arrastrables con PnL proyectado en vivo
+  // Operaciones abiertas: línea de entrada (+ botón rápido BE) + TP y SL arrastrables con confirmación al soltar
+  chartBeButtons = [];
   symOpenPos.forEach((p, idx) => {
     const fees = p.entry * p.units * 0.0008;
     const curPnl = (p.side === "LONG" ? lastClose - p.entry : p.entry - lastClose) * p.units - fees;
@@ -2001,39 +2058,58 @@ function drawCharts() {
       ctx.strokeStyle = "#1d9bf0"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(0, ey); ctx.lineTo(plotW, ey); ctx.stroke();
       const pnlStr = `${curPnl >= 0 ? "+" : ""}$${curPnl.toFixed(2)}`;
-      drawPriceBadge(ctx, `${p.side} #${idx + 1} · $${fmtPrice(p.entry)} · PnL ${pnlStr}`, 6, ey - 3, "rgba(29,155,240,0.95)", "#fff");
+      const entryText = `${p.side} #${idx + 1} · $${fmtPrice(p.entry)} · PnL ${pnlStr}`;
+      drawPriceBadge(ctx, entryText, 6, ey - 3, "rgba(29,155,240,0.95)", "#fff");
+
+      // Botón rápido "+BE" junto a la etiqueta de entrada para mover SL a Break-Even en 1 clic
+      ctx.font = "bold 10px monospace";
+      const badgeW = ctx.measureText(entryText).width + 10;
+      const beX = 6 + badgeW + 6;
+      const beY = ey - 15;
+      const beW = 34, beH = 15;
+      ctx.fillStyle = "#ffd400";
+      ctx.beginPath(); ctx.roundRect(beX, beY, beW, beH, 4); ctx.fill();
+      ctx.fillStyle = "#000"; ctx.font = "bold 9px monospace";
+      ctx.fillText("+BE", beX + 7, ey - 4);
+      chartBeButtons.push({ posIdx: idx, x: beX, y: beY, w: beW, h: beH });
     }
-    if (p.sl) {
-      const sy = yOf(p.sl);
-      const slPnl = (p.side === "LONG" ? p.sl - p.entry : p.entry - p.sl) * p.units - fees;
+
+    const isDraggingSl = dragOrderLine && !dragOrderLine.isPreview && dragOrderLine.posId === p.id && dragOrderLine.field === "sl";
+    const displaySl = isDraggingSl ? dragOrderLine.previewPrice : p.sl;
+    if (displaySl) {
+      const sy = yOf(displaySl);
+      const slPnl = (p.side === "LONG" ? displaySl - p.entry : p.entry - displaySl) * p.units - fees;
       const slPct = acc ? (slPnl / acc.size) * 100 : 0;
       if (sy >= padT && sy <= H - padB) {
-        const isDraggingSl = dragOrderLine && dragOrderLine.posId === p.id && dragOrderLine.field === "sl";
         ctx.strokeStyle = "#f91880"; ctx.lineWidth = isDraggingSl ? 2.6 : 1.8;
+        if (isDraggingSl) ctx.setLineDash([4, 2]);
         ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(plotW, sy); ctx.stroke();
-        // Tirador visual arrastrable a la derecha
+        ctx.setLineDash([]);
         ctx.fillStyle = "#f91880";
         ctx.beginPath(); ctx.roundRect(plotW - 24, sy - 7, 22, 14, 4); ctx.fill();
         ctx.fillStyle = "#fff"; ctx.font = "bold 9px monospace"; ctx.fillText("↕SL", plotW - 22, sy + 3);
-        const slLabel = `SL #${idx + 1} · $${fmtPrice(p.sl)} (${slPnl >= 0 ? "+" : ""}$${slPnl.toFixed(2)} / ${slPct >= 0 ? "+" : ""}${slPct.toFixed(2)}%)`;
+        const prefix = isDraggingSl ? "SOLTAR PARA FIJAR SL" : `SL #${idx + 1}`;
+        const slLabel = `${prefix} · $${fmtPrice(displaySl)} (${slPnl >= 0 ? "+" : ""}$${slPnl.toFixed(2)} / ${slPct >= 0 ? "+" : ""}${slPct.toFixed(2)}%)`;
         drawPriceBadge(ctx, slLabel, 6, sy + 13, "rgba(249,24,128,0.96)", "#fff");
       }
     }
-    if (p.tp) {
-      const ty = yOf(p.tp);
-      const tpPnl = (p.side === "LONG" ? p.tp - p.entry : p.entry - p.tp) * p.units - fees;
+
+    const isDraggingTp = dragOrderLine && !dragOrderLine.isPreview && dragOrderLine.posId === p.id && dragOrderLine.field === "tp";
+    const displayTp = isDraggingTp ? dragOrderLine.previewPrice : p.tp;
+    if (displayTp) {
+      const ty = yOf(displayTp);
+      const tpPnl = (p.side === "LONG" ? displayTp - p.entry : p.entry - displayTp) * p.units - fees;
       const tpPct = acc ? (tpPnl / acc.size) * 100 : 0;
       if (ty >= padT && ty <= H - padB) {
-        const isDraggingTp = dragOrderLine && dragOrderLine.posId === p.id && dragOrderLine.field === "tp";
         ctx.setLineDash([5, 3]);
         ctx.strokeStyle = "#00ba7c"; ctx.lineWidth = isDraggingTp ? 2.6 : 1.8;
         ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(plotW, ty); ctx.stroke();
         ctx.setLineDash([]);
-        // Tirador visual arrastrable a la derecha
         ctx.fillStyle = "#00ba7c";
         ctx.beginPath(); ctx.roundRect(plotW - 24, ty - 7, 22, 14, 4); ctx.fill();
         ctx.fillStyle = "#000"; ctx.font = "bold 9px monospace"; ctx.fillText("↕TP", plotW - 22, ty + 3);
-        const tpLabel = `TP #${idx + 1} · $${fmtPrice(p.tp)} (${tpPnl >= 0 ? "+" : ""}$${tpPnl.toFixed(2)} / ${tpPct >= 0 ? "+" : ""}${tpPct.toFixed(2)}%)`;
+        const prefix = isDraggingTp ? "SOLTAR PARA FIJAR TP" : `TP #${idx + 1}`;
+        const tpLabel = `${prefix} · $${fmtPrice(displayTp)} (${tpPnl >= 0 ? "+" : ""}$${tpPnl.toFixed(2)} / ${tpPct >= 0 ? "+" : ""}${tpPct.toFixed(2)}%)`;
         drawPriceBadge(ctx, tpLabel, 6, ty - 3, "rgba(0,186,124,0.96)", "#000");
       }
     }
@@ -2556,7 +2632,9 @@ document.getElementById("planApplyToTerminalBtn").onclick = () => {
 
 const canvasEl = document.getElementById("chartCanvas");
 let dragActive = false, dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
-let dragOrderLine = null; // { posId, field: 'sl' | 'tp' }
+let yAxisDragActive = false, yAxisStartY = 0, yAxisStartScale = 100;
+let dragOrderLine = null; // { isPreview, posId, field: 'sl' | 'tp', origPrice, previewPrice }
+let chartBeButtons = [];
 
 function priceToChartY(price) {
   const padT = 14, padB = 16, plotH = canvasEl.clientHeight - padT - padB;
@@ -2570,14 +2648,36 @@ function chartYToPrice(y) {
   return state.view.maxP - ((clampedY - padT) / plotH) * (state.view.maxP - state.view.minP);
 }
 
-function findHitOrderHandle(y) {
+function findHitOrderHandle(x, y) {
+  const plotW = canvasEl.clientWidth - 70;
+  if (x > plotW) return null;
   const acc = getActiveAccount();
-  if (!acc || !acc.openPositions) return null;
-  const symPos = acc.openPositions.filter(p => p.symbol === state.symbol);
-  const hitTol = 11; // px
+  const symPos = (acc && acc.openPositions) ? acc.openPositions.filter(p => p.symbol === state.symbol) : [];
+  const hitTol = 11;
+
   for (const p of symPos) {
-    if (p.tp && Math.abs(y - priceToChartY(p.tp)) <= hitTol) return { posId: p.id, field: "tp" };
-    if (p.sl && Math.abs(y - priceToChartY(p.sl)) <= hitTol) return { posId: p.id, field: "sl" };
+    if (p.tp && Math.abs(y - priceToChartY(p.tp)) <= hitTol) {
+      return { isPreview: false, posId: p.id, field: "tp", origPrice: p.tp, previewPrice: p.tp };
+    }
+    if (p.sl && Math.abs(y - priceToChartY(p.sl)) <= hitTol) {
+      return { isPreview: false, posId: p.id, field: "sl", origPrice: p.sl, previewPrice: p.sl };
+    }
+  }
+
+  // Si no hay posiciones abiertas, permitir arrastrar también las líneas previas de TP y SL
+  if (symPos.length === 0 && state.layers.openSl && state.candles.length && state.view.panX === 0) {
+    const lastClose = state.candles[state.candles.length - 1].close;
+    const dir = state.currentSetup ? state.currentSetup.side : "LONG";
+    const magnets = detectLiquidityMagnets(state.candles);
+    const prevSl = getEffectiveSl(lastClose, dir);
+    const slDist = Math.max(lastClose * 0.0002, Math.abs(lastClose - prevSl));
+    const prevTp = getLiquidityEdgeTarget(lastClose, dir, magnets, slDist);
+    if (prevTp && Math.abs(y - priceToChartY(prevTp)) <= hitTol) {
+      return { isPreview: true, posId: null, field: "tp", origPrice: prevTp, previewPrice: prevTp };
+    }
+    if (prevSl && Math.abs(y - priceToChartY(prevSl)) <= hitTol) {
+      return { isPreview: true, posId: null, field: "sl", origPrice: prevSl, previewPrice: prevSl };
+    }
   }
   return null;
 }
@@ -2595,8 +2695,32 @@ canvasEl.addEventListener("wheel", e => {
 
 canvasEl.addEventListener("pointerdown", e => {
   const rect = canvasEl.getBoundingClientRect();
+  const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  const hit = findHitOrderHandle(y);
+  const plotW = canvasEl.clientWidth - 70;
+
+  // 1. Comprobar clic en botón "+BE" sobre la línea de entrada
+  for (const btn of chartBeButtons) {
+    if (x >= btn.x && x <= btn.x + btn.w && y >= btn.y && y <= btn.y + btn.h) {
+      moveOpenSlToBe(btn.posIdx);
+      triggerToast("SL movido a Break-Even", "var(--amber)", "#000");
+      return;
+    }
+  }
+
+  // 2. Comprobar si se pincha la franja derecha del eje Y (deslizador para comprimir/estirar velas)
+  if (x > plotW) {
+    yAxisDragActive = true;
+    yAxisStartY = e.clientY;
+    yAxisStartScale = Math.round(state.view.yScale * 100);
+    canvasEl.style.cursor = "ns-resize";
+    canvasEl.setPointerCapture(e.pointerId);
+    drawCharts();
+    return;
+  }
+
+  // 3. Comprobar si se pincha un tirador de SL o TP (arrastre diferido: solo aplica al soltar el clic)
+  const hit = findHitOrderHandle(x, y);
   if (hit) {
     dragOrderLine = hit;
     canvasEl.style.cursor = "ns-resize";
@@ -2604,37 +2728,47 @@ canvasEl.addEventListener("pointerdown", e => {
     drawCharts();
     return;
   }
+
   dragActive = true; dragStartX = e.clientX; dragStartY = e.clientY; startPanX = state.view.panX; startPanY = state.view.panY;
   canvasEl.setPointerCapture(e.pointerId);
 });
 
 canvasEl.addEventListener("pointermove", e => {
   const rect = canvasEl.getBoundingClientRect();
+  const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
+  const plotW = canvasEl.clientWidth - 70;
   state.view.hoverY = y;
 
+  // Deslizador vertical del eje derecho: arrastrar arriba estira velas, arrastrar abajo las comprime
+  if (yAxisDragActive) {
+    const dy = yAxisStartY - e.clientY;
+    const nextPct = Math.max(40, Math.min(250, Math.round(yAxisStartScale + dy * 0.7)));
+    applyYScale(nextPct);
+    return;
+  }
+
+  // Arrastre diferido de SL/TP: solo actualiza previewPrice sin tocar la orden real hasta pointerup
   if (dragOrderLine) {
-    const acc = getActiveAccount();
-    if (acc && acc.openPositions) {
-      const pos = acc.openPositions.find(p => p.id === dragOrderLine.posId);
-      if (pos) {
-        const newP = Number(fmtPrice(chartYToPrice(y), pos.symbol));
-        if (newP > 0) {
-          pos[dragOrderLine.field] = newP;
-          renderOpenPositions();
-        }
-      }
+    const rawP = chartYToPrice(y);
+    const snapped = e.shiftKey ? rawP : snapPriceToLevels(rawP);
+    const newP = Number(fmtPrice(snapped, state.symbol));
+    if (newP > 0) {
+      dragOrderLine.previewPrice = newP;
     }
     drawCharts();
     return;
   }
 
-  const hoverHit = findHitOrderHandle(y);
-  canvasEl.style.cursor = hoverHit ? "ns-resize" : "crosshair";
+  const overBe = chartBeButtons.some(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+  const hoverHit = findHitOrderHandle(x, y);
+  if (overBe) canvasEl.style.cursor = "pointer";
+  else if (x > plotW || hoverHit) canvasEl.style.cursor = "ns-resize";
+  else canvasEl.style.cursor = "crosshair";
 
   if (dragActive && state.candles.length) {
     const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
-    const candlesPerPx = state.view.visibleCount / Math.max(150, canvasEl.clientWidth - 70);
+    const candlesPerPx = state.view.visibleCount / Math.max(150, plotW);
     state.view.panX = startPanX + Math.round(dx * candlesPerPx);
     state.view.panY = startPanY + (dy / 300);
   }
@@ -2642,33 +2776,69 @@ canvasEl.addEventListener("pointermove", e => {
 });
 
 canvasEl.addEventListener("pointerup", () => {
+  if (yAxisDragActive) {
+    yAxisDragActive = false;
+    canvasEl.style.cursor = "crosshair";
+    drawCharts();
+  }
+
   if (dragOrderLine) {
-    const acc = getActiveAccount();
-    if (acc) {
-      const pos = (acc.openPositions || []).find(p => p.id === dragOrderLine.posId);
-      if (pos) {
-        const lbl = dragOrderLine.field.toUpperCase();
-        triggerToast(`${lbl} actualizado a $${fmtPrice(pos[dragOrderLine.field], pos.symbol)}`, dragOrderLine.field === "tp" ? "var(--green)" : "var(--pink)", dragOrderLine.field === "tp" ? "#000" : "#fff");
-      }
-    }
+    const { isPreview, posId, field, origPrice, previewPrice } = dragOrderLine;
     dragOrderLine = null;
     canvasEl.style.cursor = "crosshair";
-    saveState();
-    renderAll();
+
+    if (isPreview) {
+      if (field === "sl") {
+        state.slMode = "manual";
+        state.customSlPrice = previewPrice;
+        document.querySelectorAll(".pct-chip[data-slmode]").forEach(b => b.classList.remove("pink-on"));
+      } else {
+        state.customTpPrice = previewPrice;
+      }
+      triggerToast(`Prev ${field.toUpperCase()} fijado en $${fmtPrice(previewPrice)}`, field === "tp" ? "var(--green)" : "var(--pink)", field === "tp" ? "#000" : "#fff");
+      renderAll();
+    } else {
+      const acc = getActiveAccount();
+      const pos = acc ? (acc.openPositions || []).find(p => p.id === posId) : null;
+      const curMarket = state.livePrices[state.symbol] || (pos ? pos.entry : 0);
+      if (pos && curMarket > 0) {
+        // Protección anti-cierre accidental: impedir fijar TP/SL en un nivel que cerraría la orden al instante al soltar
+        const wouldInstantCloseTp = field === "tp" && ((pos.side === "LONG" && previewPrice <= curMarket) || (pos.side === "SHORT" && previewPrice >= curMarket));
+        const wouldInstantCloseSl = field === "sl" && ((pos.side === "LONG" && previewPrice >= curMarket) || (pos.side === "SHORT" && previewPrice <= curMarket));
+        if (wouldInstantCloseTp || wouldInstantCloseSl) {
+          pos[field] = origPrice;
+          triggerToast(`⚠️ Nivel ignorado: cruzaría el precio actual ($${fmtPrice(curMarket)})`, "var(--amber)", "#000");
+        } else {
+          pos[field] = previewPrice;
+          triggerToast(`${field.toUpperCase()} fijado en $${fmtPrice(previewPrice, pos.symbol)}`, field === "tp" ? "var(--green)" : "var(--pink)", field === "tp" ? "#000" : "#fff");
+          saveState();
+        }
+        renderAll();
+      }
+    }
   }
   dragActive = false;
 });
 
 canvasEl.addEventListener("pointerleave", () => {
+  if (yAxisDragActive) yAxisDragActive = false;
   if (dragOrderLine) {
     dragOrderLine = null;
-    saveState();
   }
   dragActive = false;
   state.view.hoverY = null;
   state.view.hoverPrice = null;
   canvasEl.style.cursor = "crosshair";
   drawCharts();
+});
+
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && dragOrderLine) {
+    dragOrderLine = null;
+    canvasEl.style.cursor = "crosshair";
+    triggerToast("Arrastre cancelado", "var(--bg-elevated)", "#fff");
+    drawCharts();
+  }
 });
 
 canvasEl.addEventListener("dblclick", e => {
@@ -2742,7 +2912,7 @@ document.getElementById("retryFeedBtn").onclick = () => startLiveFeed();
 document.getElementById("riskPctSelect").onchange = e => { const a = getActiveAccount(); if (a) { a.riskPct = parseFloat(e.target.value); saveState(); updateRiskAndUI(); } };
 document.getElementById("maxDailyTradesSelect").onchange = e => { const a = getActiveAccount(); if (a) { a.maxDailyTrades = Number(e.target.value); a.lockOverridden = false; saveState(); updateRiskAndUI(); } };
 document.getElementById("levSlider").oninput = e => { const a = getActiveAccount(); if (a) { a.leverage = Number(e.target.value); syncControlsToAccount(); saveState(); updateRiskAndUI(); } };
-document.getElementById("symbolSelect").onchange = e => { state.symbol = e.target.value; state.customSlPrice = null; syncControlsToAccount(); startLiveFeed(); };
+document.getElementById("symbolSelect").onchange = e => { state.symbol = e.target.value; state.customSlPrice = null; state.customTpPrice = null; syncControlsToAccount(); startLiveFeed(); };
 document.getElementById("tfSelect").onchange = e => { state.tf = e.target.value; startLiveFeed(); };
 document.querySelectorAll(".layer-pill").forEach(b => b.onclick = () => { const l = b.dataset.layer; state.layers[l] = !state.layers[l]; b.classList.toggle("on", state.layers[l]); drawCharts(); });
 document.getElementById("buyBtn").onclick = () => openLiveTrackedOrder("LONG");
@@ -2793,7 +2963,7 @@ document.getElementById("restoreFileInput").onchange = e => {
 };
 document.getElementById("downloadBtn").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" }));
-  a.download = "TradingRPX_v7_2.html"; a.click();
+  a.download = "TradingRPX_v7_3.html"; a.click();
 };
 
 window.addEventListener("resize", () => { drawCharts(); drawLiquidationHeatmap(); });
@@ -2822,7 +2992,7 @@ function updateLiveClockAndCandleTimer() {
   if (el) {
     el.textContent = `🕒 ${clockStr} · Vela (${state.tf}): ${cdStr}`;
   }
-  if (state.activePane === "pane-terminal" && state.candles.length && !dragActive && !dragOrderLine) {
+  if (state.activePane === "pane-terminal" && state.candles.length && !dragActive && !dragOrderLine && !yAxisDragActive) {
     drawCharts();
   }
 }
